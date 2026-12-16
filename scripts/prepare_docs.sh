@@ -13,3 +13,5 @@ for d in [0-9][0-9]-*/; do
 done
 # Amaliy tajriba bo'limi
 cp -r amaliy-tajriba .site_src/
+# Bank ishi asoslari kursi (interaktiv HTML darslar + kurs sahifasi)
+cp -r bank-asoslari .site_src/
