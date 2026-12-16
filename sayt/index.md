@@ -37,6 +37,20 @@ hide:
   </div>
 </details>
 
+<details class="track" open>
+  <summary><span class="no">🏦</span><span class="nm">Amaliy tajriba: haqiqiy ishdan darslar</span><span class="st">1 ish</span></summary>
+  <div class="in">
+    <p><a href="amaliy-tajriba/">Bo'lim sahifasini ochish</a> · Haqiqiy ish kunidagi vazifa: SQL, tekshiruvlar va topilgan xatolar bilan.</p>
+    <div class="scroll"><table><tbody>
+      <tr><td>2026-12-16</td><td><a href="amaliy-tajriba/w-crs055c/">MB prudensial hisoboti w_crs055C (StarRocks lakehouse)</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>01</td><td><a href="amaliy-tajriba/w-crs055c/01-valyuta-riski/">6a. Valyuta riski: kalendar jadvali, LEAD bilan qoldiq oralig'i</a></td></tr>
+      <tr><td>02</td><td><a href="amaliy-tajriba/w-crs055c/02-operatsion-risk/">6b. Operatsion risk: SFDK, XK, MK, BI, BIK, OT</a></td></tr>
+      <tr><td>03</td><td><a href="amaliy-tajriba/w-crs055c/03-tekshiruv/">Tekshiruv: etalon, iABS, 85k farq, ikki marta sanash</a></td></tr>
+      <tr><td>04</td><td><a href="amaliy-tajriba/w-crs055c/04-yakuniy-sql/">Yakuniy SQL: INSERT va etalon maketidagi SELECT</a></td></tr>
+    </tbody></table></div>
+  </div>
+</details>
+
 <details class="track">
   <summary><span class="no">2</span><span class="nm">Python (data engineer uchun)</span><span class="st">rejada</span></summary>
   <div class="in"><div class="scroll"><table><tbody>
