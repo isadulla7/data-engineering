@@ -37,6 +37,29 @@ hide:
   </div>
 </details>
 
+<details class="track" open>
+  <summary><span class="no">🏦</span><span class="nm">Bank ishi asoslari: bank hisobotlarini noldan qurish</span><span class="st">8 bosqich</span></summary>
+  <div class="in">
+    <p><a href="bank-asoslari/">Kurs sahifasini ochish</a> · Interaktiv darslar: simulyatorlar, kalkulyatorlar, atamalar lug'ati va testlar. Oxirida haqiqiy ishdan amaliy bosqich.</p>
+    <div class="scroll"><table><tbody>
+      <tr><td>0</td><td><a href="bank-asoslari/01-bank-qanday-ishlaydi.html">Bank qanday ishlaydi: balans, debet va kredit, 20 xonali hisob raqami, provodka</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>1</td><td><a href="bank-asoslari/02-yol-xaritasi-va-darslar.html#b1">Buxgalteriya va hisoblar rejasi</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>2</td><td><a href="bank-asoslari/02-yol-xaritasi-va-darslar.html#b2">Bank mahsulotlari: kredit, depozit, karta, valyuta va kafolat</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>3</td><td><a href="bank-asoslari/02-yol-xaritasi-va-darslar.html#b3">iABS ma'lumot modeli</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>4</td><td><a href="bank-asoslari/02-yol-xaritasi-va-darslar.html#b4">MB talablari: risk, RegTech, 980 hisobotlar, moliyaviy tahlil</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>5</td><td><a href="bank-asoslari/02-yol-xaritasi-va-darslar.html#b5">Bank misollarida chuqur SQL</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>6</td><td><a href="bank-asoslari/02-yol-xaritasi-va-darslar.html#b6">Tekshirish odatlari: sverka va sifat nazorati</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>7</td><td><a href="bank-asoslari/02-yol-xaritasi-va-darslar.html#b7">980 jadvallari amalda: 3- va 4-jadvallar</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>8</td><td><a href="amaliy-tajriba/w-crs055c/">Amaliy ish (2026-12-16): MB prudensial hisoboti w_crs055C, StarRocks lakehouse</a> <span class="tag ok">tayyor</span></td></tr>
+      <tr><td>8.1</td><td><a href="amaliy-tajriba/w-crs055c/01-valyuta-riski/">6a. Valyuta riski: kalendar jadvali, LEAD bilan qoldiq oralig'i</a></td></tr>
+      <tr><td>8.2</td><td><a href="amaliy-tajriba/w-crs055c/02-operatsion-risk/">6b. Operatsion risk: SFDK, XK, MK, BI, BIK, OT</a></td></tr>
+      <tr><td>8.3</td><td><a href="amaliy-tajriba/w-crs055c/03-tekshiruv/">Tekshiruv: etalon, iABS, 85k farq, ikki marta sanash</a></td></tr>
+      <tr><td>8.4</td><td><a href="amaliy-tajriba/w-crs055c/04-yakuniy-sql/">Yakuniy SQL: INSERT va etalon maketidagi SELECT</a></td></tr>
+      <tr><td>8.5</td><td><a href="amaliy-tajriba/w-crs055c/05-income-w-crs055o/">W_CRS055O, Income: 4b/5b valyuta ustuni va 45994 bo'linishi</a></td></tr>
+    </tbody></table></div>
+  </div>
+</details>
+
 <details class="track">
   <summary><span class="no">2</span><span class="nm">Python (data engineer uchun)</span><span class="st">rejada</span></summary>
   <div class="in"><div class="scroll"><table><tbody>

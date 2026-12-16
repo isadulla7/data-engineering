@@ -25,3 +25,8 @@
 *[cloud]: Bulut: ijaraga olinadigan internetdagi serverlar (AWS, Google, Azure)
 *[Excel]: Jadvallar bilan ishlash dasturi
 *[NULL]: Qiymat yo'q yoki noma'lum; 0 ham, bo'sh matn ham emas
+*[lakehouse]: Data lake (xom fayllar ombori) va warehouse (tahliliy baza) birlashgan platforma
+*[StarRocks]: Tez tahliliy SQL so'rovlar uchun baza (SQL'i MySQL'ga o'xshaydi)
+*[iABS]: Bankning asosiy operatsion tizimi: provodkalar va qoldiqlar shu yerda paydo bo'ladi
+*[etalon]: To'g'ri deb qabul qilingan namunaviy natija; o'z natijamiz shu bilan solishtiriladi
+*[provodka]: Bitta buxgalteriya yozuvi: debet hisob, kredit hisob, summa, sana

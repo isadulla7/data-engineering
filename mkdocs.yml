@@ -64,6 +64,18 @@ nav:
       - "03 — GROUP BY":
           - Dars: 01-sql/03-group-by/README.md
           - Mashqlar: 01-sql/03-group-by/mashqlar.md
+  - "🏦 Bank ishi asoslari":
+      - bank-asoslari/index.md
+      - "0. Bank qanday ishlaydi": bank-asoslari/01-bank-qanday-ishlaydi.html
+      - "1–7. Yo'l xaritasi va bosqichlar": bank-asoslari/02-yol-xaritasi-va-darslar.html
+      - "8. Amaliy ish: w_crs055C hisoboti":
+          - Kirish: amaliy-tajriba/w-crs055c/README.md
+          - "6a. Valyuta riski": amaliy-tajriba/w-crs055c/01-valyuta-riski.md
+          - "6b. Operatsion risk": amaliy-tajriba/w-crs055c/02-operatsion-risk.md
+          - Tekshiruv va xatolar: amaliy-tajriba/w-crs055c/03-tekshiruv.md
+          - Yakuniy SQL: amaliy-tajriba/w-crs055c/04-yakuniy-sql.md
+          - "W_CRS055O, Income": amaliy-tajriba/w-crs055c/05-income-w-crs055o.md
+      - "Amaliy tajriba haqida": amaliy-tajriba/README.md
 
 extra_css:
   - stylesheets/extra.css
