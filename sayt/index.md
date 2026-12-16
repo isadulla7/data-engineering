@@ -47,6 +47,7 @@ hide:
       <tr><td>02</td><td><a href="amaliy-tajriba/w-crs055c/02-operatsion-risk/">6b. Operatsion risk: SFDK, XK, MK, BI, BIK, OT</a></td></tr>
       <tr><td>03</td><td><a href="amaliy-tajriba/w-crs055c/03-tekshiruv/">Tekshiruv: etalon, iABS, 85k farq, ikki marta sanash</a></td></tr>
       <tr><td>04</td><td><a href="amaliy-tajriba/w-crs055c/04-yakuniy-sql/">Yakuniy SQL: INSERT va etalon maketidagi SELECT</a></td></tr>
+      <tr><td>05</td><td><a href="amaliy-tajriba/w-crs055c/05-income-w-crs055o/">W_CRS055O, Income: 4b/5b valyuta ustuni va 45994 bo'linishi</a></td></tr>
     </tbody></table></div>
   </div>
 </details>

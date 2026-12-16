@@ -131,6 +131,9 @@ ORDER BY cnt DESC, bal;
 > [!IMPORTANT]
 > **Qaror:** biz etalon xatosini SQL'ga **ko'chirmadik**. Har bir hisob formulaga bir marta kiradi. Etalon bilan qolgan farq aniq tushuntirilgan (qaysi hisob, qaysi qator, qancha) va etalon egasiga yetkaziladi. "Etalon bilan mos kelsin" deb xatoni takrorlash — keyinchalik hech kim topa olmaydigan xatoni yaratish demak.
 
+> [!NOTE]
+> **Keyinroq aniqlandi:** 45994 bitta ma'noli hisob emas. U mijoz hisobining oxirgi 3 raqamiga qarab turli qatorlarga bo'linadi (110, 006, boshqalar), va bu 6b dagi 6д / 6е / 6ж bo'linishini tushuntiradi. Batafsil: [05 — W_CRS055O, Income](05-income-w-crs055o.md#3-2-tuzatish-45994-ni-oxirgi-3-raqam-boyicha-bolish).
+
 ## 6. Hisoblar rejasi: 45905, 45909, 45913 📚
 
 BOD qatoriga 459xx guruhidagi hisoblar kiradi. Lekin "459 bilan boshlanadi" degan qoida bilan hammasini olib bo'lmaydi: guruh ichida turli ma'nodagi hisoblar bor. **45905**, **45909**, **45913** har biri hisoblar rejasidan alohida tekshirildi: nomi, ma'nosi, qaysi turdagi daromad ekani. Shundan keyingina moslik jadvaliga kiritildi.

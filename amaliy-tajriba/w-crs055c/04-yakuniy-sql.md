@@ -265,4 +265,4 @@ ORDER BY d;
 | Tekshiruv | Oddiy qatordan murakkabga, yil → oy → kun → provodka |
 | Hujjat | Topilgan har bir farq tushuntirilishi va yozib qo'yilishi kerak |
 
-⬅️ [Kirishga qaytish](README.md)
+➡️ Keyingi: [05 — W_CRS055O, Income: ikki tuzatish](05-income-w-crs055o.md)

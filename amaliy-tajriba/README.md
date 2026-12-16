@@ -11,7 +11,7 @@ Maqsad: SQL darslarida o'rganilgan narsalar (`WHERE`, `CASE`, `GROUP BY`, window
 
 | Sana | Vazifa | Darslar |
 |---|---|---|
-| 2026-12-16 | [MB prudensial hisoboti **w_crs055C**: valyuta va operatsion risk](w-crs055c/README.md) | [Kirish](w-crs055c/README.md) · [6a. Valyuta riski](w-crs055c/01-valyuta-riski.md) · [6b. Operatsion risk](w-crs055c/02-operatsion-risk.md) · [Tekshiruv va xatolar](w-crs055c/03-tekshiruv.md) · [Yakuniy SQL](w-crs055c/04-yakuniy-sql.md) |
+| 2026-12-16 | [MB prudensial hisoboti **w_crs055C**: valyuta va operatsion risk](w-crs055c/README.md) | [Kirish](w-crs055c/README.md) · [6a. Valyuta riski](w-crs055c/01-valyuta-riski.md) · [6b. Operatsion risk](w-crs055c/02-operatsion-risk.md) · [Tekshiruv va xatolar](w-crs055c/03-tekshiruv.md) · [Yakuniy SQL](w-crs055c/04-yakuniy-sql.md) · [W_CRS055O Income](w-crs055c/05-income-w-crs055o.md) |
 
 ## Har bir "amaliy tajriba" qanday tuzilgan
 

@@ -134,5 +134,6 @@ Har qator = bitta hisobning ma'lum kundan boshlab qoldig'i. Muhim nuqta: qoldiq 
 | 2 | [6b. Operatsion risk (Operation_risk)](02-operatsion-risk.md) | `CASE`, `GROUP BY` yil bo'yicha, 3 yillik o'rtacha, `LEAST`/`GREATEST`, pog'onali stavka |
 | 3 | [Tekshiruv va topilgan xatolar](03-tekshiruv.md) | etalon bilan solishtirish, farqni bitta kungacha toraytirish |
 | 4 | [Yakuniy SQL](04-yakuniy-sql.md) | `INSERT … SELECT … ORDER BY`, etalon ko'rinishidagi `SELECT` |
+| 5 | [W_CRS055O, Income: ikki tuzatish](05-income-w-crs055o.md) | faqat mantiq: 4b/5b valyuta ustuni, 45994 ni suffiks bo'yicha bo'lish |
 
 Barcha yakuniy SQL bitta faylda: [`queries.sql`](queries.sql).
