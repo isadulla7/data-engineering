@@ -75,6 +75,16 @@ nav:
           - Tekshiruv va xatolar: amaliy-tajriba/w-crs055c/03-tekshiruv.md
           - Yakuniy SQL: amaliy-tajriba/w-crs055c/04-yakuniy-sql.md
           - "W_CRS055O, Income": amaliy-tajriba/w-crs055c/05-income-w-crs055o.md
+      - "9. Amaliy ish: MB hisobotlari":
+          - Kirish: amaliy-tajriba/mb-hisobotlari/README.md
+          - "3- va 4-jadval: daromad va foiz": amaliy-tajriba/mb-hisobotlari/01-daromad-va-foiz.md
+          - "18-jadval: majburiyatlar muddati": amaliy-tajriba/mb-hisobotlari/02-majburiyatlar-muddati.md
+          - "16.4 va 16.1: likvidlik": amaliy-tajriba/mb-hisobotlari/03-likvidlik.md
+          - Xizmat nuqtalari: amaliy-tajriba/mb-hisobotlari/04-xizmat-nuqtalari.md
+          - "Bog'liq shaxslar": amaliy-tajriba/mb-hisobotlari/05-bogliq-shaxslar.md
+          - Derivativlar: amaliy-tajriba/mb-hisobotlari/06-derivativlar.md
+          - "Kredit modeli (CRED)": amaliy-tajriba/mb-hisobotlari/07-kredit-modeli.md
+          - Xulosalar va test: amaliy-tajriba/mb-hisobotlari/08-xulosalar.md
       - "Amaliy tajriba haqida": amaliy-tajriba/README.md
 
 extra_css:

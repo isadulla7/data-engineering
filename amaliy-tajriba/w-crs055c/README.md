@@ -137,3 +137,5 @@ Har qator = bitta hisobning ma'lum kundan boshlab qoldig'i. Muhim nuqta: qoldiq 
 | 5 | [W_CRS055O, Income: ikki tuzatish](05-income-w-crs055o.md) | faqat mantiq: 4b/5b valyuta ustuni, 45994 ni suffiks bo'yicha bo'lish |
 
 Barcha yakuniy SQL bitta faylda: [`queries.sql`](queries.sql).
+
+📁 **Haqiqiy hujjat:** `cb_reports/01_6a_valyuta_riski/`, `cb_reports/02_6b_operatsion_risk/`, `cb_reports/04_3jadval_daromad/` (yopiq repo). Qolgan MB hisobotlari: [MB hisobotlari bo'limi](../mb-hisobotlari/README.md).
