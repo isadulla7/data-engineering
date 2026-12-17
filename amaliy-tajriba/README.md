@@ -12,6 +12,7 @@ Maqsad: SQL darslarida o'rganilgan narsalar (`WHERE`, `CASE`, `GROUP BY`, window
 | Sana | Vazifa | Darslar |
 |---|---|---|
 | 2026-12-16 | [MB prudensial hisoboti **w_crs055C**: valyuta va operatsion risk](w-crs055c/README.md) | [Kirish](w-crs055c/README.md) · [6a. Valyuta riski](w-crs055c/01-valyuta-riski.md) · [6b. Operatsion risk](w-crs055c/02-operatsion-risk.md) · [Tekshiruv va xatolar](w-crs055c/03-tekshiruv.md) · [Yakuniy SQL](w-crs055c/04-yakuniy-sql.md) · [W_CRS055O Income](w-crs055c/05-income-w-crs055o.md) |
+| 2026-11 – 12 | [MB hisobotlari: daromad, likvidlik, RegTech ma'lumotnomalari](mb-hisobotlari/README.md) | [Kirish](mb-hisobotlari/README.md) · [Daromad va foiz](mb-hisobotlari/01-daromad-va-foiz.md) · [18-jadval](mb-hisobotlari/02-majburiyatlar-muddati.md) · [Likvidlik](mb-hisobotlari/03-likvidlik.md) · [Xizmat nuqtalari](mb-hisobotlari/04-xizmat-nuqtalari.md) · [Bog'liq shaxslar](mb-hisobotlari/05-bogliq-shaxslar.md) · [Derivativlar](mb-hisobotlari/06-derivativlar.md) · [Kredit modeli](mb-hisobotlari/07-kredit-modeli.md) · [Xulosalar va test](mb-hisobotlari/08-xulosalar.md) |
 
 ## Har bir "amaliy tajriba" qanday tuzilgan
 
