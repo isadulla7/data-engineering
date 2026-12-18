@@ -2,7 +2,7 @@
 
 > ⏱️ O'qish: 1,5 soat · 📊 Daraja: o'rta-yuqori · 🧩 SQL: qatlamli view'lar, sozlamalar jadvali, kod lug'ati, qoldiq va aylanma tengligi
 
-## Bu nima, qayerda ishlatiladi, maqsadi
+## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
 **Nima:** MB hisobot platformasining kredit modeli. Bankning **har bir** krediti haqida batafsil ma'lumot: shartnoma, ariza, qarz oluvchi, garov, qaytarish grafigi, hisoblar aylanmasi, hodisalar (sud, hisobdan chiqarish). Jami 14 ta "sushchnost" (biznes ob'ekt), har biri alohida jadval.
 
@@ -12,7 +12,7 @@
 
 **Holat:** 14 ta view yozilgan, hali bankning haqiqiy bazasida kompilyatsiya qilinmagan.
 
-## 📖 Atamalar
+## 📖 Bu darsdagi atamalar
 
 | Atama | Oddiy tilda | Hayotiy misol |
 |---|---|---|

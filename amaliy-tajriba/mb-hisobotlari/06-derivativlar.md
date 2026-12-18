@@ -2,7 +2,7 @@
 
 > ⏱️ O'qish: 45 daqiqa · 📊 Daraja: o'rta · 🧩 SQL: provodkalardan bitim tiklash, oyoqlarni juftlash, qo'lda to'ldiriladigan qo'shimcha jadval
 
-## Bu nima, qayerda ishlatiladi, maqsadi
+## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
 **Nima:** bankning valyuta **forward** va **svop** bitimlari haqida ikki ma'lumotnoma:
 
@@ -13,7 +13,7 @@
 
 **Maqsadi:** buxgalteriya provodkalaridan har bir bitimni to'liq tiklash va uni to'g'ri kontragentga bog'lash.
 
-## 📖 Atamalar
+## 📖 Bu darsdagi atamalar
 
 | Atama | Oddiy tilda | Hayotiy misol |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 > ⏱️ O'qish: 1 soat · 📊 Daraja: o'rta · 🧩 SQL: qoidalar jadvali bilan `JOIN`, `LEAST`, `NULLIF`, NULL va 0 farqi
 
-## Bu nima, qayerda ishlatiladi, maqsadi
+## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
 **Nima:** likvidlik hisobotining ikki jadvali.
 
@@ -13,7 +13,7 @@
 
 **Maqsadi:** bankda qiyin kunlarda to'lashga yetadigan "tez pul" bormi va uzoq muddatli aktivlar barqaror manbadan moliyalashtirilganmi, shuni o'lchash.
 
-## 📖 Atamalar
+## 📖 Bu darsdagi atamalar
 
 | Atama | Oddiy tilda | Hayotiy misol |
 |---|---|---|

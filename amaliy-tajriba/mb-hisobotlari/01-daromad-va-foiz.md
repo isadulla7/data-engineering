@@ -2,7 +2,7 @@
 
 > ⏱️ O'qish: 1 soat · 📊 Daraja: o'rta · 🧩 SQL: window `SUM`, moslik jadvali bilan `JOIN`, `CASE`, `ROUND`
 
-## Bu nima, qayerda ishlatiladi, maqsadi
+## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
 **Nima:** bitta hisobotning ikki jadvali.
 
@@ -13,7 +13,7 @@
 
 **Maqsadi:** buxgalteriya hisoblaridagi kunlik aylanmalarni MB shaklidagi qatorlarga to'g'ri yig'ish.
 
-## 📖 Atamalar
+## 📖 Bu darsdagi atamalar
 
 | Atama | Oddiy tilda | Hayotiy misol |
 |---|---|---|

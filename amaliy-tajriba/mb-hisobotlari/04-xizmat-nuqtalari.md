@@ -2,7 +2,7 @@
 
 > ⏱️ O'qish: 45 daqiqa · 📊 Daraja: boshlang'ich-o'rta · 🧩 SQL: `UNION ALL`, prefiksli ID, `EXISTS` bilan faollik, zaxira qiymat (`COALESCE`)
 
-## Bu nima, qayerda ishlatiladi, maqsadi
+## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
 **Nima:** MB ning hisobot platformasiga yuboriladigan ikki ma'lumotnoma:
 
@@ -15,7 +15,7 @@
 
 Bu hisobotda summa yo'q. Qiyinchilik boshqa joyda: bir nechta manbani bitta ro'yxatga takrorlarsiz yig'ish va bo'sh maydonlarni halol to'ldirish.
 
-## 📖 Atamalar
+## 📖 Bu darsdagi atamalar
 
 | Atama | Oddiy tilda | Hayotiy misol |
 |---|---|---|

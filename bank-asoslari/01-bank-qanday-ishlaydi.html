@@ -6,12 +6,12 @@
 <title>1-dars: bank qanday ishlaydi</title>
 <meta name="claude:search" content="O'zbek tilidagi bank ishi asoslari bo'yicha birinchi dars sahifasi: bank qanday pul topadi, balans (aktiv, majburiyat, kapital), debet va kredit, provodka. Kichik bankning balansini operatsiyama-operatsiya o'zgartirib ko'rsatadigan interaktiv simulyator, 20 xonali hisob raqami tuzilishi va o'z-o'zini tekshirish savollari bor. Buxgalteriya darsligi yoki o'quv konspektiga o'xshaydi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--mut:light-dark(#555,#a9a9a3);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#ececea,#242422);--y:#ffe600;--yi:#111;--line:light-dark(#111,#ecece8);--up:light-dark(#0a6b2e,#6fd393);--dn:light-dark(#a3170f,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:.92em}html{scroll-padding-top:72px}
 .w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 14px}
@@ -50,7 +50,7 @@ th{font-weight:700;border-bottom:2px solid var(--line)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .acc{display:flex;flex-wrap:wrap;gap:4px;margin:18px 0;font-family:ui-monospace,Consolas,monospace;font-size:clamp(18px,3vw,30px)}
 .acc span{padding:10px 12px;background:var(--con2);border:1px solid var(--line);text-align:center}
-.acc span small{display:block;font-family:"Hanken Grotesk",sans-serif;font-size:13px;color:var(--mut)}
+.acc span small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:var(--mut)}
 .acc span.hl{background:var(--y);color:var(--yi)}
 .acc span.hl small{color:#333}
 /* simulator */
@@ -91,9 +91,12 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){.bal .row{transition:background .3s}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
+<link rel="stylesheet" href="../stylesheets/interaktiv.css">
+<script>/* Saytda tanlangan kunduzgi/tungi rejimni shu sahifaga ham qo'llash */try{const k=Object.keys(localStorage).find(k=>k.endsWith('__palette'));const p=k&&JSON.parse(localStorage.getItem(k));if(p&&p.color&&p.color.scheme)document.documentElement.dataset.theme=p.color.scheme==='slate'?'dark':'light'}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="site-bar"><div class="w"><a class="brand" href="../">Data Engineering — noldan Senior'gacha</a><span class="crumbs"><a href="../">Mundarija</a> / <a href="./">Bank ishi asoslari</a> / 0. Bank qanday ishlaydi</span></div></div>
 
 <header class="top"><div class="w">
 <nav class="scroll" aria-label="Bo'limlar">
@@ -123,7 +126,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
 <path d="M412 140 Q 430 90 458 82" marker-end="url(#ar)"/>
 <path d="M458 300 Q 430 290 412 240" marker-end="url(#ar)" stroke-dasharray="6 5"/>
 </g>
-<g font-family="Hanken Grotesk,sans-serif" text-anchor="middle" fill="var(--ink)">
+<g font-family="IBM Plex Sans,sans-serif" text-anchor="middle" fill="var(--ink)">
 <text x="320" y="178" font-size="26" font-weight="700" fill="#111">BANK</text>
 <text x="320" y="206" font-size="15" fill="#111">marja: 26% − 18% = 8%</text>
 <text x="320" y="230" font-size="13" fill="#111">+ komissiyalar</text>

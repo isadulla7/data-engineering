@@ -2,7 +2,7 @@
 
 > ⏱️ O'qish: 45 daqiqa · 📊 Daraja: o'rta · 🧩 SQL: kalitlar zanjiri bilan moslashtirish, `ROW_NUMBER` bilan takrorni olib tashlash, to'liqlik hisobi
 
-## Bu nima, qayerda ishlatiladi, maqsadi
+## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
 **Nima:** bank bilan bog'liq shaxslar ro'yxati: bank rahbarlari, ularning yaqin qarindoshlari, bank xodimlari, bankka ta'sir qila oladigan yoki bank ta'sir qiladigan yuridik shaxslar. Har bir shaxs uchun 19 ga yaqin maydon: identifikatorlar, bog'liqlik turi, bankdagi mijoz kodi.
 
@@ -10,7 +10,7 @@
 
 **Maqsadi:** bank yuritadigan bog'liq shaxslar reyestrini bank mijozlari bazasi bilan **to'g'ri** bog'lash. Shunda keyin "bu shaxsning bankda qanday krediti bor" degan savolga javob olish mumkin.
 
-## 📖 Atamalar
+## 📖 Bu darsdagi atamalar
 
 | Atama | Oddiy tilda | Hayotiy misol |
 |---|---|---|
