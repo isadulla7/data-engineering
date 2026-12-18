@@ -1,0 +1,88 @@
+/* =====================================================================
+   Interaktiv HTML darslar (bank-asoslari/*.html) uchun yagona dizayn.
+   Palitra stylesheets/extra.css dagi bilan bir xil ("Dengiz va marjon"):
+   rangni o'zgartirsangiz, ikkala faylda ham yangilang.
+   Bu fayl sahifaning ichki <style> blokidan KEYIN ulanadi va uni ustidan yozadi.
+   ===================================================================== */
+:root {
+  color-scheme: light dark;
+  --bg:   light-dark(#FFFFFF, #0E181B);
+  --ink:  light-dark(#13232A, #E4EEEC);
+  --mut:  light-dark(#4F6369, #95AAA8);
+  --con:  light-dark(#F1F6F5, #15242A);   /* "band" bo'limlar foni */
+  --con2: light-dark(#E6EFEE, #1A2C32);   /* ichki bloklar foni */
+  --line: light-dark(#B9CBC8, #2C4248);   /* chiziqlar */
+  --acc:  light-dark(#0E7468, #5CD3C2);   /* asosiy rang: dengiz */
+  --acc-soft: light-dark(#DDF1EE, #163C39);
+  --on-acc: light-dark(#FFFFFF, #0E181B);
+  --y:  #FFC7B4;                           /* urg'u (marjon) — avvalgi sariq o'rniga */
+  --yi: #2A120A;
+  --up: light-dark(#2F8A4E, #6FD393);
+  --dn: light-dark(#C0392B, #FF8A80);
+  --radius: 6px;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark]  { color-scheme: dark; }
+
+body { font: 16px/1.65 "IBM Plex Sans", system-ui, sans-serif; }
+code, pre, .acc { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+.acc span small, .dec span small, svg.d text, svg text { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+h1 { font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-weight: 700; letter-spacing: -0.01em; }
+h3 { color: var(--acc); }
+a { color: var(--acc); text-underline-offset: .15em; }
+section { border-top-color: var(--line); }
+
+/* ---- Saytning yuqori paneli (MkDocs sarlavhasi bilan bir xil) ---- */
+.site-bar { background: var(--acc); color: var(--on-acc); }
+.site-bar .w { display: flex; align-items: center; gap: 16px; min-height: 48px; flex-wrap: wrap; }
+.site-bar a { color: inherit; text-decoration: none; }
+.site-bar .brand { font-weight: 700; font-size: 17px; }
+.site-bar .crumbs { font-size: 14px; opacity: .9; }
+.site-bar .crumbs a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .site-bar { background: #12262B; color: var(--ink); } }
+:root[data-theme=dark] .site-bar { background: #12262B; color: var(--ink); }
+
+/* ---- Bo'limlar menyusi ---- */
+header.top { border-bottom-color: var(--line); }
+nav.scroll a { border-color: var(--line); border-radius: var(--radius); color: var(--ink); }
+nav.scroll a:hover { background: var(--acc-soft); color: var(--ink); border-color: var(--acc); }
+
+/* ---- Kartochka va bloklar: yumaloq burchak, yumshoq chiziq ---- */
+.card, .op, .bal, .ok, .form, .out, .kpi div, .eq div, .sum, .note, details, .intro,
+.acc span, .dec span, button, select, input { border-radius: var(--radius); }
+.sum { border-width: 1px; border-color: var(--acc); }
+.note { border-left-color: var(--acc); }
+details { border-left: 4px solid var(--acc); }
+summary { color: var(--ink); }
+th { border-bottom-color: var(--acc); }
+table { font-size: 15px; }
+mark { background: var(--y); color: var(--yi); border-radius: 3px; }
+
+/* ---- Tugmalar ---- */
+button.pri, .flowsteps button.on { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
+button:hover:not(:disabled) { border-color: var(--acc); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline-color: var(--acc); }
+
+/* ---- Dars sarlavhasi (avval sariq lenta edi) ---- */
+.lhead { background: var(--acc); color: var(--on-acc); border-top: 0; }
+.lhead p, .lhead .no { color: inherit; opacity: .92; }
+.lhead .intro { color: var(--ink); }
+.lhead a { color: inherit; text-decoration: underline; }
+
+/* ---- Diagramma va grafiklar ---- */
+.bars .f { background: var(--acc); }
+.bars .f.b, .bars .f.key { background: var(--y); }
+.hist { border-left-color: var(--acc); }
+.hist > div::before { border-color: var(--acc); border-radius: 50%; }
+
+footer { border-top-color: var(--line); color: var(--mut); }
+
+/* ---- Bosqich sarlavhasi (1–7-bosqich): to'q dengiz rangi ---- */
+.stage { background: light-dark(#0A4A43, #12262B); color: #F2F8F7; border-top: 0; }
+.stage h1, .stage h2, .stage p { color: inherit; }
+.stage .why, .stage .why > div { border-color: rgba(255,255,255,.28) !important; }
+.rm { border-width: 1px; border-radius: var(--radius); overflow: hidden; }
+.stage .why { border-radius: var(--radius); }
+.rm > a:hover { background: var(--acc-soft); color: var(--ink); border-color: var(--acc); }

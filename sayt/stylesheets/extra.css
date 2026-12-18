@@ -1,103 +1,189 @@
-/* Software-engineering saytidagi uslubga moslashtirilgan ranglar va shriftlar */
-:root {
-  --se-bg: #EDF0F3;
-  --se-panel: #FFFFFF;
-  --se-ink: #18212C;
-  --se-muted: #566373;
-  --se-line: #C9D1DA;
-  --se-accent: #274690;
-  --se-accent-soft: #DCE5F7;
-  --se-lamp: #E8A317;
-  --se-lamp-soft: #FBEBC4;
-  --se-lamp-ink: #3A2A00;
+/* =====================================================================
+   Yagona dizayn: "Dengiz va marjon" palitrasi
+   Butun sayt (markdown darslar) shu fayldan ranglanadi.
+   Interaktiv HTML darslar (bank-asoslari/*.html) xuddi shu qiymatlarni
+   stylesheets/interaktiv.css orqali oladi: rangni o'zgartirsangiz,
+   ikkala faylda ham yangilang.
+   ===================================================================== */
+:root, [data-md-color-scheme="default"] {
+  --de-bg: #FFFFFF;          /* sahifa foni */
+  --de-surface: #F1F6F5;     /* bloklar foni */
+  --de-panel: #FFFFFF;       /* kartochka foni */
+  --de-ink: #13232A;         /* asosiy matn */
+  --de-muted: #4F6369;       /* ikkinchi darajali matn */
+  --de-line: #C9D7D5;        /* chiziqlar */
+  --de-accent: #0E7468;      /* asosiy rang: dengiz (teal) */
+  --de-accent-dark: #0A5A51;
+  --de-accent-soft: #DDF1EE;
+  --de-hi: #E4694A;          /* urg'u rangi: marjon (coral) */
+  --de-hi-soft: #FFE3D9;
+  --de-hi-ink: #4A1A0C;
+  --de-ok: #2F8A4E;
+  --de-violet: #6B4FA0;
+  --de-danger: #C0392B;
 }
 [data-md-color-scheme="slate"] {
-  --se-bg: #131922;
-  --se-panel: #1B2330;
-  --se-ink: #E7ECF2;
-  --se-muted: #9AA7B6;
-  --se-line: #2F3A4A;
-  --se-accent: #8FB0FF;
-  --se-accent-soft: #24324F;
-  --se-lamp: #F2B632;
-  --se-lamp-soft: #43371A;
-  --se-lamp-ink: #2A1E00;
-  --md-default-bg-color: #131922;
-  --md-code-bg-color: #1B2330;
+  --md-hue: 180;
+  --de-bg: #0E181B;
+  --de-surface: #15242A;
+  --de-panel: #1A2C32;
+  --de-ink: #E4EEEC;
+  --de-muted: #95AAA8;
+  --de-line: #2C4248;
+  --de-accent: #5CD3C2;
+  --de-accent-dark: #3FB5A4;
+  --de-accent-soft: #163C39;
+  --de-hi: #FF9A7A;
+  --de-hi-soft: #3F2820;
+  --de-hi-ink: #FFE3D9;
+  --de-ok: #6FD393;
+  --de-violet: #B9A2F0;
+  --de-danger: #FF8A80;
+  --md-default-bg-color: var(--de-bg);
+  --md-code-bg-color: var(--de-surface);
 }
 
 :root, [data-md-color-scheme="default"], [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: var(--se-accent);
-  --md-primary-fg-color--dark: #1d3570;
-  --md-accent-fg-color: var(--se-lamp);
-  --md-typeset-a-color: var(--se-accent);
+  --md-primary-fg-color: var(--de-accent);
+  --md-primary-fg-color--light: var(--de-accent-dark);
+  --md-primary-fg-color--dark: var(--de-accent-dark);
+  --md-accent-fg-color: var(--de-hi);
+  --md-accent-fg-color--transparent: var(--de-hi-soft);
+  --md-typeset-a-color: var(--de-accent);
+  --md-typeset-mark-color: var(--de-hi-soft);
   --md-text-font: "IBM Plex Sans";
   --md-code-font: "IBM Plex Mono";
 }
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #1B2330;
-  --md-typeset-a-color: var(--se-accent);
+  --md-primary-fg-color: #12262B;
+  --md-primary-bg-color: var(--de-ink);
 }
 
+/* ---- Umumiy matn ---- */
 .md-typeset { font-size: .82rem; line-height: 1.65; }
-.md-typeset h1 { font-weight: 700; letter-spacing: -0.02em; color: var(--se-ink); }
-.md-typeset h2 { font-weight: 700; letter-spacing: -0.01em; }
-.md-typeset table:not([class]) { font-size: .78rem; }
+.md-typeset h1 { font-weight: 700; letter-spacing: -0.02em; color: var(--de-ink); }
+.md-typeset h2 {
+  font-weight: 700; letter-spacing: -0.01em; color: var(--de-ink);
+  margin-top: 2.2em; padding-bottom: .3em; border-bottom: 2px solid var(--de-accent-soft);
+}
+.md-typeset h3 { font-weight: 700; color: var(--de-accent); }
+.md-typeset a { text-underline-offset: .15em; }
+.md-typeset mark { color: var(--de-hi-ink); border-radius: 3px; }
+.md-typeset code { border-radius: 4px; }
+.md-typeset hr { border-bottom-color: var(--de-line); }
+
+/* Dars boshidagi "⏱️ O'qish · 📊 Daraja · 🧩 SQL" qatori: barcha darslarda bir xil kartochka */
+.md-typeset h1 + blockquote {
+  border-left: 0; margin: -.2rem 0 1.6rem; padding: .55rem .9rem;
+  background: var(--de-accent-soft); color: var(--de-ink);
+  border-radius: 6px; font-size: .78rem;
+}
+.md-typeset h1 + blockquote p { margin: 0; }
+.md-typeset blockquote { border-left: .2rem solid var(--de-accent); color: var(--de-muted); }
+
+/* ---- Jadvallar ---- */
+.md-typeset table:not([class]) {
+  font-size: .78rem; border: 1px solid var(--de-line); border-radius: 6px; box-shadow: none;
+}
+.md-typeset table:not([class]) th {
+  background: var(--de-accent-soft); color: var(--de-ink); font-weight: 700;
+  border-bottom: 2px solid var(--de-accent);
+}
+.md-typeset table:not([class]) td { border-top: 1px solid var(--de-line); }
+.md-typeset table:not([class]) tbody tr:hover { background: var(--de-surface); box-shadow: none; }
+
+/* ---- Eslatma bloklari (> [!NOTE], > [!TIP], ...) — bitta palitrada ---- */
+.md-typeset .admonition, .md-typeset details {
+  border-width: 1px; border-left-width: 4px; border-radius: 6px;
+  box-shadow: none; font-size: .78rem;
+}
+.md-typeset .admonition.note, .md-typeset details.note,
+.md-typeset details:not([class]) { border-color: var(--de-accent); }
+.md-typeset .note > .admonition-title, .md-typeset .note > summary,
+.md-typeset details:not([class]) > summary { background-color: var(--de-accent-soft); }
+.md-typeset .note > .admonition-title::before, .md-typeset .note > summary::before,
+.md-typeset details:not([class]) > summary::before { background-color: var(--de-accent); }
+.md-typeset details:not([class]) > summary::after { color: var(--de-accent); }
+
+.md-typeset .admonition.tip, .md-typeset details.tip { border-color: var(--de-ok); }
+.md-typeset .tip > .admonition-title, .md-typeset .tip > summary { background-color: color-mix(in srgb, var(--de-ok) 14%, transparent); }
+.md-typeset .tip > .admonition-title::before, .md-typeset .tip > summary::before { background-color: var(--de-ok); }
+
+.md-typeset .admonition.important, .md-typeset details.important { border-color: var(--de-violet); }
+.md-typeset .important > .admonition-title, .md-typeset .important > summary { background-color: color-mix(in srgb, var(--de-violet) 14%, transparent); }
+.md-typeset .important > .admonition-title::before, .md-typeset .important > summary::before {
+  background-color: var(--de-violet);
+  -webkit-mask-image: var(--md-admonition-icon--info); mask-image: var(--md-admonition-icon--info);
+}
+
+.md-typeset .admonition.warning, .md-typeset details.warning { border-color: var(--de-hi); }
+.md-typeset .warning > .admonition-title, .md-typeset .warning > summary { background-color: var(--de-hi-soft); }
+.md-typeset .warning > .admonition-title::before, .md-typeset .warning > summary::before { background-color: var(--de-hi); }
+
+.md-typeset .admonition.danger, .md-typeset details.danger,
+.md-typeset .admonition.caution { border-color: var(--de-danger); }
+.md-typeset .danger > .admonition-title, .md-typeset .danger > summary { background-color: color-mix(in srgb, var(--de-danger) 12%, transparent); }
+.md-typeset .danger > .admonition-title::before, .md-typeset .danger > summary::before { background-color: var(--de-danger); }
+
+/* ---- Vazifalar ro'yxati (🎯 Bu darsdan keyin siz) ---- */
+.md-typeset .task-list-indicator::before { background-color: var(--de-line); }
+.md-typeset [type=checkbox]:checked + .task-list-indicator::before { background-color: var(--de-accent); }
 
 /* ---- Bosh sahifa (mundarija) ---- */
 .home { max-width: 60rem; margin: 0 auto; }
 .home h1 { font-size: 2.4rem; line-height: 1.1; margin-bottom: .8rem; }
 .home h2 { margin-top: 2.6rem; }
-.home .lead { font-size: 1rem; color: var(--se-muted); }
+.home .lead { font-size: 1rem; color: var(--de-muted); }
 
 .home .now {
   display: flex; gap: .8rem; align-items: center; flex-wrap: wrap;
   margin: 1.4rem 0 .4rem; padding: .7rem 1rem;
-  background: var(--se-lamp-soft); border: 1px solid var(--se-lamp); border-radius: 6px;
+  background: var(--de-hi-soft); border: 1px solid var(--de-hi); border-radius: 6px;
 }
 .home .now-label {
   font-family: var(--md-code-font-family); font-size: .7rem; font-weight: 600;
   text-transform: uppercase; letter-spacing: .06em;
-  background: var(--se-lamp); color: var(--se-lamp-ink); padding: .1rem .5rem; border-radius: 3px;
+  background: var(--de-hi); color: #fff; padding: .1rem .5rem; border-radius: 3px;
 }
-.home .now a { font-weight: 600; color: var(--se-ink); }
+.home .now a { font-weight: 600; color: var(--de-ink); }
 
 .md-typeset details.track {
-  border: 1px solid var(--se-line); border-radius: 6px; background: var(--se-panel);
+  border: 1px solid var(--de-line); border-left-width: 1px; border-radius: 6px; background: var(--de-panel);
   margin: .7rem 0; box-shadow: none; font-size: .8rem; padding: 0;
 }
+.md-typeset details.track[open] { border-color: var(--de-accent); }
 .md-typeset details.track > summary {
   display: flex; gap: .8rem; align-items: baseline; cursor: pointer;
   padding: .75rem 2.4rem .75rem 1rem; background: transparent; border: 0;
-  font-weight: 600; color: var(--se-ink);
+  font-weight: 600; color: var(--de-ink);
 }
 .md-typeset details.track > summary::before { display: none; }
-.md-typeset details.track > summary::after { top: .85rem; right: 1rem; color: var(--se-muted); }
+.md-typeset details.track > summary::after { top: .85rem; right: 1rem; color: var(--de-muted); }
 .md-typeset details.track > summary .no {
-  font-family: var(--md-code-font-family); color: var(--se-accent); min-width: 2ch;
+  font-family: var(--md-code-font-family); color: var(--de-accent); min-width: 2ch;
 }
 .md-typeset details.track > summary .nm { flex: 1; }
-.md-typeset details.track > summary .st { font-size: .75rem; color: var(--se-muted); font-weight: 400; }
+.md-typeset details.track > summary .st { font-size: .75rem; color: var(--de-muted); font-weight: 400; }
 .md-typeset details.track .in { padding: 0 1rem 1rem; }
 .md-typeset details.track .in p { margin: 0 0 .6rem; }
 .md-typeset details.track table { display: table; width: 100%; font-size: .78rem; border: 0; box-shadow: none; }
-.md-typeset details.track td { border-top: 1px solid var(--se-line); padding: .45rem .6rem; vertical-align: top; }
+.md-typeset details.track td { border-top: 1px solid var(--de-line); padding: .45rem .6rem; vertical-align: top; }
 .md-typeset details.track td:first-child {
-  white-space: nowrap; font-weight: 600; width: 1%; padding-right: 1.2rem; color: var(--se-muted);
+  white-space: nowrap; font-weight: 600; width: 1%; padding-right: 1.2rem; color: var(--de-muted);
   font-family: var(--md-code-font-family);
 }
 
 .md-typeset .tag {
-  font-size: .68rem; border: 1px solid var(--se-line); border-radius: 3px;
-  padding: .02rem .4rem; margin-left: .35rem; color: var(--se-muted); white-space: nowrap;
+  font-size: .68rem; border: 1px solid var(--de-line); border-radius: 3px;
+  padding: .02rem .4rem; margin-left: .35rem; color: var(--de-muted); white-space: nowrap;
 }
-.md-typeset .tag.ok { border-color: var(--se-lamp); background: var(--se-lamp-soft); color: var(--se-ink); }
-.md-typeset a.tag:hover { border-color: var(--se-accent); color: var(--se-accent); }
+.md-typeset .tag.ok { border-color: var(--de-accent); background: var(--de-accent-soft); color: var(--de-ink); }
+.md-typeset a.tag:hover { border-color: var(--de-hi); color: var(--de-hi); }
 
 .md-typeset table.plain { display: table; width: 100%; border: 0; box-shadow: none; font-size: .8rem; }
-.md-typeset table.plain td { border-top: 1px solid var(--se-line); }
-.md-typeset table.plain td.num { font-family: var(--md-code-font-family); color: var(--se-accent); width: 2.5rem; text-align: center; }
-.home .note { color: var(--se-muted); margin-top: 1rem; }
+.md-typeset table.plain td { border-top: 1px solid var(--de-line); }
+.md-typeset table.plain td.num { font-family: var(--md-code-font-family); color: var(--de-accent); width: 2.5rem; text-align: center; }
+.home .note { color: var(--de-muted); margin-top: 1rem; }
 .home ol.try li { margin-bottom: .3rem; }
 
 .home .md-typeset__scrollwrap, .home .md-typeset__table, .home .scroll { display: block; width: 100%; margin: 0; }

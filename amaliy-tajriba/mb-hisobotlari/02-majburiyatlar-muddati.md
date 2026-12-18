@@ -2,7 +2,7 @@
 
 > ⏱️ O'qish: 1,5 soat · 📊 Daraja: o'rta-yuqori · 🧩 SQL: `CASE` bilan savatga ajratish, grafikni bo'laklash, ulush bilan bo'lish, parametr bloki
 
-## Bu nima, qayerda ishlatiladi, maqsadi
+## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
 **Nima:** bankning barcha majburiyatlari (depozitlar, olingan kreditlar, chiqarilgan qog'ozlar va boshqalar) **qachon qaytarilishi kerakligi** bo'yicha muddat savatlariga bo'lingan jadval. Qatorlar majburiyat turi, ustunlar muddat.
 
@@ -15,7 +15,7 @@
 
 **Muhit:** bu hisobot lakehouse'da emas, to'g'ridan-to'g'ri bankning asosiy tizimida (Oracle) yozildi.
 
-## 📖 Atamalar
+## 📖 Bu darsdagi atamalar
 
 | Atama | Oddiy tilda | Hayotiy misol |
 |---|---|---|

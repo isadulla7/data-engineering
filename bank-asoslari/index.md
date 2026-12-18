@@ -8,7 +8,7 @@ Dasturchi va data engineer uchun bank ishi: bank qanday ishlaydi va pul topadi, 
 > **Qanday o'qish.** Bir vaqtda bitta mavzu, oddiy misol bilan. Har darsda interaktiv misol (simulyator, kalkulyator yoki chizma) bor. Dars oxiridagi atamalar lug'ati va testdagi savollarga avval o'zingiz javob bering, keyin oching.
 
 > [!NOTE]
-> 1–7-bosqichlar interaktiv sahifalar: ular saytning umumiy dizaynidan farq qiladi va yangi sahifada ochiladi. Sahifaning yuqorisidagi bosqichlar menyusi orqali kerakli joyga o'tasiz.
+> 0–7-bosqichlar interaktiv sahifalar: simulyator va kalkulyatorlar sababli alohida sahifada ochiladi, lekin rang va shriftlar saytning qolgan qismi bilan bir xil. Saytga qaytish uchun yuqoridagi yashil paneldan foydalaning, kerakli bosqichga esa bosqichlar menyusi orqali o'tasiz.
 
 ## Darslar
 
