@@ -34,8 +34,13 @@ flowchart LR
     PNL --> H4["4-jadval: foiz tahlili"]
     Q --> H18["18-jadval: majburiyatlar muddati"]
     D --> H18
-    H18 --> H164["16.4: 30 kunlik chiqim"]
-    H164 --> H161["16.1: LCR va NSFR"]
+    Q --> H17["17-jadval: aktivlar muddati"]
+    H17 --> LIK["16.2 HQLA, 16.3 kirim, 16.5 RSF"]
+    H18 --> LIK2["16.4 chiqim, 16.6 ASF"]
+    Q -.->|"yetishmagan bo'laklar"| LIK
+    Q -.-> LIK2
+    LIK --> H161["16.1: LCR va NSFR"]
+    LIK2 --> H161
     T --> AC["Xizmat nuqtalari va kanallari"]
     C --> RP["Bog'liq shaxslar"]
     D --> DV["Derivativlar"]
@@ -51,7 +56,7 @@ Strelka "shundan quriladi" degani. Masalan, 16.1 ni 18-jadval tayyor bo'lmagunch
 |---|---|---|
 | 1 | [3- va 4-jadval: daromad va foiz tahlili](01-daromad-va-foiz.md) | yil boshidan yig'indi, ishora, hisob → qator moslik jadvali, yaxlitlash tartibi |
 | 2 | [18-jadval: majburiyatlar muddati](02-majburiyatlar-muddati.md) | muddat savatlari, kredit grafigini bo'laklash, kafolat ulushi, parametrlar |
-| 3 | [16.4 va 16.1: likvidlik (LCR, NSFR)](03-likvidlik.md) | bir hisobotdan ikkinchisini qurish, koeffitsient qoidalari, NULL va 0 farqi |
+| 3 | [Likvidlik bloki 16.1–16.6 (HQLA, kirim, chiqim, RSF, ASF, LCR, NSFR)](03-likvidlik.md) | nima qayerdan keladi, qoidalar jadvali + savat oralig'i, HQLA cheklovi, valyuta bo'yicha sof chiqim, idempotent yuklash |
 | 4 | [Xizmat nuqtalari va kanallari](04-xizmat-nuqtalari.md) | ID prefiksi, faollik oynasi, joriy + arxiv jadval, zaxira koordinata |
 | 5 | [Bank bilan bog'liq shaxslar](05-bogliq-shaxslar.md) | kalitlar zanjiri bilan moslashtirish, to'liqlik tekshiruvi, maskalash |
 | 6 | [Derivativlar: forward va svop](06-derivativlar.md) | bitim oyoqlarini juftlash, ikki ma'lumotnoma bitta kalit bilan |

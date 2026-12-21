@@ -232,4 +232,4 @@ Natija: qatorlarning taxminan uchdan ikki qismi mos. Qolgan farqlarning ko'pi ik
 
 📁 **Haqiqiy hujjat:** `cb_reports/07_980_18jadval/` (yopiq repo; to'liq so'rov va farq kitobi shu yerda)
 
-⬅️ [Daromad va foiz](01-daromad-va-foiz.md) · ➡️ [Likvidlik: LCR va NSFR](03-likvidlik.md)
+⬅️ [Daromad va foiz](01-daromad-va-foiz.md) · ➡️ [Likvidlik bloki 16.1–16.6](03-likvidlik.md)

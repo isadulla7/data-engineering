@@ -11,8 +11,12 @@ Bu sahifa butun bo'limni bitta joyga yig'adi: har hisobot nima, qanday quriladi,
 | 3-jadval | Yil boshidan daromad va xarajat, milliy / chet el | daromad-xarajat aylanmalari | YTD, sinf ishorasi, moslik jadvali, yaxlitlash tartibi | [01](01-daromad-va-foiz.md) |
 | 4-jadval | Foiz daromadi va xarajati mijoz turi bo'yicha | shu manba, faqat foiz hisoblari | qisman hisoblar, sarlavha qatorlari | [01](01-daromad-va-foiz.md) |
 | 18-jadval | Majburiyatlar muddat savatlarida | qoldiqlar, shartnomalar, grafiklar | 5 usul, grafikni bo'laklash, kafolat ulushi, parametrlar | [02](02-majburiyatlar-muddati.md) |
-| 16.4 | 30 kunlik chiqim | 18-jadval | manba qator + ustun + koeffitsient | [03](03-likvidlik.md) |
-| 16.1 | LCR va NSFR | 16.2–16.6 | kirim 75% cheklovi, NULL va 0 | [03](03-likvidlik.md) |
+| 16.2 | HQLA: tez pulga aylanadigan aktivlar | 17-jadval | darajalar, 40% va 15% cheklov har ustunga alohida | [03](03-likvidlik.md) |
+| 16.3 | 30 kunlik kirim | 17-jadval + kunlik qoldiq (199xx) | 1-30 kun savatlari, 50% / 100% / 0% | [03](03-likvidlik.md) |
+| 16.4 | 30 kunlik chiqim | 18-jadval + kunlik qoldiq (9xxxx) | manba qator + savat oralig'i + koeffitsient | [03](03-likvidlik.md) |
+| 16.5 | RSF: zarur barqaror pul | 17-jadval + kunlik qoldiq | savat oralig'i (1 yilgacha / ko'p) × koeffitsient | [03](03-likvidlik.md) |
+| 16.6 | ASF: mavjud barqaror pul | 18-jadval + kapital (3-5-sinf) | majburiyat muddati qancha uzoq, shuncha barqaror | [03](03-likvidlik.md) |
+| 16.1 | LCR va NSFR | 16.2–16.6 jami qatorlari + jami aktivlar | kirim 75% cheklovi, valyuta bo'yicha alohida, NULL va 0 | [03](03-likvidlik.md) |
 | Xizmat nuqtalari | Bankomat, kiosk, kassa, kanallar | qurilma ro'yxatlari, tranzaksiyalar | prefiksli ID, faollik oynasi, joylashuv zinapoyasi | [04](04-xizmat-nuqtalari.md) |
 | Bog'liq shaxslar | Rahbarlar, qarindoshlar, xodimlar, bog'liq korxonalar | reyestr, mijozlar, HR | kalitlar zanjiri, to'liqlik, maskalash | [05](05-bogliq-shaxslar.md) |
 | Derivativlar | Forward va svop bitimlari, kontragentlar | balansdan tashqari provodkalar | oyoqlarni juftlash, qo'shimcha jadval | [06](06-derivativlar.md) |
