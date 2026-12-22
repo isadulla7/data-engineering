@@ -32,9 +32,9 @@
 
 | Qator | Ma'nosi | Formula |
 |---|---|---|
-| **l1** | 17101 hisobining so'm ekvivalentidagi qismi, teskari ishora bilan | `l1 = −(17101 qoldig'i)` |
-| **l2** | Valyuta pozitsiyasi hisoblari (birinchi guruh) | qoldiqlar yig'indisi |
-| **l3** | Valyuta pozitsiyasi hisoblari (ikkinchi guruh) | qoldiqlar yig'indisi |
+| **l1** | Balansdagi valyuta pozitsiyasi: **17101** hisobining so'm ekvivalentidagi qismi, teskari ishora bilan | `l1 = −(17101 qoldig'i)` |
+| **l2** | Balansdan tashqari: valyuta bitimlari bo'yicha **olinadigan** valyuta (talab) | 925xx, 927xx ning talab hisoblari yig'indisi |
+| **l3** | Balansdan tashqari: valyuta bitimlari bo'yicha **beriladigan** valyuta (majburiyat) | 925xx, 927xx ning majburiyat hisoblari yig'indisi |
 | **l4** | Umumiy ochiq pozitsiya | `l4 = l1 + (l2 − l3)` |
 | **l5** | Kapital talabi | `l5 = ABS(l4) × 0.08` |
 
@@ -51,6 +51,19 @@
 > [!TIP]
 > **Nega `ABS`?** Pozitsiya musbat (valyuta ko'p) yoki manfiy (valyuta kam) bo'lishi mumkin. Ikkalasida ham kurs "noto'g'ri" tomonga yursa zarar bor. Shuning uchun risk ishoraga qaramaydi, faqat **kattalikka** qaraydi.
 
+### Qaysi schotlardan olinadi?
+
+| Qator | Schotlar | Bu nima |
+|---|---|---|
+| **l1** | **17101**, so'm qismi | Bank valyuta sotib olsa yoki sotsa, valyuta tomoni 17101 ning valyuta hisobida, so'm tomoni esa 17101 ning so'm hisobida turadi. So'm tomoni "bank valyutaga qancha so'm bog'lagan"ini ko'rsatadi. |
+| **l2** | **92503, 92705, 92716, 92717, 92728, 92736** | Spot, forvard, svop, opsion, fyuchers bitimlarida bankka **kelishi kerak** bo'lgan valyuta. Hali kelmagan, shuning uchun balansdan tashqarida (9-sinf). |
+| **l3** | **92501, 92701, 92709, 92710, 92724, 92732** | Shu bitimlar bo'yicha bank **berishi kerak** bo'lgan valyuta. |
+| l4, l5 | — | formula |
+
+**Nega 9-sinf ham kerak?** Bank bugun "bir oydan keyin 1 mln $ sotib olaman" deb forvard tuzsa, balansda hech narsa o'zgarmaydi. Lekin kurs riski **bugundan** bor. Shuning uchun balans (l1) va balansdan tashqari (l2 − l3) pozitsiyalar qo'shiladi. Derivativ turlari haqida: [Derivativlar darsi](../mb-hisobotlari/10-derivativlar.md).
+
+**Nega aynan 17101 ning so'm qismi?** Valyutadagi hamma aktiv va majburiyatni alohida yig'ish shart emas: bank valyutani har konvertatsiya qilganida farq shu schotda yig'iladi. Bitta schot butun balans pozitsiyasini beradi.
+
 ### Qatorlar uchun hisoblar qanday tanlandi?
 
 Har bir qatorga qaysi balans hisoblari kirishi etalon Excel'dagi formulalardan olindi: etalonda har bir katak qaysi hisoblar yig'indisidan iboratligi yozilgan. Biz bu bog'lanishni SQL ichiga qattiq yozib qo'ymasdan, alohida **moslik jadvali**ga (`ref.w_crs055c_acc_map`) chiqardik:
@@ -58,8 +71,8 @@ Har bir qatorga qaysi balans hisoblari kirishi etalon Excel'dagi formulalardan o
 | `part` | `line_code` | `bal` (5 xonali hisob) | `sign` |
 |---|---|---|---|
 | 6a | l1 | 17101 | −1 |
-| 6a | l2 | *valyuta pozitsiyasi hisoblari, 1-guruh* | 1 |
-| 6a | l3 | *valyuta pozitsiyasi hisoblari, 2-guruh* | 1 |
+| 6a | l2 | 92503, 92705, 92716, 92717, 92728, 92736 (har biri alohida qator) | 1 |
+| 6a | l3 | 92501, 92701, 92709, 92710, 92724, 92732 (har biri alohida qator) | 1 |
 
 > [!NOTE]
 > **Nega moslik jadvali?** Hisoblar ro'yxati MB qoidasi o'zgarsa o'zgaradi. SQL'ni o'zgartirmasdan faqat jadvaldagi qatorni almashtirish yetarli bo'ladi. Data engineeringda bu **konfiguratsiyani koddan ajratish** deyiladi.

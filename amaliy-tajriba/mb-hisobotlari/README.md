@@ -19,56 +19,63 @@
 
 ```mermaid
 flowchart LR
-    subgraph ABS["Bankning asosiy tizimi (ABS)"]
-        P[Provodkalar]
-        Q[Qoldiqlar]
-        D[Shartnomalar: depozit, kredit, bitim]
-        C[Mijozlar]
-        T[Karta tranzaksiyalari]
+    subgraph SCH["Schotlar (balans rejasi)"]
+        S1["1-sinf: aktivlar"]
+        S2["2-sinf: majburiyatlar"]
+        S3["3-sinf: kapital"]
+        S45["4, 5-sinf: daromad, xarajat"]
+        S9["9-sinf: balansdan tashqari"]
     end
-    subgraph LH["Lakehouse"]
-        PNL[Daromad-xarajat jadvali]
-    end
-    P --> PNL
-    PNL --> H3["3-jadval: daromad va xarajat"]
-    PNL --> H4["4-jadval: foiz tahlili"]
-    Q --> H18["18-jadval: majburiyatlar muddati"]
-    D --> H18
-    Q --> H17["17-jadval: aktivlar muddati"]
-    H17 --> LIK["16.2 HQLA, 16.3 kirim, 16.5 RSF"]
-    H18 --> LIK2["16.4 chiqim, 16.6 ASF"]
-    Q -.->|"yetishmagan bo'laklar"| LIK
-    Q -.-> LIK2
-    LIK --> H161["16.1: LCR va NSFR"]
-    LIK2 --> H161
-    T --> AC["Xizmat nuqtalari va kanallari"]
-    C --> RP["Bog'liq shaxslar"]
-    D --> DV["Derivativlar"]
-    D --> CR["Kredit modeli (CRED)"]
-    C --> CR
+    S1 --> A17["17-jadval"]
+    S2 --> M18["18-jadval"]
+    S45 --> D34["3 va 4-jadval"]
+    A17 --> L["16.2, 16.3, 16.5"]
+    M18 --> L2["16.4, 16.6"]
+    S3 --> L2
+    S9 --> L2
+    L --> R161["16.1: LCR, NSFR"]
+    L2 --> R161
+    S9 --> FX["6а valyuta riski"]
+    S1 -->|"17101"| FX
+    S45 --> OP["6б operatsion risk"]
+    A17 --> BR["6г, 6д foiz riski"]
+    M18 --> BR
+    S1 --> RWA["6, 6.1, 6.2: RWA"]
+    S9 --> RWA
+    FX --> K5["5-jadval:<br/>kapital yetarliligi"]
+    OP --> K5
+    BR --> K5
+    RWA --> K5
+    S3 --> K5
 ```
 
-Strelka "shundan quriladi" degani. Masalan, 16.1 ni 18-jadval tayyor bo'lmaguncha to'g'ri hisoblab bo'lmaydi.
+Strelka "shundan quriladi" degani. Masalan, 16.1 ni 17- va 18-jadval tayyor bo'lmaguncha hisoblab bo'lmaydi. Xizmat nuqtalari, bog'liq shaxslar, derivativlar va kredit modeli alohida turadi: ular MB ning boshqa (RegTech) platformasiga boradi.
 
 ## Darslar tartibi
 
-| № | Dars | Asosiy g'oya |
-|---|---|---|
-| 1 | [3- va 4-jadval: daromad va foiz tahlili](01-daromad-va-foiz.md) | yil boshidan yig'indi, ishora, hisob → qator moslik jadvali, yaxlitlash tartibi |
-| 2 | [18-jadval: majburiyatlar muddati](02-majburiyatlar-muddati.md) | muddat savatlari, kredit grafigini bo'laklash, kafolat ulushi, parametrlar |
-| 3 | [Likvidlik bloki 16.1–16.6 (HQLA, kirim, chiqim, RSF, ASF, LCR, NSFR)](03-likvidlik.md) | nima qayerdan keladi, qoidalar jadvali + savat oralig'i, HQLA cheklovi, valyuta bo'yicha sof chiqim, idempotent yuklash |
-| 4 | [Xizmat nuqtalari va kanallari](04-xizmat-nuqtalari.md) | ID prefiksi, faollik oynasi, joriy + arxiv jadval, zaxira koordinata |
-| 5 | [Bank bilan bog'liq shaxslar](05-bogliq-shaxslar.md) | kalitlar zanjiri bilan moslashtirish, to'liqlik tekshiruvi, maskalash |
-| 6 | [Derivativlar: forward va svop](06-derivativlar.md) | bitim oyoqlarini juftlash, ikki ma'lumotnoma bitta kalit bilan |
-| 7 | [Kredit modeli (CRED), 1-bosqich](07-kredit-modeli.md) | qatlamli view'lar, sozlamalar va kod lug'ati, aylanma tengligi |
-| 8 | [Xulosalar va test](08-xulosalar.md) | butun bo'lim bitta sahifada + mustahkamlash testi |
+Tartib tasodifiy emas: har dars oldingisining natijasini ishlatadi. **1-darsdan boshlang**, u qolganlarining kaliti.
 
-## To'xtatilgan ish: 6в (ulushli qog'ozlar riski)
-
-w_crs055C hisobotida 6a va 6b dan keyin **6в** jadvali ham bor: bank ushlab turgan aksiyalar narxi tushsa qancha yo'qotishi mumkin. Ish to'xtatildi, chunki MB yo'riqnomasida bu bo'lim hali yozilmagan (qaysi hisoblar, qanday koeffitsient), etalonda esa qatorlar nolga teng.
+| № | Dars | Qaysi schotlardan | Nimani o'rganasiz |
+|---|---|---|---|
+| **1** | [Schotlar rejasi: qaysi schot qaysi hisobotga](01-schotlar-rejasi.md) | hammasi | hisob raqamini o'qish, ishora, birlik, umumiy xarita, 1-jadval |
+| **2** | [3- va 4-jadval: daromad va foiz](02-daromad-va-foiz.md) | 4xxxx, 5xxxx | yil boshidan yig'indi, moslik jadvali, yaxlitlash tartibi |
+| **3** | [17-jadval: aktivlar muddati](03-aktivlar-17.md) | 1-sinf | muddat savatlari, kredit grafigini oxiridan qoplash |
+| **4** | [18-jadval: majburiyatlar muddati](04-majburiyatlar-18.md) | 2-sinf | besh usul, kafolat ulushi, parametrlar |
+| **5** | [16.1–16.6: likvidlik, LCR va NSFR](05-likvidlik.md) | 17 va 18 orqali, 3-sinf, 9-sinf | qoidalar jadvali, cheklovlar, har qatorning manbasi |
+| 5a | [6а: valyuta riski](../w-crs055c/01-valyuta-riski.md) | 17101, 925xx, 927xx | kalendar, `LEAD` |
+| 5b | [6б: operatsion risk](../w-crs055c/02-operatsion-risk.md) | 4xxxx, 5xxxx | 3 yillik o'rtacha, pog'onali stavka |
+| **6** | [6в, 6г, 6д: bozor riski](06-bozor-riski.md) | 107xx, 118xx, 223xx | uzun va qisqa pozitsiya, muddat narvoni |
+| **7** | [6, 6.1, 6.2: riskka tortilgan aktivlar](07-rwa.md) | 1-sinf, 9-sinf | risk foizlari, QYK, KGN, 5-jadvalga yo'l |
+| 8 | [Xizmat nuqtalari va kanallari](08-xizmat-nuqtalari.md) | schot yo'q | ID prefiksi, faollik oynasi |
+| 9 | [Bank bilan bog'liq shaxslar](09-bogliq-shaxslar.md) | schot yo'q | kalitlar zanjiri, maskalash |
+| 10 | [Derivativlar: forward va svop](10-derivativlar.md) | 925xx, 927xx | bitim oyoqlarini juftlash |
+| 11 | [Kredit modeli (CRED)](11-kredit-modeli.md) | kredit kartochkasi, 12xxx–157xx | qatlamli view'lar, kod lug'ati |
+| **12** | [Xulosalar va test](12-xulosalar.md) | hammasi bitta jadvalda | takrorlash va 20 savol |
 
 > [!TIP]
-> **Saboq:** qoida yozilmagan joyda o'zingiz qoida o'ylab topmang. "Nima uchun to'xtatildi va qaytganda nimadan boshlash kerak" degan qisqa izoh qoldiring. Qaytganda 6a dagi kalendar va qoldiq mantig'ini qayta ishlatish mumkin.
+> Savol tug'ilsa: **"bu schot qayerga boradi?"** → 1-dars. **"Bu qator qayerdan olinadi?"** → shu hisobot darsining "Har qator qaysi schotlardan" bo'limi. **"Bu so'z nima degani?"** → darsning atamalar jadvali yoki 12-darsdagi lug'at.
+
+**Hali tugamagan:** 6-jadvalda kreditlarni risk ustunlariga aniq bo'lish (QYK va garov ma'lumoti kutilmoqda), 5-jadval (6 dan keyin quriladi). Ikkalasining mantig'i 7-darsda.
 
 ## Har bir darsning tuzilishi
 
@@ -76,8 +83,10 @@ w_crs055C hisobotida 6a va 6b dan keyin **6в** jadvali ham bor: bank ushlab tur
 |---|---|
 | Bu nima, qayerda ishlatiladi, maqsadi | Hisobot kimga va nima uchun kerakligini bilmasdan qoida tanlab bo'lmaydi |
 | Atamalar | Har bir yangi so'z oddiy tilda va hayotiy misol bilan |
+| **Har qator qaysi schotlardan** | Hisobotning har qatori uchun schot kodlari yoki manba jadval qatori |
 | Mantiq | Qadamma-qadam, sxema bilan, o'ylab topilgan sonlar bilan misol |
 | Tekshiruv va saboqlar | Etalon bilan qanday solishtirildi, qanday tuzoqlar chiqdi |
+| Tez-tez chiqadigan savollar | "Nega bunday?" degan savollarga qisqa javob |
 | Haqiqiy hujjat | Yopiq repodagi papka |
 
-⬅️ [Amaliy tajriba bo'limiga qaytish](../README.md)
+⬅️ [Amaliy tajriba bo'limiga qaytish](../README.md) · ➡️ [01 — Schotlar rejasi](01-schotlar-rejasi.md)

@@ -77,14 +77,18 @@ nav:
           - "W_CRS055O, Income": amaliy-tajriba/w-crs055c/05-income-w-crs055o.md
       - "9. Amaliy ish: MB hisobotlari":
           - Kirish: amaliy-tajriba/mb-hisobotlari/README.md
-          - "3- va 4-jadval: daromad va foiz": amaliy-tajriba/mb-hisobotlari/01-daromad-va-foiz.md
-          - "18-jadval: majburiyatlar muddati": amaliy-tajriba/mb-hisobotlari/02-majburiyatlar-muddati.md
-          - "16.1–16.6: likvidlik bloki": amaliy-tajriba/mb-hisobotlari/03-likvidlik.md
-          - Xizmat nuqtalari: amaliy-tajriba/mb-hisobotlari/04-xizmat-nuqtalari.md
-          - "Bog'liq shaxslar": amaliy-tajriba/mb-hisobotlari/05-bogliq-shaxslar.md
-          - Derivativlar: amaliy-tajriba/mb-hisobotlari/06-derivativlar.md
-          - "Kredit modeli (CRED)": amaliy-tajriba/mb-hisobotlari/07-kredit-modeli.md
-          - Xulosalar va test: amaliy-tajriba/mb-hisobotlari/08-xulosalar.md
+          - "1. Schotlar rejasi (kalit dars)": amaliy-tajriba/mb-hisobotlari/01-schotlar-rejasi.md
+          - "2. Daromad va foiz: 3, 4-jadval": amaliy-tajriba/mb-hisobotlari/02-daromad-va-foiz.md
+          - "3. Aktivlar muddati: 17-jadval": amaliy-tajriba/mb-hisobotlari/03-aktivlar-17.md
+          - "4. Majburiyatlar muddati: 18-jadval": amaliy-tajriba/mb-hisobotlari/04-majburiyatlar-18.md
+          - "5. Likvidlik: 16.1–16.6": amaliy-tajriba/mb-hisobotlari/05-likvidlik.md
+          - "6. Bozor riski: 6в, 6г, 6д": amaliy-tajriba/mb-hisobotlari/06-bozor-riski.md
+          - "7. RWA: 6, 6.1, 6.2": amaliy-tajriba/mb-hisobotlari/07-rwa.md
+          - "8. Xizmat nuqtalari": amaliy-tajriba/mb-hisobotlari/08-xizmat-nuqtalari.md
+          - "9. Bog'liq shaxslar": amaliy-tajriba/mb-hisobotlari/09-bogliq-shaxslar.md
+          - "10. Derivativlar": amaliy-tajriba/mb-hisobotlari/10-derivativlar.md
+          - "11. Kredit modeli (CRED)": amaliy-tajriba/mb-hisobotlari/11-kredit-modeli.md
+          - "12. Xulosalar va test": amaliy-tajriba/mb-hisobotlari/12-xulosalar.md
       - "Amaliy tajriba haqida": amaliy-tajriba/README.md
 
 extra_css:

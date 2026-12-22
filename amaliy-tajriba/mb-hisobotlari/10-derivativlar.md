@@ -1,4 +1,4 @@
-# 06 — Derivativlar: forward va svop bitimlari
+# 10 — Derivativlar: forward va svop bitimlari
 
 > ⏱️ O'qish: 45 daqiqa · 📊 Daraja: o'rta · 🧩 SQL: provodkalardan bitim tiklash, oyoqlarni juftlash, qo'lda to'ldiriladigan qo'shimcha jadval
 
@@ -10,6 +10,8 @@
 - **kontragentlar:** bitimning ikkinchi tomoni: kim, qaysi davlatdan, qanday reytingi bor (11 ga yaqin maydon).
 
 **Qayerda ishlatiladi:** MB banklarning bir-biriga va chet el banklariga nisbatan valyuta majburiyatlarini kuzatadi: kurs keskin o'zgarsa kim kimga qancha qarzdor bo'lib qoladi.
+
+**Qaysi schotlardan:** balansdan tashqari **927xx** (va spot uchun 925xx). To'liq jadval [1-bo'limda](#1-bitim-tizimda-qanday-korinadi).
 
 **Maqsadi:** buxgalteriya provodkalaridan har bir bitimni to'liq tiklash va uni to'g'ri kontragentga bog'lash.
 
@@ -30,6 +32,17 @@
 ## 1. Bitim tizimda qanday ko'rinadi
 
 Bankda "derivativlar" degan alohida jadval yo'q. Bitim **balansdan tashqari hisoblarda** provodka bo'lib yashaydi: har oyoq uchun alohida hisob guruhi bor (forward sotib olish, forward sotish, svop sotib olish, svop sotish).
+
+| Bitim turi | Bank **sotadi** (majburiyat) | Bank **sotib oladi** (talab) |
+|---|---|---|
+| spot (2 ish kunigacha) | 92501 | 92503 |
+| fyuchers | 92701 | 92705 |
+| **forward** | **92709** | **92716** |
+| yetkazib berilmaydigan forward (NDF) | 92710 | 92717 |
+| opsion | 92724 | 92728 |
+| **svop** | **92732** | **92736** |
+
+Shu schotlar 6а jadvalida ham bor: o'ng ustun l2 (talab), chap ustun l3 (majburiyat), ya'ni [valyuta riski](../w-crs055c/01-valyuta-riski.md) bir manbadan oladi. Har bitim ikki provodka: masalan, forwardda dollar sotib olinsa, 92716 ga dollar, 92709 ga so'm yoziladi.
 
 | Hodisa | Provodka |
 |---|---|
@@ -112,6 +125,14 @@ Bitim maqsadi uchun tizimda hech qanday manba yo'q edi, shuning uchun hamma biti
 > [!TIP]
 > **Saboq:** "tizimda yo'q" maydonni hech qachon jim to'ldirmang. Qo'shimcha jadval + kim to'ldirishi + hujjatdagi ochiq savol: uchalasi birga.
 
+## ❓ Tez-tez chiqadigan savollar
+
+**Bitim foydasi yoki zarari qayerda?** Balansda: qayta baholash foydasi 169xx (17-jadval, 14-qator), zarari 228xx (18-jadval, 9-qator). 927xx faqat bitim summasini saqlaydi.
+
+**Bitim yo'q oyda nima topshiriladi?** Bo'sh fayl. "Bitim yo'q" ham javob, lekin u schotlar qoldig'i va aylanmasi 0 ekani bilan tasdiqlanadi.
+
+**Spot nega derivativ ro'yxatida yo'q?** Spot ikki kun ichida yopiladi, bu oddiy ayirboshlash. Lekin valyuta riskida u ham hisobga olinadi.
+
 ## 🧠 Esda qolarli xulosa
 
 | Qoida | Nega |
@@ -140,4 +161,4 @@ Bitim maqsadi uchun tizimda hech qanday manba yo'q edi, shuning uchun hamma biti
 
 📁 **Haqiqiy hujjat:** `cb_reports/10_derivativlar/` (yopiq repo; maydonlar xaritasi shu yerda)
 
-⬅️ [Bog'liq shaxslar](05-bogliq-shaxslar.md) · ➡️ [Kredit modeli (CRED)](07-kredit-modeli.md)
+⬅️ [09 — Bog'liq shaxslar](09-bogliq-shaxslar.md) · ➡️ [11 — Kredit modeli (CRED)](11-kredit-modeli.md)

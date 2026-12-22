@@ -72,9 +72,9 @@ Etalon bilan farq chiqqanda birinchi savol: **ma'lumot** noto'g'rimi yoki **mant
 > [!TIP]
 > Bu ajratish vaqtni tejaydi. Ma'lumot to'g'ri bo'lsa, `WHERE` filtrlarini soatlab "tuzatish" befoyda; muammo hisoblar ro'yxatida. Ma'lumot noto'g'ri bo'lsa, SQL'ni qanchalik to'g'rilasangiz ham raqam mos kelmaydi.
 
-## 4. ≈85k farq → bitta kun 🔎
+## 4. Kichik farq → bitta kun 🔎
 
-Bir qatorda taxminan **85k** farq chiqdi. Uni katta jadvalda ko'z bilan topib bo'lmaydi, shuning uchun bosqichma-bosqich toraytirildi.
+Bir qatorda jamiga nisbatan juda kichik farq chiqdi. Uni katta jadvalda ko'z bilan topib bo'lmaydi, shuning uchun bosqichma-bosqich toraytirildi.
 
 **1-qadam: qaysi yil?** Yuqoridagi solishtirish farq bitta yilda ekanini ko'rsatdi.
 
@@ -91,7 +91,7 @@ ORDER BY mon;
 
 Bu yerda `legs_with_date` — [02-darsdagi](02-operatsion-risk.md) `legs` bilan bir xil, faqat yil o'rniga `oper_day` ustuni saqlangan. Xuddi shu oylik yig'indi iABS'dan ham olinib, yonma-yon qo'yildi. Oylardan faqat bittasida farq bor edi.
 
-**3-qadam: qaysi kun?** Xuddi shu so'rov, `DATE_TRUNC('month', …)` o'rniga `oper_day`, faqat o'sha oy uchun. Butun ≈85k farq **bitta operatsion kunga** to'plangani chiqdi.
+**3-qadam: qaysi kun?** Xuddi shu so'rov, `DATE_TRUNC('month', …)` o'rniga `oper_day`, faqat o'sha oy uchun. Butun farq **bitta operatsion kunga** to'plangani chiqdi.
 
 **4-qadam: qaysi provodka?** O'sha kunning shu hisoblar bo'yicha barcha provodkalari ikkala tizimdan olinib, qatorma-qator solishtirildi.
 

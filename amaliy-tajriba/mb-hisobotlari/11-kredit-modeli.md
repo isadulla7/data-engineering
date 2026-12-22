@@ -1,4 +1,4 @@
-# 07 — Kredit modeli (CRED), 1-bosqich
+# 11 — Kredit modeli (CRED), 1-bosqich
 
 > ⏱️ O'qish: 1,5 soat · 📊 Daraja: o'rta-yuqori · 🧩 SQL: qatlamli view'lar, sozlamalar jadvali, kod lug'ati, qoldiq va aylanma tengligi
 
@@ -9,6 +9,19 @@
 **Qayerda ishlatiladi:** MB kredit portfelini umumiy summa bilan emas, **shartnoma darajasida** kuzatadi: kim, qancha, qanday stavkada, qanday garov bilan olgan va qanday qaytaryapti.
 
 **Maqsadi (1-bosqich):** faqat bitta ish: MB modelidagi har bir maydonni bank tizimidan **to'g'ri o'qish**. Fayl yasash, platformaga yuklash va interfeys keyingi bosqichlarda.
+
+**Qaysi schotlardan:** ko'p maydon schotdan emas, **kredit kartochkasidan** (shartnoma, ariza, garov, grafik). Faqat qoldiq va aylanma maydonlari schotlardan, har kreditga biriktirilgan hisoblar orqali:
+
+| Nima | Schotlar |
+|---|---|
+| asosiy qarz | 123xx–156xx (masalan 12501, 14901, 15501) |
+| muddati o'tgan qarz | shu guruhlarning xx05 schotlari |
+| sud jarayonidagi | 157xx |
+| zaxira | xx99 (masalan 14999) |
+| hisoblangan foiz / muddati o'tgan foiz | 16305, 16307, 16309 / 16377, 16379 |
+| ishlatilmagan limit | 91809 |
+
+Kredit bilan hisob orasidagi bog'lanish hisob raqamidan taxmin qilinmaydi: bankda "kredit → hisoblar" jadvali bor, shundan olinadi.
 
 **Holat:** 14 ta view yozilgan, hali bankning haqiqiy bazasida kompilyatsiya qilinmagan.
 
@@ -92,7 +105,7 @@ Muhim qaror: lug'atda topilmagan kod **bo'sh** (NULL) qaytadi, "boshqa" yoki bir
 | Topilmasa NULL | tekshiruv so'rovi "tarjimasiz kodlar" ro'yxatini chiqaradi, lug'at to'ldiriladi |
 | Topilmasa "boshqa" | hisobot o'tadi, lekin noto'g'ri; hech kim sezmaydi |
 
-Bu 3-darsdagi "NULL va 0" saboqining o'zi.
+Bu [5-darsdagi](05-likvidlik.md) "ma'lumot yo'q ni 0 bilan yashirmang" saboqining o'zi.
 
 ## 4. Hisobot sanasi: zaxira zanjiri
 
@@ -166,6 +179,12 @@ View'lar tayyor bo'lgach, bitta tekshiruv skripti ketma-ket ishga tushiriladi:
 > [!TIP]
 > **Saboq:** katta modelni bazaga to'g'ridan-to'g'ri kirish imkoni yo'q holda yozsangiz, birinchi navbatda "mening taxminlarim bazaga mos keladimi" degan tekshiruvni yozing. Qolgan hamma tekshiruv shundan keyin ma'noga ega.
 
+## ❓ Tez-tez chiqadigan savollar
+
+**17-jadval ham kreditlarni ko'rsatadi, farqi nima?** 17 da "aholi kreditlari, 1 yilgacha: jami shuncha", bu yerda har shartnoma alohida qator. Ikkalasining jami summasi mos kelishi kerak: bu yaxshi tekshiruv.
+
+**Bu ma'lumot 6-jadvalga ham kerakmi?** Ha. Garov, sifat sinfi va zaxira [RWA hisobida](07-rwa.md) risk foizini belgilaydi.
+
 ## 🧠 Esda qolarli xulosa
 
 | Qoida | Nega |
@@ -196,4 +215,4 @@ View'lar tayyor bo'lgach, bitta tekshiruv skripti ketma-ket ishga tushiriladi:
 
 📁 **Haqiqiy hujjat:** `cb_reports/11_cred_1bosqich/` (yopiq repo)
 
-⬅️ [Derivativlar](06-derivativlar.md) · ➡️ [Xulosalar va test](08-xulosalar.md)
+⬅️ [10 — Derivativlar](10-derivativlar.md) · ➡️ [12 — Xulosalar va test](12-xulosalar.md)

@@ -1,4 +1,4 @@
-# 04 — Xizmat nuqtalari va masofaviy kanallar
+# 08 — Xizmat nuqtalari va masofaviy kanallar
 
 > ⏱️ O'qish: 45 daqiqa · 📊 Daraja: boshlang'ich-o'rta · 🧩 SQL: `UNION ALL`, prefiksli ID, `EXISTS` bilan faollik, zaxira qiymat (`COALESCE`)
 
@@ -12,6 +12,16 @@
 **Qayerda ishlatiladi:** MB bank xizmatlari mamlakat bo'ylab qanday tarqalganini ko'radi: qaysi tumanda nechta ishlaydigan bankomat bor, qaysi kanal faol.
 
 **Maqsadi:** har bir nuqtani **bitta** noyob ID, MB spravochnik kodi, holati va joylashuvi bilan berish.
+
+**Qaysi schotlardan:** **hech qaysi schotdan.** Bu balans hisoboti emas, qurilmalar va kanallar ro'yxati. Manbalar:
+
+| Nima | Qayerdan |
+|---|---|
+| bankomat, infokiosk | qurilmalar ro'yxati va to'lov tizimlarining terminal jadvallari |
+| ayirboshlash shoxobchasi, kassa | filial va kassa ma'lumotnomasi |
+| mobil ilova, internet-banking | foydalanuvchilar va sessiyalar jadvali |
+| faollik | karta tranzaksiyalari (joriy + arxiv) |
+| hudud kodi | MB hududlar spravochnigi |
 
 Bu hisobotda summa yo'q. Qiyinchilik boshqa joyda: bir nechta manbani bitta ro'yxatga takrorlarsiz yig'ish va bo'sh maydonlarni halol to'ldirish.
 
@@ -139,6 +149,12 @@ Qilingan ish:
 > [!TIP]
 > **Saboq:** data engineer yo'q ma'lumotni "o'ylab topmaydi". Bo'shliqni o'lchaydi, kim to'ldirishi kerakligini aniqlaydi va unga to'ldirish uchun tayyor shablon beradi.
 
+## ❓ Tez-tez chiqadigan savollar
+
+**Bankomatdagi naqd pul 101xx schotida turadi-ku, nega schot yo'q?** To'g'ri, puli balansda bor. Lekin bu hisobot "qancha pul bor" emas, "qayerda qanday nuqta bor" deb so'raydi.
+
+**Bitta bankomat ikki to'lov tizimida ishlasa-chi?** U ikki manbada ikki ID bilan turadi va ro'yxatga ikki marta tushishi mumkin. Prefiks ID takrorini yo'qotadi, lekin **qurilma** takrorini emas. Buni seriya raqami yoki bank reyestri bilan solishtirib topiladi.
+
 ## 🧠 Esda qolarli xulosa
 
 | Qoida | Nega |
@@ -167,4 +183,4 @@ Qilingan ish:
 
 📁 **Haqiqiy hujjat:** `cb_reports/08_mob_stat_access/` (yopiq repo)
 
-⬅️ [Likvidlik](03-likvidlik.md) · ➡️ [Bog'liq shaxslar](05-bogliq-shaxslar.md)
+⬅️ [07 — RWA](07-rwa.md) · ➡️ [09 — Bog'liq shaxslar](09-bogliq-shaxslar.md)

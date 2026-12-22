@@ -59,9 +59,9 @@ Mantiq: agar pul valyuta pozitsiyasi hisobi (17101) orqali kelgan bo'lsa, bu val
 
 | Qator | Valyutadan | Milliydan |
 |---|---|---|
-| 5b | 81 796 487 | **2 653 084** |
+| 5b | 7 400 | **300** |
 
-Lekin kurs farqi zarari **ta'rifiga ko'ra** valyuta bilan bog'liq: kurs o'zgarmasa, bu zarar umuman bo'lmaydi. "Milliy valyutadagi operatsiyadan kurs farqi" degan narsa mantiqan mavjud emas. Demak 2 653 084 noto'g'ri ustunga tushgan.
+Lekin kurs farqi zarari **ta'rifiga ko'ra** valyuta bilan bog'liq: kurs o'zgarmasa, bu zarar umuman bo'lmaydi. "Milliy valyutadagi operatsiyadan kurs farqi" degan narsa mantiqan mavjud emas. Demak bu 300 noto'g'ri ustunga tushgan.
 
 **Sabab.** Umumiy qoida (17101 → valyuta, aks holda → milliy) **barcha qatorlarga** bir xil qo'llangan. 4b (454xx) va 5b (553xx) provodkalarining bir qismida korrespondent hisob 17101 emas edi (kurs farqi boshqa hisoblar orqali ham yoziladi). Qoida ularni "milliy" deb belgiladi.
 
@@ -73,7 +73,7 @@ Lekin kurs farqi zarari **ta'rifiga ko'ra** valyuta bilan bog'liq: kurs o'zgarma
 | 5b | 553xx | **butun summa** → `from_foreign_oper_sum_eqv`, `from_local_oper` = 0 |
 | qolgan qatorlar | — | eski qoida: 17101 → valyuta, aks holda → milliy |
 
-Tuzatishdan keyin 2026-11-30 da 5b: valyutadan 81 796 487 + 2 653 084 = **84 449 571**, milliydan **0**. Qatorning jami summasi o'zgarmadi, faqat ustunlar orasida to'g'ri taqsimlandi.
+Tuzatishdan keyin 2026-11-30 da 5b: valyutadan 7 400 + 300 = **7 700**, milliydan **0** (sonlar o'ylab topilgan). Qatorning jami summasi o'zgarmadi, faqat ustunlar orasida to'g'ri taqsimlandi.
 
 **Jami qatorlar o'z-o'zidan tuzaldi.** 4h, 5f, 6, 8, 9, 10 — bular jami qatorlar: ular asosiy qatorlarni qo'shib chiqadi. Ularga alohida tuzatish kerak bo'lmadi, chunki ular formulaga ko'ra 4b va 5b dan **hisoblanadi**, alohida yozilmaydi.
 

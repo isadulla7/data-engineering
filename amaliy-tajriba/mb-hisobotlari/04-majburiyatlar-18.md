@@ -1,6 +1,6 @@
-# 02 — 18-jadval: majburiyatlar muddati bo'yicha
+# 04 — 18-jadval: majburiyatlar muddati bo'yicha
 
-> ⏱️ O'qish: 1,5 soat · 📊 Daraja: o'rta-yuqori · 🧩 SQL: `CASE` bilan savatga ajratish, grafikni bo'laklash, ulush bilan bo'lish, parametr bloki
+> ⏱️ O'qish: 2 soat · 📊 Daraja: o'rta-yuqori · 🧩 SQL: `CASE` bilan savatga ajratish, grafikni bo'laklash, ulush bilan bo'lish, parametr bloki
 
 ## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
@@ -9,11 +9,13 @@
 **Qayerda ishlatiladi:**
 
 - MB ga oylik shakl tarkibida topshiriladi;
-- likvidlik hisobotining (16.4, keyingi dars) **manbasi**: "30 kun ichida qancha pul chiqib ketishi mumkin" degan savol shu jadvaldan javob oladi.
+- likvidlik hisobotining (16.4 va 16.6, keyingi dars) hamda 6г va 6д bozor riskining **manbasi**: "30 kun ichida qancha pul chiqib ketishi mumkin" degan savol shu jadvaldan javob oladi.
 
 **Maqsadi:** bank qaysi haftada, qaysi oyda qancha pul qaytarishi kerakligini ko'rish. Masalan, keyingi 7 kunda muddati tugaydigan depozitlar ko'p bo'lsa, shu hafta naqd pul tayyor turishi kerak.
 
-**Muhit:** bu hisobot lakehouse'da emas, to'g'ridan-to'g'ri bankning asosiy tizimida (Oracle) yozildi.
+**Qaysi schotlardan:** faqat **2-sinf** (majburiyatlar). Kapital (3-sinf) bu yerga kirmaydi. Jami qator 1-jadvaldagi jami majburiyatlarga teng bo'lishi shart. Har qatorning schotlari [3-bo'limda](#3-har-qator-qaysi-schotlardan).
+
+**17-jadvaldan farqi:** u "bizga qachon qaytadi" deydi, bu esa "biz qachon qaytaramiz" deydi. Savatlar bir xil, shuning uchun ikkalasini yonma-yon qo'yib, qaysi oyda pul yetishmasligini ko'rish mumkin.
 
 ## 📖 Bu darsdagi atamalar
 
@@ -78,7 +80,80 @@ END
 
 **Tuzoq: muddati o'tgan shartnoma.** Tugash sanasi hisobot sanasidan oldin, lekin pul hali qaytmagan. Kunlar soni manfiy chiqadi va `CASE` uni "1-7 kun" ga tashlab yuboradi. Aslida muddati o'tgan pulni mijoz istalgan payt talab qilishi mumkin, ya'ni u **muddatsiz** savatga qo'yildi. Shuning uchun `CASE` ning birinchi shartlaridan biri `tugash <= hisobot_sana → 'NT'`. Bir nechta hisob turi uchun yo'riqnoma bu holatni aniq "1-7 kun" deb belgilagan: ular qoidalar jadvalida alohida.
 
-## 3. Besh xil usul
+## 3. Har qator qaysi schotlardan
+
+"Usul" ustuni muddat qayerdan olinishini bildiradi, keyingi bo'limda tushuntiriladi.
+
+### 1. Depozitlar: talab qilib olinguncha (1.1)
+
+| Kimniki | Schotlar | Kafolatlangan qator | Kafolatlanmagan qator |
+|---|---|---|---|
+| **jismoniy shaxslar** | 20206, 22616, 22617, 22618, 22621, 22644 | 1.1.1.1 | 1.1.1.2 |
+| yakka tartibdagi tadbirkorlar | 20218, 22619 | 1.1.1.3 | 1.1.1.4 |
+| eskrou hisoblar | 22650 | 1.1.1.5 | — |
+| **xususiy korxona**, jami puli ≤ 15 mlrd so'm | 20208 | 1.1.2.1 | 1.1.2.2 |
+| **xususiy korxona**, jami puli > 15 mlrd so'm | 20208 | 1.1.2.3 | 1.1.2.4 |
+| hukumat | 20202, 20203, 20204 | — | 1.1.2.5 |
+| davlat korxonalari | 20210 | — | 1.1.2.6 |
+| nodavlat notijorat tashkilotlar | 20212 | 1.1.2.7 | 1.1.2.8 |
+| chet el investitsiyali korxonalar | 20214 | 1.1.2.9 | 1.1.2.10 |
+| nobank moliya muassasalari | 20216 | — | 1.1.2.11 |
+| boshqalar | 20296, 202xx va 226xx ning qolgani | — | 1.1.2.12 |
+
+Usul: **muddatsiz**, chunki mijoz istalgan kuni olib ketishi mumkin.
+
+### 1. Depozitlar: muddatli (1.2)
+
+| Kimniki | Schotlar | Kafolatlangan qator | Kafolatlanmagan qator |
+|---|---|---|---|
+| **jismoniy shaxslar** | 20406, 20606, 22632 | 1.2.1.1 | 1.2.1.3 |
+| yakka tartibdagi tadbirkorlar | 20418, 20618 | 1.2.1.2 | 1.2.1.5 |
+| jismoniy shaxslarning boshqa muddatli puli | 22628 | — | 1.2.1.4 |
+| jamg'arma va depozit sertifikatlari | 23604, 23606 | — | 1.2.1.3 |
+| **xususiy korxona** ≤ 15 mlrd | 20408, 20608 | 1.2.2.1 | 1.2.2.2 |
+| **xususiy korxona** > 15 mlrd | 20408, 20608 | 1.2.2.3 | 1.2.2.4 |
+| hukumat | 20402–20404, 20602–20605 | — | 1.2.2.5 |
+| davlat korxonalari | 20410, 20610 | — | 1.2.2.6 |
+| nodavlat notijorat tashkilotlar | 20412, 20612 | 1.2.2.7 | 1.2.2.8 |
+| chet el investitsiyali korxonalar | 20414, 20614 | 1.2.2.9 | 1.2.2.10 |
+| nobank moliya muassasalari | 20416, 20616 | — | 1.2.2.11 |
+| boshqalar | 20496, 20696 | — | 1.2.2.12 |
+| akkreditiv depozitlari | 22602 | — | 1.2.2.13 |
+
+Usul: **shartnoma** (tugash sanasi).
+
+Sertifikatlar (23604, 23606) yo'riqnomada ham 1.2.1.5, ham 12.2 / 12.3-qatorlarda tilga olingan. Etalonda ular 1.2.1.3 da edi, biz ham shunday qildik. Muhimi: ular **bitta** joyda bo'lsin.
+
+### 2–16. Qolgan majburiyatlar
+
+| Qator | Nomi | Schotlar | Usul |
+|---|---|---|---|
+| 2 | Markaziy bankka qarz | 208xx | shartnoma |
+| 3 | boshqa banklarning bizdagi puli | 210xx (uzoq muddatlisi 21042 → 3.1) | shartnoma |
+| 4.1 | olingan kreditlar | 21604, 21605, 21610, 21696, 22004, 22005, 22010, 22012, 22026, 22096 | **grafik** |
+| 4.2 | nobank tashkilotlardan kredit | 21624, 22024 | grafik |
+| 4.3 | banklardan kredit | 21606, 22006, 22102 | grafik |
+| 4.4 | Markaziy bankdan kredit | 21602, 21612, 21613, 22002, 22013 | grafik |
+| 4.5 | lizing majburiyati | 22104 | grafik |
+| 5.1–5.5 | REPO bo'yicha **sotilgan** qog'ozlar (daraja bo'yicha: 1, 2A, MB va hukumat, 2B, boshqa) | 223xx | belgilangan: 8–30 kun |
+| 6 | to'lanmagan akseptlar | 214xx | shartnoma |
+| 7.1 | to'lanadigan foizlar | 224xx ning qolgani | keyingi foiz sanasi |
+| 7.2 | bosh ofis–filialga foiz | 22409 | keyingi foiz sanasi |
+| 7.3 | banklarga foiz | 22406, 22407 | keyingi foiz sanasi |
+| 8 | soliqlar | 225xx | belgilangan: 1–7 kun |
+| 9 | derivativ zarari, uzaytirilgan daromad | 228xx | muddatsiz |
+| 10 | bank kartalariga o'tadigan tranzit pul | 231xx | belgilangan: 1–7 kun |
+| 11 | operatsion depozitlar, kliring | 232xx, 22642 | muddatsiz |
+| 12 | bank chiqargan qimmatli qog'ozlar | 236xx (604, 606 dan tashqari) | shartnoma |
+| 13 | subordinar qarz | 237xx | shartnoma |
+| 14 | boshqa majburiyatlar | 234xx, 235xx, 298xx (29830 siz) | 29807, 29842 muddatsiz; 29802, 29810 1–7; qolgani 8–30 kun |
+| 15 | boshqa majburiyatlar, alohida | 29830 | belgilangan: 8–30 kun |
+| **16** | ***jami majburiyatlar*** | hammasi | 1-jadvalning 29-qatoriga teng |
+
+> [!NOTE]
+> **Nega 226xx bir necha qatorga sochilgan?** 226 "mijozlarning boshqa pullari" guruhi: karta, elektron hamyon, akkreditiv, eskrou. Egasi har xil bo'lgani uchun har schot alohida ko'rib chiqiladi. Avval aniq schotlar (22616, 22650 ...), keyin "226 ning qolgani". Yangi 226xx schoti ochilsa, u "boshqalar"ga tushadi: vaqti-vaqti bilan ro'yxatni yangilash kerak.
+
+## 4. Besh xil usul
 
 Har xil majburiyatning muddati har xil aniqlanadi. Qaysi hisob qaysi usul bilan ishlashi **qoidalar jadvalida**:
 
@@ -112,11 +187,13 @@ Qoldiq bitta savatga emas, to'rt bo'lakda uch savatga tushdi.
 - butun qoldiq tugash sanasiga;
 - tugash sanasigacha oyma-oy teng bo'laklarga.
 
-Yo'riqnoma aniq javob bermagani uchun bu **parametr** qilindi (6-bo'lim).
+Yo'riqnoma aniq javob bermagani uchun bu **parametr** qilindi (7-bo'lim).
 
-## 4. Kafolat ulushi
+## 5. Kafolat ulushi
 
-Depozitlarni kafolatlash fondi bitta egaga ma'lum **limit**gacha qaytaradi. Shu sababli hisobotda depozitlar "kafolatlangan" va "kafolatlanmagan" qatorlarga bo'linadi.
+Depozitlarni kafolatlash fondi bitta egaga ma'lum **limit**gacha qaytaradi. Shu sababli hisobotda depozitlar "kafolatlangan" va "kafolatlanmagan" qatorlarga bo'linadi. Bizning ishda chegara bitta egaga **200 mln so'm** edi.
+
+**Bu bo'linish nimaga kerak?** Sug'urtalangan omonatchi vahima paytida ham bankka yugurmaydi, sug'urtalanmagani esa yuguradi. Shuning uchun 16.4 da birinchisiga 5%, ikkinchisiga 10% chiqim koeffitsienti qo'yiladi.
 
 O'ylab topilgan misol: limit 200, mijozda ikki omonat:
 
@@ -144,33 +221,35 @@ Jami egada 200 dan kam bo'lsa, ulush 1 (hammasi kafolatlangan).
 
 Limitni qaysi guruh bo'yicha qo'llash natijani sezilarli o'zgartiradi. Etalon qaysi qoidani ishlatganini bilmaganimiz uchun bu ham parametr qilindi.
 
-**Katta mijozlar.** Majburiyati katta chegaradan oshgan mijozlar alohida qatorga ("_katta" varianti) chiqadi: MB yirik depozitchilarga bog'liqlikni ko'rmoqchi.
+**Katta mijozlar.** Xususiy korxonaning **hamma** hisoblaridagi puli birga 15 mlrd so'mdan oshsa, u boshqa qatorga (1.1.2.3 / 1.1.2.4, 1.2.2.3 / 1.2.2.4) tushadi. Yirik mijoz ketsa bankka og'irroq, shuning uchun 16.4 da unga 20% va 40% koeffitsient qo'yiladi. Diqqat: chegara bitta hisobga emas, mijozning hisoblari **yig'indisiga** qo'llanadi. Bir korxonada 9 mlrd va 8 mlrd bo'lsa, ikkalasi ham "katta" qatorga ketadi.
 
-## 5. Qoidalar jadvali
+## 6. Qoidalar jadvali
 
 Har bir hisob niqobi uchun bitta qator:
 
-| niqob | usul | kafolatlangan qator | kafolatlanmagan qator | katta mijoz qatori |
-|---|---|---|---|---|
-| `Q1%` | Muddatsiz | 1.1.1.1 | 1.1.1.2 | 1.1.1.3 |
-| `Q2%` | Shartnoma | 1.2.1.1 | 1.2.1.2 | 1.2.1.3 |
-| `Q2715` | Foiz | 1.4 | 1.4 | 1.4 |
-| `Q5%` | Kredit | 3.1 | 3.1 | 3.1 |
+| niqob | usul | kafolatlangan | kafolatlanmagan | katta, kafolatlangan | katta, kafolatlanmagan |
+|---|---|---|---|---|---|
+| `20206` | Muddatsiz | 1.1.1.1 | 1.1.1.2 | | |
+| `20608` | Shartnoma | 1.2.2.1 | 1.2.2.2 | 1.2.2.3 | 1.2.2.4 |
+| `22406` | Foiz | 7.3 | | | |
+| `21606` | Kredit | 4.3 | | | |
+| `223%` | Belgilangan savat | 5.1 | | | |
+| `202%` | Muddatsiz | 1.1.2.12 | | | |
 
-(Kodlar va qatorlar o'ylab topilgan.) Aniq hisob niqobdan ustun, 1-darsdagidek.
+Aniq schot niqobdan ustun, 2-darsdagidek: `20206` avval o'z qatorini topadi, `202%` faqat ro'yxatda yo'q schotlarga ishlaydi.
 
 Qoidalar jadvali SQL ichida, bitta blokda. Boshqa joyga nusxalanmaydi: ikki joyda saqlansa, bir kun albatta farqlanib qoladi.
 
-## 6. Parametr bloki: hal qilinmagan savollar uchun "tugma"
+## 7. Parametr bloki: hal qilinmagan savollar uchun "tugma"
 
 So'rov boshida bitta qatorli blok:
 
 | Parametr | Qiymatlar | Nima o'zgaradi |
 |---|---|---|
 | Hisobot sanasi | sana | hamma narsa |
-| Grafiksiz kredit rejimi | `END` / `MONTHLY` | 3-bo'lim |
+| Grafiksiz kredit rejimi | `END` / `MONTHLY` | 4-bo'lim |
 | Kafolat doirasi | `OWNER` / `TYPE` | talab va muddatli birga yoki alohida |
-| Kafolat egasi kaliti | mijoz / mijoz+valyuta / hisob / filial+mijoz | 4-bo'lim |
+| Kafolat egasi kaliti | mijoz / mijoz+valyuta / hisob / filial+mijoz | 5-bo'lim |
 | Kafolat limiti | summa | |
 | Katta mijoz chegarasi | summa | |
 
@@ -187,7 +266,7 @@ flowchart LR
     F --> D["Metodologiya egasi<br/>qaror qiladi"]
 ```
 
-## 7. Natija va solishtirish
+## 8. Natija va solishtirish
 
 Ichki qatorlar (masalan, 1.1.1.1 ... 1.2.2.4) sverka faylidagi tartibda yig'iladi; jami qatorlar ichki qatorlar yig'indisi. Natija ming so'mda, sverka faylidagi aniq kataklarga qo'yiladigan tartibda chiqadi: nusxalab qo'yish bilan tamom.
 
@@ -204,10 +283,22 @@ Natija: qatorlarning taxminan uchdan ikki qismi mos. Qolgan farqlarning ko'pi ik
 > [!TIP]
 > **Saboq:** farqlarni "SQL xatosi" va "qoida noaniq" guruhlariga ajrating. Birinchisini o'zingiz tuzatasiz, ikkinchisini variantlar bilan birga mas'ul kishiga olib borasiz.
 
+## ❓ Tez-tez chiqadigan savollar
+
+**Schot bitta (20206), qator ikkita. Pul qanday bo'linadi?** Schot faqat "bu aholi puli" deydi. Kafolatlangan va kafolatlanmagan qism egasining jami puliga qarab hisoblanadi (5-bo'lim). Ya'ni qator = schot + hisob-kitob.
+
+**Kredit bu yerda majburiyatmi? Bank kredit beradi-ku.** 216, 220, 221 bank **olgan** kreditlar (boshqa bankdan, Markaziy bankdan). Bank **bergan** kreditlar aktiv, ular 17-jadvalda.
+
+**17-jadvalda grafik oxiridan qoplanadi, bu yerda ham shundaymi?** Yo'q. Olingan kreditda etalon grafikni **boshidan** (eng yaqin to'lovdan) to'ldiradi, ortiqchasi muddatsizga ketadi. Mantiqi: bankning o'zi to'lovchi, eng yaqin to'lovni ehtiyot bilan to'liq ko'rsatadi. Ikki jadvalda ikki xil qoida ekanini eslab qoling.
+
+**Nega REPO doim 8–30 kunda?** Bankda bunday bitimlar qisqa muddatli va etalonda hammasi shu savatda edi. Uzunroq bitim paydo bo'lsa, bitim sanasini ishlatish kerak bo'ladi.
+
 ## 🧠 Esda qolarli xulosa
 
 | Qoida | Nega |
 |---|---|
+| Faqat 2-sinf; oxirgi ikki raqam egasini bildiradi (06 aholi, 08 korxona) | Qator schotdan topiladi |
+| 200 mln: kafolat; 15 mlrd: katta mijoz | Ikkalasi ham mijozning **jami** puliga qo'llanadi |
 | Har hisob turi uchun usul qoidalar jadvalida | Usul o'zgarsa bir joyda tuzatiladi |
 | Muddati o'tgan summa muddatsiz savatga | Istalgan payt talab qilinishi mumkin |
 | Kredit grafik bo'yicha bo'laklanadi | Bitta qoldiq bir necha savatga tushadi |
@@ -220,6 +311,7 @@ Natija: qatorlarning taxminan uchdan ikki qismi mos. Qolgan farqlarning ko'pi ik
 1. Shartnoma tugash sanasi hisobot sanasidan 40 kun keyin. Qaysi savat? 5 kun **oldin** bo'lsa-chi?
 2. Limit 100. Mijozda 50 (muddatsiz) va 150 (1 yil) omonat. Har biri qanday bo'linadi?
 3. Nega grafigi yo'q kredit uchun bitta qoida tanlab qo'ya qolmadik?
+4. Korxonaning 20208 da 10 mlrd, 20608 da 7 mlrd so'mi bor. Qaysi qatorlarga tushadi?
 
 <details markdown="1">
 <summary>Javoblar</summary>
@@ -227,9 +319,10 @@ Natija: qatorlarning taxminan uchdan ikki qismi mos. Qolgan farqlarning ko'pi ik
 1. 40 kun → **31-90 kun**. Muddati 5 kun oldin o'tgan → **muddatsiz** (istalgan payt talab qilinadi), agar yo'riqnoma shu hisob turi uchun boshqacha yozmagan bo'lsa.
 2. Jami 200, ulush 100 / 200 = 1/2. 50 → 25 kafolatlangan + 25 kafolatlanmagan; 150 → 75 + 75.
 3. Yo'riqnoma aniq javob bermaydi, ikkala usul ham asosli. Parametr bilan ikkalasini etalonga solishtirib ko'rsatish va qarorni mas'ul kishiga qoldirish mumkin.
+4. Jami 17 mlrd > 15 mlrd, demak "katta" qatorlar: 20208 → 1.1.2.3 va 1.1.2.4, 20608 → 1.2.2.3 va 1.2.2.4. Kafolatlangan qismi birga faqat 200 mln so'm.
 
 </details>
 
 📁 **Haqiqiy hujjat:** `cb_reports/07_980_18jadval/` (yopiq repo; to'liq so'rov va farq kitobi shu yerda)
 
-⬅️ [Daromad va foiz](01-daromad-va-foiz.md) · ➡️ [Likvidlik bloki 16.1–16.6](03-likvidlik.md)
+⬅️ [03 — 17-jadval](03-aktivlar-17.md) · ➡️ [05 — Likvidlik bloki 16.1–16.6](05-likvidlik.md)

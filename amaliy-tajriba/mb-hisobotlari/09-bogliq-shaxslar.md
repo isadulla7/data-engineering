@@ -1,10 +1,12 @@
-# 05 — Bank bilan bog'liq shaxslar
+# 09 — Bank bilan bog'liq shaxslar
 
 > ⏱️ O'qish: 45 daqiqa · 📊 Daraja: o'rta · 🧩 SQL: kalitlar zanjiri bilan moslashtirish, `ROW_NUMBER` bilan takrorni olib tashlash, to'liqlik hisobi
 
 ## 🎯 Bu nima, qayerda ishlatiladi, maqsadi
 
 **Nima:** bank bilan bog'liq shaxslar ro'yxati: bank rahbarlari, ularning yaqin qarindoshlari, bank xodimlari, bankka ta'sir qila oladigan yoki bank ta'sir qiladigan yuridik shaxslar. Har bir shaxs uchun 19 ga yaqin maydon: identifikatorlar, bog'liqlik turi, bankdagi mijoz kodi.
+
+**Qaysi schotlardan:** ro'yxatning o'zi schotdan **olinmaydi**. Manbalar: bog'liq shaxslar reyestri (rahbariyat, yuridik bo'lim), kadrlar tizimi, mijozlar bazasi, kartalar. Schotlar faqat keyingi qadamda kerak bo'ladi: mijoz kodi topilgach, shu kodning kreditlari (12xxx–15xxx), depozitlari (202xx–206xx) va kafolatlari (90993) hisob raqamining **10–17-belgisi** bo'yicha topiladi ([01-dars](01-schotlar-rejasi.md)).
 
 **Qayerda ishlatiladi:** MB bog'liq shaxslarga berilgan kredit va boshqa bitimlarni alohida nazorat qiladi. Maqsad: rahbar o'z qarindoshiga imtiyozli kredit bermasligi.
 
@@ -109,6 +111,12 @@ Bu hisobotda pasport, PINFL, tug'ilgan sana bor. Ular:
 > [!WARNING]
 > Diagnostika paytida "bir misol ko'raylik" deb haqiqiy pasportni chatga yoki hujjatga qo'yish oson. Bu odat bo'lmasligi kerak: misol uchun maskalangan qiymat yoki o'ylab topilgan shaxs yetarli.
 
+## ❓ Tez-tez chiqadigan savollar
+
+**Mijoz kodi topilmasa, qatorni o'chirsak bo'ladimi?** Yo'q. Shaxs bog'liq, lekin bank mijozi emas bo'lishi mumkin. Qator qoladi, mijoz kodi bo'sh.
+
+**Bir odam ham xodim, ham rahbarning qarindoshi bo'lsa?** Ikkala bog'liqlik ham haqiqiy. Model bitta qator so'rasa, qaysi tur ustun ekanini MB qoidasidan olinadi, o'zingiz tanlamaysiz.
+
 ## 🧠 Esda qolarli xulosa
 
 | Qoida | Nega |
@@ -137,4 +145,4 @@ Bu hisobotda pasport, PINFL, tug'ilgan sana bor. Ular:
 
 📁 **Haqiqiy hujjat:** `cb_reports/09_related_party/` (yopiq repo)
 
-⬅️ [Xizmat nuqtalari](04-xizmat-nuqtalari.md) · ➡️ [Derivativlar](06-derivativlar.md)
+⬅️ [08 — Xizmat nuqtalari](08-xizmat-nuqtalari.md) · ➡️ [10 — Derivativlar](10-derivativlar.md)

@@ -135,13 +135,42 @@ Daromad hisobi (4xxxx) uchun natija musbat chiqadi — bu daromad. Xarajat hisob
 
 ### 2.4. Hisob → hisobot qatori
 
+Avval to'liq ro'yxat. "459 qolgani" degani: boshqa qatorga aniq yozilmagan 459xx schotlar.
+
+| Qator | Nima | Schotlar |
+|---|---|---|
+| **1i** foiz daromadlari | MB dan, investitsiya, banklardan | 402xx, 404xx, 448xx |
+| | sotish uchun qog'oz, veksel, aksept foizi | 410xx, 412xx |
+| | **kredit foizlari** | 414xx–447xx, 451xx |
+| | chegirma va mukofot, boshqa foiz | 450xx, 449xx |
+| **2k** foiz xarajatlari | talab qilinadigan, jamg'arma, muddatli depozit | 501xx, 506xx, 511xx, 516xx |
+| | MB va banklarga foiz | 521xx |
+| | olingan kredit, REPO, bank qog'ozi | 531xx, 541xx, 543xx, 54202–54222, 549xx, 526xx |
+| **AFD** (qoldiq, yil oxiri) | MB va banklardagi pul | 103xx, 105xx |
+| | qimmatli qog'ozlar, REPO | 107xx, 108xx, 158xx, 159xx, 118xx |
+| | kredit, lizing, aksept, faktoring | 111xx, 119xx–157xx, 115xx, 117xx |
+| **DIV** | dividendlar | 457xx qismi |
+| **KD** | komissiya daromadlari | 452xx, 454xx, 456xx, 457xx / 458xx qismi, 45921, 45924, 45994 qismi, 459 qolgani |
+| **KX** | komissiya xarajatlari | 551xx, 553xx, 556xx, 557xx / 558xx, 559xx |
+| **BOD** | boshqa operatsion daromad (ijara) | 45909, 45994 qismi |
+| **BOX** | boshqa operatsion xarajat | 55902, 55906 |
+| **10a / 10b** | savdo portfeli: daromad / xarajat | 406xx, 45405, 456xx / 55306, 556xx |
+| **11a / 11b** | bank portfeli: daromad / xarajat | 458xx / 55306, 556xx |
+
+"Qismi" deganda schotning hammasi emas, oxirgi 3 raqami (suffiksi) yoki alohida ro'yxat bo'yicha ajratilgan bo'lagi olinadi: bu usul [Daromad va foiz darsida](../mb-hisobotlari/02-daromad-va-foiz.md) batafsil.
+
+> [!NOTE]
+> Ro'yxatda 456xx, 55306, 556xx ikki joyda uchraydi. Etalon formulasi shuni aniq talab qiladi: komissiya va savdo natijasi bir schot guruhidan turli bo'laklar bilan olinadi. Bunday joylar tekshiruvda alohida belgilanadi, chunki bir xil bo'lak ikki marta kirib qolish xavfi bor.
+
+Endi shu ro'yxat bazada qanday saqlanadi.
+
 Qaysi 5 xonali hisob qaysi qatorga (1i, 2k, KD, KX, BOD, BOX, 10a, 10b, 11a, 11b, dividend) kirishi etalon Excel'dagi har bir qatorning formulasidan olindi va `ref.w_crs055c_acc_map` jadvaliga yozildi:
 
 | `part` | `line_code` | `bal` | `sign` | Izoh |
 |---|---|---|---|---|
-| 6b | `1i` | 4xxxx foiz daromad hisoblari | 1 | daromad |
-| 6b | `2k` | 5xxxx foiz xarajat hisoblari | −1 | xarajat |
-| 6b | `BOD` | 459xx (masalan 45905, 45909, 45913) | 1 | qaysi biri kirishi hisoblar rejasidan tekshirildi |
+| 6b | `1i` | 41401 va boshqalar | 1 | daromad |
+| 6b | `2k` | 50100 va boshqalar | −1 | xarajat |
+| 6b | `BOD` | 45909 | 1 | qaysi 459xx kirishi hisoblar rejasidan tekshirildi |
 | … | … | … | … | |
 
 ```sql
@@ -228,6 +257,21 @@ BI uch bo'lakka bo'linadi va har bo'lak o'z stavkasi bilan olinadi:
 | 2 | 1-chegaradan 2-chegaragacha | **15%** |
 | 3 | 2-chegaradan yuqori | **18%** |
 
+Hozirgi chegaralar:
+
+| BI (so'mda) | BIK formulasi |
+|---|---|
+| 10 trln gacha | 12% × BI |
+| 10 trln dan 300 trln gacha | 1,2 trln + 15% × (BI − 10 trln) |
+| 300 trln dan yuqori | 44,7 trln + 18% × (BI − 300 trln) |
+
+Tekshiring: 1,2 trln = 10 trln × 12%; 44,7 trln = 1,2 trln + 290 trln × 15% (43,5 trln). Ya'ni oldindagi son avvalgi pog'onalarning tayyor yig'indisi.
+
+**IYM** (ichki yo'qotish multiplikatori): to'liq formula `OT = 12.5 × BIK × IYM`. Etalon shaklida bu ko'paytuvchi yozilmagan, ya'ni 1 deb olingan. Bankning o'z yo'qotishlari tarixi hisobga olinsa, u 1 dan farq qilishi mumkin.
+
+> [!WARNING]
+> **Birlik tuzog'i.** Hisobot ming so'mda, chegaralar esa trillion so'mda aytilgan. 10 trln so'm = 10 000 000 000 **ming so'm** (o'nta nol). Bitta nolni kam yozsangiz, 10 trln o'rniga 1 trln chegara chiqadi va kichik bank ham 15% li pog'onaga tushib qoladi. Etalon Excel formulasidagi nollarni ham sanab ko'ring, ko'r-ko'rona ko'chirmang.
+
 Chegaralar (ming so'mda) normativ hujjatdan olinadi va kodga yozilmaydi — alohida jadvalda turadi:
 
 ```sql
@@ -295,4 +339,4 @@ CROSS JOIN ref.w_crs055c_bik_tier t;
 
 </details>
 
-➡️ Keyingi: [03 — Tekshiruv va topilgan xatolar](03-tekshiruv.md)
+⬅️ [01 — 6a. Valyuta riski](01-valyuta-riski.md) · ➡️ Bozor riski davomi: [6в, 6г, 6д](../mb-hisobotlari/06-bozor-riski.md) · ➡️ Keyingi: [03 — Tekshiruv va topilgan xatolar](03-tekshiruv.md)

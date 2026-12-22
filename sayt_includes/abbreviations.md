@@ -30,3 +30,12 @@
 *[iABS]: Bankning asosiy operatsion tizimi: provodkalar va qoldiqlar shu yerda paydo bo'ladi
 *[etalon]: To'g'ri deb qabul qilingan namunaviy natija; o'z natijamiz shu bilan solishtiriladi
 *[provodka]: Bitta buxgalteriya yozuvi: debet hisob, kredit hisob, summa, sana
+*[HQLA]: Yuqori likvidli aktivlar: tez va arzonga pulga aylanadigan aktivlar
+*[LCR]: Likvidlikni qoplash me'yori: HQLA ÷ 30 kunlik sof chiqim × 100
+*[NSFR]: Sof barqaror moliyalashtirish me'yori: ASF ÷ RSF × 100
+*[ASF]: Mavjud barqaror moliyalashtirish: bankda uzoq qoladigan pul
+*[RSF]: Zarur barqaror moliyalashtirish: uzoq aktivlar uchun kerak bo'lgan pul
+*[RWA]: Riskka tortilgan aktivlar: summa × risk foizi
+*[QYK]: Qarz yuki ko'rsatkichi: oylik kredit to'lovlari ÷ oylik daromad × 100
+*[KGN]: Kreditning garovga nisbati: kredit ÷ garov bahosi × 100
+*[REPO]: Qog'ozni qaytarib olish sharti bilan sotish (aslida garovli qarz)
