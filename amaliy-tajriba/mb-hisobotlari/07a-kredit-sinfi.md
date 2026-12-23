@@ -144,4 +144,4 @@ Bazada bir kreditga ikki ustun bo'lishi mumkin: biri qo'lda yoki eski usulda qo'
 
 </details>
 
-⬅️ [07 — RWA](07-rwa.md) · ➡️ [08 — Xizmat nuqtalari](08-xizmat-nuqtalari.md)
+⬅️ [07 — RWA](07-rwa.md) · 🧩 [C-blok noldan, simulyator bilan](c-blok.html) · ➡️ [08 — Xizmat nuqtalari](08-xizmat-nuqtalari.md)

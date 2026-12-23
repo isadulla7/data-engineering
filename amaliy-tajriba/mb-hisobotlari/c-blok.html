@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C-blok jadvallari: nima, qayerdan, nega</title>
+<meta name="description" content="6, 6.1, 6.2, 6а–6д va 5-jadval noldan: kredit qaysi qatorga tushadi, risk foizi, kapital yetarliligi, simulyator va tekshiruvchi savollari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 6px}
+p,ul,ol{max-width:70ch;margin:0 0 12px}li{margin:5px 0}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.band{background:var(--con)}.mut{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border:1px solid var(--line)}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+.hero{padding-top:44px;padding-bottom:36px}
+.eq{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.eq div{flex:1 1 170px;padding:14px;border:1px solid var(--line);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.eq div small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.eq b{align-self:center;font-size:24px}
+.eq .hl{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}.eq .hl small{color:inherit}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--acc)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.note{border:1px solid var(--line);border-left:6px solid var(--acc);padding:12px 16px;margin:16px 0;max-width:76ch;background:var(--bg)}
+.note p{margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:16px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.form,.out{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.form{display:grid;gap:12px;align-content:start}
+.form label{display:grid;gap:4px;font-size:15px}.form [hidden]{display:none}
+select,input{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--acc)}
+ol.path{list-style:none;padding:0;margin:0 0 16px;max-width:none}
+ol.path li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 10px;margin:0;border-bottom:1px solid var(--line);font-size:15px}
+ol.path li.skip{color:var(--mut);opacity:.65}
+ol.path li.hit{background:var(--acc-soft);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.kpi div{border:1px solid var(--line);padding:10px 12px}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:21px;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:26px;background:var(--con2);margin:34px 0 8px;border-radius:4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:4px}
+.meter span{position:absolute;top:-24px;bottom:0;border-left:2px solid var(--dn);padding-left:5px;font-size:13px;white-space:nowrap}
+details{border:1px solid var(--line);padding:0 14px;margin:8px 0;max-width:80ch;background:var(--bg)}
+summary{cursor:pointer;padding:11px 0;font-weight:500}
+details p{margin:0 0 12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+@media(max-width:600px){th,td{padding:7px 6px}table{font-size:14px}}
+.rk{white-space:normal}
+footer{padding:26px 0 40px;border-top:1px solid var(--line)}
+</style>
+<link rel="stylesheet" href="../../stylesheets/interaktiv.css">
+</head>
+<body>
+<div class="site-bar"><div class="w"><a class="brand" href="../../">Data Engineering — noldan Senior'gacha</a><span class="crumbs"><a href="../../">Mundarija</a> / <a href="./">MB hisobotlari</a> / C-blok</span></div></div>
+<header class="top"><div class="w"><nav class="scroll" aria-label="Bo'limlar">
+<a href="./">← MB hisobotlari</a><a href="#manzara">1. Manzara</a><a href="#sinf">2. Kredit sinfi</a><a href="#qator">3. Kredit qatori</a><a href="#sim">4. Simulyator</a><a href="#balans">5. Boshqa aktivlar</a><a href="#tashqari">6. Balansdan tashqari</a><a href="#kapital">7. Kapital</a><a href="#savol">8. Savollar</a><a href="#atama">Atamalar</a>
+</nav></div></header>
+
+<div class="w hero">
+<h1>Bankning o'z puli u olgan xavflarga yetadimi?</h1>
+<p>C-blokning hamma jadvali shu bitta savolga javob beradi: 6.1, 6.2, 6, 6а, 6б, 6в, 6г, 6д va 5. Bu sahifa hech narsa o'qimagan odam uchun, noldan yozilgan.</p>
+<p class="mut small">Sahifadagi bank va hamma summalar o'ylab topilgan, birlik: mlrd so'm. Qoidalar haqiqiy.</p>
+<div class="eq"><div><small>Kapital</small>174</div><b>÷</b><div><small>Jami risk</small>1140</div><b>=</b><div class="hl"><small>Yetarlilik, eng kami 8%</small>15,26%</div></div>
+</div>
+
+<section id="manzara" class="band"><div class="w">
+<h2>1. Butun manzara</h2>
+<p>Bank har bir aktiviga "qanchalik xavfli" degan foiz qo'yadi. Summani shu foizga ko'paytirsak, <b>riskka tortilgan aktiv</b> chiqadi, qisqacha RWA.</p>
+<p>Misol: 100 davlat obligatsiyasida, 100 avtokreditda turibdi. Obligatsiya 0% bilan 0 bo'ladi, avtokredit 150% bilan 150. Balansda ikkalasi teng, xavfi esa har xil.</p>
+<div class="scroll"><table><thead><tr><th>Jadval</th><th>Savoli</th><th>Manbasi</th></tr></thead><tbody>
+<tr><td><b>6.1</b></td><td>So'mdagi aktivlar qanchalik xavfli?</td><td>hisob qoldiqlari va kredit portfeli</td></tr>
+<tr><td><b>6.2</b></td><td>Valyutadagi aktivlar-chi?</td><td>xuddi shu</td></tr>
+<tr><td><b>6</b></td><td>Jami qancha?</td><td>6.1 + 6.2</td></tr>
+<tr><td><b>6а</b></td><td>Valyuta kursi o'zgarsa-chi?</td><td>17101 va derivativ hisoblari</td></tr>
+<tr><td><b>6б</b></td><td>Xodim, tizim yoki jarayon xato qilsa-chi?</td><td>3 yillik daromad va xarajat</td></tr>
+<tr><td><b>6в</b></td><td>Aksiya narxi tushsa-chi?</td><td>10719, 10725</td></tr>
+<tr><td><b>6г</b></td><td>Obligatsiya chiqargan tashkilot yomonlashsa-chi?</td><td>107, 108, 118, 159, 223 hisoblar</td></tr>
+<tr><td><b>6д</b></td><td>Bozordagi foiz oshsa-chi?</td><td>shu hisoblar, muddati bilan</td></tr>
+<tr><td><b>5</b></td><td>Kapital hammasiga yetadimi?</td><td>kapital hisoblari va yuqoridagi jadvallar</td></tr>
+</tbody></table></div>
+<h3>Raqamlar uch joydan keladi</h3>
+<ul><li><b>Hisob qoldiqlari:</b> har kuni har hisobda qancha pul borligi. Birinchi raqam 1 bo'lsa aktiv, 3 bo'lsa kapital, 9 bo'lsa balansdan tashqari va'da.</li>
+<li><b>Kredit portfeli:</b> har kreditning qarzi, zaxirasi, sinfi, garovi, turi. Hisob qoldig'i kreditni ko'rsatadi, xavfini esa ko'rsatmaydi.</li>
+<li><b>Risk foizlari ma'lumotnomasi:</b> qaysi bankka qancha foiz qo'yilishi, reyting bo'yicha.</li></ul>
+<div class="note"><p>Portfel jami hisoblar qoldig'idan ozgina farq qilsa, farqni yo'qotmang. U 12.1к qatoriga 100% bilan qo'shiladi, shunda jami aktivlar balansga teng chiqadi.</p></div>
+</div></section>
+
+<section id="sinf"><div class="w">
+<h2>2. Kredit sinfi: bu qarz qaytadimi?</h2>
+<p>Bank har kreditga 1 dan 5 gacha baho qo'yadi. 3, 4 va 5-sinf <b>muammoli</b> hisoblanadi.</p>
+<div class="scroll"><table><thead><tr><th>Sinf</th><th>Nomi</th><th>To'lov kechikishi</th><th class="n">Zaxira</th><th>Muammolimi?</th></tr></thead><tbody>
+<tr><td>1</td><td>standart</td><td>yo'q</td><td class="n">1%</td><td>yo'q</td></tr><tr><td>2</td><td>substandart</td><td>90 kungacha</td><td class="n">10%</td><td>yo'q</td></tr><tr><td>3</td><td>qoniqarsiz</td><td>91–180 kun</td><td class="n">25%</td><td><b>ha</b></td></tr><tr><td>4</td><td>shubhali</td><td>181–365 kun</td><td class="n">50%</td><td><b>ha</b></td></tr><tr><td>5</td><td>umidsiz</td><td>366 kundan ko'p</td><td class="n">100%</td><td><b>ha</b></td></tr></tbody></table></div>
+<p><b>Sinf faqat kunga qaramaydi.</b> Kechikish bo'lmasa ham u pasayishi mumkin: moliyaviy holat yomon, shartlar qayta-qayta o'zgartirilgan yoki shu mijozning boshqa krediti yomonroq sinfda.</p>
+<div class="note"><p><b>Nizom almashadi.</b> Sinflar <a href="https://lex.uz/uz/docs/2703053">2696-sonli nizomda</a> yozilgan, u 01.01.2027 da bekor bo'ladi. O'rniga <a href="https://lex.uz/ru/pdfs/8473203">3937-sonli nizom</a> keladi. Zaxira foizlari o'sha-o'sha, sinf mezonlarini yangi matndan qayta tekshirish kerak.</p></div>
+</div></section>
+
+<section id="qator" class="band"><div class="w">
+<h2>3. Kredit qaysi qatorga tushadi</h2>
+<p>Shartlar yuqoridan pastga tekshiriladi va <b>birinchi mos kelganida</b> to'xtaladi. Shuning uchun bitta kredit ikki qatorga tushmaydi. Muammoli sharti eng birinchi turadi.</p>
+<div class="scroll"><table><thead><tr><th>Tartib</th><th>Qator</th><th>Kredit</th><th>Shart</th><th class=n>Risk</th><th class=n>Sof summa</th><th class=n>RWA</th></tr></thead><tbody><tr><td>1</td><td><b>12.1л</b></td><td>Muammoli kreditlar, yuridik</td><td>sinfi 3, 4, 5</td><td class=n><span class=rk>150% / 100%</span></td><td class=n>70</td><td class=n>100</td></tr><tr><td>2</td><td><b>12.2л</b></td><td>Muammoli kreditlar, jismoniy</td><td>sinfi 3, 4, 5</td><td class=n><span class=rk>150%</span></td><td class=n>20</td><td class=n>30</td></tr><tr><td>3</td><td><b>12.1в</b></td><td>Depozit bilan ta'minlangan</td><td>garovi shu bankdagi depozit</td><td class=n><span class=rk>0%</span></td><td class=n>5</td><td class=n>0</td></tr><tr><td>4</td><td><b>12.1з</b></td><td>Kichik biznes</td><td>belgisi bor va limit ichida</td><td class=n><span class=rk>75%</span></td><td class=n>40</td><td class=n>30</td></tr><tr><td>5</td><td><b>12.1к</b></td><td>Qolgan yuridik shaxslar</td><td>yuqoridagilarga tushmagan</td><td class=n><span class=rk>100%</span></td><td class=n>400</td><td class=n>400</td></tr><tr><td>6</td><td><b>12.2г</b></td><td>Ipoteka</td><td>KGN va QYK bo'yicha</td><td class=n><span class=rk>50% / 100% / 150%</span></td><td class=n>40</td><td class=n>40</td></tr><tr><td>7</td><td><b>12.2д</b></td><td>Avtokredit</td><td>KGN va QYK bo'yicha</td><td class=n><span class=rk>150% / 200%</span></td><td class=n>60</td><td class=n>95</td></tr><tr><td>8</td><td><b>12.2з</b></td><td>Boshqa kredit, QYK 50% gacha</td><td>qarz yuki past</td><td class=n><span class=rk>100%</span></td><td class=n>30</td><td class=n>30</td></tr><tr><td>9</td><td><b>12.2и</b></td><td>Boshqa kredit, QYK yuqori yoki noma'lum</td><td>qolgan jismoniy shaxslar</td><td class=n><span class=rk>150%</span></td><td class=n>80</td><td class=n>120</td></tr><tr class="tot"><td colspan=5>Jami kreditlar</td><td class=n>745</td><td class=n>845</td></tr></tbody></table></div>
+<ul><li><b>Sof summa</b> = qarz − yaratilgan zaxira. Qarz 100, zaxira 10 bo'lsa, jadvalga 90 yoziladi.</li>
+<li><b>Kichik biznes limiti</b> = kapitalning 0,2 foizi, lekin 15 mlrd so'mdan ko'p emas. Misoldagi bankda 174 × 0,2% ≈ 0,35 mlrd.</li>
+<li><b>Kredit foizlari</b> alohida, 18-qatorga yoziladi, lekin o'z kreditining risk foizini oladi.</li></ul>
+<div class="g2"><div><h3>Muammoli kredit: foiz zaxiradan</h3>
+<div class="scroll"><table><thead><tr><th>Zaxira ÷ qarz</th><th class="n">Risk</th><th>Qarz 100 bo'lsa</th></tr></thead><tbody><tr><td>25% gacha</td><td class="n">150%</td><td>zaxira 10, sof 90, RWA 135</td></tr><tr><td>25–50%</td><td class="n">100%</td><td>zaxira 40, sof 60, RWA 60</td></tr><tr><td>50% dan ko'p</td><td class="n">50%</td><td>zaxira 70, sof 30, RWA 15</td></tr></tbody></table></div>
+<p>Zaxira ko'p bo'lsa risk kamayadi, chunki zarar allaqachon tan olingan.</p></div>
+<div><h3>Ipoteka va avtokredit: KGN va QYK</h3>
+<div class="scroll"><table><thead><tr><th>Kredit</th><th>KGN</th><th class="n">QYK 50% gacha</th><th class="n">Yuqori yoki noma'lum</th></tr></thead><tbody><tr><td rowspan="4">Ipoteka</td><td>50% gacha</td><td class="n">35%</td><td class="n">50%</td></tr><tr><td>50–80%</td><td class="n">50%</td><td class="n">100%</td></tr><tr><td>80–100%</td><td class="n">100%</td><td class="n">150%</td></tr><tr><td>100% dan ko'p</td><td class="n">150%</td><td class="n">150%</td></tr><tr><td rowspan="2">Avto</td><td>75% gacha</td><td class="n">100%</td><td class="n">150%</td></tr><tr><td>75% dan ko'p</td><td class="n">150%</td><td class="n">200%</td></tr></tbody></table></div>
+<p><b>KGN</b> = kredit ÷ garov bahosi. <b>QYK</b> = oylik to'lovlar ÷ oylik daromad.</p></div></div>
+</div></section>
+
+<section id="sim"><div class="w">
+<h2>4. O'zingiz sinab ko'ring</h2>
+<p>Kreditni tanlang: qaysi shartda to'xtagani, qatori va RWA si darhol chiqadi.</p>
+<div class="calc"><div class="form">
+<label>Qarz oluvchi<select id="who"><option value="y">Yuridik shaxs</option><option value="j">Jismoniy shaxs</option></select></label>
+<label>Sifat sinfi<select id="cls"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Qarz<input id="debt" type="number" min="1" value="100"></label>
+<label>Zaxira<input id="res" type="number" min="0" value="1"></label>
+<label>Garov: shu bankdagi depozit<select id="dep"><option value="n">yo'q</option><option value="s">ha, valyutasi bir xil</option><option value="d">ha, valyutasi boshqa</option></select></label>
+<label id="lsb">Kichik biznes, limit ichida<select id="sb"><option value="n">yo'q</option><option value="y">ha</option></select></label>
+<label id="lkind">Kredit turi<select id="kind"><option value="i">Ipoteka</option><option value="a">Avtokredit</option><option value="b">Boshqa</option></select></label>
+<label id="lkgn">Garov bahosi<input id="col" type="number" min="0" value="150"></label>
+<label id="lqyk">Qarz yuki (QYK)<select id="qyk"><option value="u">noma'lum</option><option value="l">50% gacha</option><option value="h">50% dan ko'p</option></select></label>
+</div><div class="out" aria-live="polite"><ol class="path" id="path"></ol><div class="kpi"><div><small>Qator</small><b id="o1"></b></div><div><small>Sof summa</small><b id="o2"></b></div><div><small>Risk</small><b id="o3"></b></div><div><small>RWA</small><b id="o4"></b></div></div><p id="why" style="margin:14px 0 0"></p></div></div>
+</div></section>
+
+<section id="balans" class="band"><div class="w">
+<h2>5. Kredit bo'lmagan aktivlar</h2>
+<p>Bu yerda qator hisob raqamining birinchi raqamlaridan aniqlanadi. Kredit portfeli kerak emas.</p>
+<div class="scroll"><table><thead><tr><th>Qator</th><th>Nima</th><th>Hisoblar</th><th class=n>Risk</th><th class=n>Summa</th><th class=n>RWA</th></tr></thead><tbody><tr><td><b>1</b></td><td>Kassadagi naqd pul, qimmatbaho metall</td><td>101 (10109 siz), 109</td><td class=n><span class=rk>0%</span></td><td class=n>60</td><td class=n>0</td></tr><tr><td><b>2</b></td><td>Yo'ldagi naqd pul</td><td>10109</td><td class=n><span class=rk>20%</span></td><td class=n>20</td><td class=n>4</td></tr><tr><td><b>3</b></td><td>Markaziy bankdagi pul</td><td>103</td><td class=n><span class=rk>0% / 20%</span></td><td class=n>70</td><td class=n>4</td></tr><tr><td><b>4</b></td><td>Boshqa banklardagi pul</td><td>105, 121, 145</td><td class=n><span class=rk>20% / 50% / 100% / 150%</span></td><td class=n>65</td><td class=n>33,5</td></tr><tr><td><b>5а</b></td><td>Davlat va Markaziy bank qog'ozlari</td><td>107 va 108 ning davlat hisoblari</td><td class=n><span class=rk>0%</span></td><td class=n>150</td><td class=n>0</td></tr><tr><td><b>5г</b></td><td>Boshqa qog'ozlar</td><td>107, 108, 159 ning qolgani</td><td class=n><span class=rk>150%</span></td><td class=n>2</td><td class=n>3</td></tr><tr><td><b>5е</b></td><td>REPO bo'yicha olingan qog'ozlar</td><td>118</td><td class=n><span class=rk>0%</span></td><td class=n>40</td><td class=n>0</td></tr><tr><td><b>13а</b></td><td>Bino, uskuna</td><td>165</td><td class=n><span class=rk>100%</span></td><td class=n>30</td><td class=n>30</td></tr><tr><td><b>13в</b></td><td>Qarz evaziga olingan mulk</td><td>167</td><td class=n><span class=rk>100%</span></td><td class=n>8</td><td class=n>8</td></tr><tr><td><b>14</b></td><td>Dasturlar (nomoddiy aktiv)</td><td>166</td><td class=n><span class=rk>100%</span></td><td class=n>10</td><td class=n>10</td></tr><tr><td><b>15</b></td><td>Akkreditiv va akseptlar</td><td>115, 117</td><td class=n><span class=rk>200%</span></td><td class=n>1</td><td class=n>2</td></tr><tr><td><b>17</b></td><td>Standart aktivlar zaxirasi, ayiriladi</td><td>177</td><td class=n><span class=rk>0%</span></td><td class=n>−9</td><td class=n>0</td></tr><tr><td><b>18</b></td><td>Boshqa aktivlar va kredit foizlari</td><td>qolgan 1-sinf hisoblar</td><td class=n><span class=rk>0% / 100%</span></td><td class=n>35</td><td class=n>10</td></tr><tr class="tot"><td colspan=4>Jami, kreditlarsiz</td><td class=n>482</td><td class=n>104,5</td></tr></tbody></table></div>
+<p>17101 hisobi kirmaydi: u aktiv emas, valyuta pozitsiyasi.</p>
+<h3>4-qator: bankning foizi</h3>
+<div class="scroll"><table><thead><tr><th>Bank reytingi</th><th class="n">90 kungacha</th><th class="n">90 kundan ko'p</th></tr></thead><tbody><tr><td>AAA … AA−</td><td class="n">20%</td><td class="n">20%</td></tr><tr><td>A+ … A−</td><td class="n">20%</td><td class="n">30%</td></tr><tr><td>BBB+ … BBB−</td><td class="n">20%</td><td class="n">50%</td></tr><tr><td>BB+ … B−</td><td class="n">50%</td><td class="n">100%</td></tr><tr><td>B− dan past yoki reytingi yo'q</td><td class="n">150%</td><td class="n">150%</td></tr></tbody></table></div>
+</div></section>
+
+<section id="tashqari"><div class="w">
+<h2>6. Balansdan tashqari: va'da hali qarz emas</h2>
+<p>Pul hali chiqmagan. Avval va'daning qancha qismi qarzga aylanishi olinadi, bu <b>konversiya koeffitsienti</b>. Keyin risk foizi qo'yiladi.</p>
+<p>Misol: 100 lik kredit liniyasi, muddati 6 oy. 100 × 0,2 = 20, risk 100% bo'lsa RWA 20.</p>
+<div class="scroll"><table><thead><tr><th>Qator</th><th>Nima</th><th>Hisob</th><th class=n>Summa</th><th class=n>Koef.</th><th class=n>Risk</th><th class=n>RWA</th></tr></thead><tbody><tr><td><b>1а</b></td><td>Ishlatilmagan kredit liniyasi, 1 yildan ko'p</td><td>91809</td><td class=n>40</td><td class=n>0,5</td><td class=n>100%</td><td class=n>20</td></tr><tr><td><b>1б</b></td><td>Ishlatilmagan kredit liniyasi, 1 yilgacha</td><td>91809</td><td class=n>30</td><td class=n>0,2</td><td class=n>100%</td><td class=n>6</td></tr><tr><td><b>2</b></td><td>REPO bitimlari</td><td>92802</td><td class=n>25</td><td class=n>1</td><td class=n>0%</td><td class=n>0</td></tr><tr><td><b>8</b></td><td>Bank bergan kafolatlar</td><td>90993</td><td class=n>30</td><td class=n>1</td><td class=n>100%</td><td class=n>30</td></tr><tr><td><b>10б1</b></td><td>Valyuta bitimlari, 1 yilgacha</td><td>925xx</td><td class=n>50</td><td class=n>0,02</td><td class=n>50%</td><td class=n>0,5</td></tr><tr class="tot"><td colspan=6>Jami balansdan tashqari</td><td class=n>56,5</td></tr></tbody></table></div>
+<div class="eq"><div><small>Balans RWA</small>949,5</div><b>+</b><div><small>Balansdan tashqari RWA</small>56,5</div><b>=</b><div class="hl"><small>6-jadval yakuni</small>1006</div></div>
+</div></section>
+
+<section id="kapital" class="band"><div class="w">
+<h2>7. 5-jadval: kapital yetadimi</h2>
+<div class="g2"><div><h3>Kapital</h3><div class="scroll"><table><thead><tr><th>Qism</th><th>Hisoblar</th><th class=n>Summa</th></tr></thead><tbody><tr><td>Oddiy aksiyalar</td><td>30312, 30318, 30306</td><td class=n>120</td></tr><tr><td>Qo'shilgan kapital</td><td>30606</td><td class=n>2</td></tr><tr><td>Kapital zaxiralari</td><td>30903, 30910</td><td class=n>10</td></tr><tr><td>O'tgan yillar foydasi</td><td>31203</td><td class=n>8</td></tr><tr><td><b>I daraja</b></td><td></td><td class=n><b>140</b></td></tr><tr><td>Joriy yil foydasi</td><td>31206, 4 va 5-sinf</td><td class=n>25</td></tr><tr><td>Standart aktivlar zaxirasi</td><td>17701, 17703, 17705, 29807</td><td class=n>9</td></tr><tr><td><b>II daraja</b></td><td></td><td class=n><b>34</b></td></tr><tr class="tot"><td colspan=2>Jami kapital</td><td class=n>174</td></tr></tbody></table></div></div><div><h3>Risk</h3><div class="scroll"><table><thead><tr><th>Xavf</th><th>Jadval</th><th class=n>Summa</th></tr></thead><tbody><tr><td>Kredit xavfi</td><td>6</td><td class=n>1006</td></tr><tr><td>Operatsion xavf</td><td>6б</td><td class=n>130</td></tr><tr><td>Valyuta xavfi</td><td>6а × 12,5 × 1,2</td><td class=n>4</td></tr><tr class="tot"><td colspan=2>Jami risk</td><td class=n>1140</td></tr></tbody></table></div><p>6в, 6г va 6д alohida qatorda ko'rsatiladi, lekin bu yig'indiga kirmaydi.</p></div></div>
+<div class="scroll"><table><thead><tr><th>Ko'rsatkich</th><th>Hisob</th><th class="n">Natija</th><th class="n">Eng kami</th></tr></thead><tbody><tr><td>I darajali kapital</td><td>140 ÷ 1140</td><td class="n">12,28%</td><td class="n">6%</td></tr><tr><td>Jami kapital</td><td>174 ÷ 1140</td><td class="n">15,26%</td><td class="n">8%</td></tr><tr><td>Leveraj, risk foizlarisiz</td><td>140 ÷ 1309</td><td class="n">10,70%</td><td class="n"></td></tr></tbody></table></div>
+<p>Uch chegara bor. II daraja I darajadan oshmaydi. Standart zaxira riskning 1,25% idan ko'p olinmaydi. Nomoddiy aktivning I daraja 10% idan oshgan qismi chegiriladi.</p>
+<h3>Kreditlar muammoliga ko'chsa nima bo'ladi?</h3>
+<p>Oddiy korxona krediti (100%) muammoli qatorga (150%) o'tsa, kapital o'zgarmaydi, risk oshadi. Surgichni suring.</p>
+<div class="out"><label for="mv">Muammoliga ko'chgan summa: <b id="mvv"></b></label><input id="mv" type="range" min="0" max="400" step="10" value="0">
+<div class="meter" role="img" aria-label="Kapital yetarliligi"><i id="mb"></i><span style="left:40%">8%</span></div>
+<div class="kpi"><div><small>Jami aktivlar</small><b>1227</b></div><div><small>Jami risk</small><b id="mt"></b></div><div><small>Yetarlilik</small><b id="mr"></b></div></div><p class="small mut" style="margin:12px 0 0">Zaxira o'zgarmagan deb olingan. Amalda zaxira ham oshadi, foyda va kapital kamayadi.</p></div>
+<h3>6а–6д bir qatorda</h3>
+<ul><li><b>6а:</b> valyuta pozitsiyasidan 8% olinadi, 5-jadvalga × 12,5 × 1,2 bilan o'tadi. 12,5 bu 1 ÷ 8%, 1,2 topshiriladigan shakl formulasidan. <a href="../w-crs055c/01-valyuta-riski/">Dars</a></li>
+<li><b>6б:</b> uch to'liq yilning o'rtacha daromad va xarajatidan. Uch yil bo'lmasa, koeffitsient chiqmaydi. <a href="../w-crs055c/02-operatsion-risk/">Dars</a></li>
+<li><b>6в, 6г, 6д:</b> aksiya, chiqaruvchi va foiz xavfi. Davlat qog'ozida 6г foizi 0, lekin pozitsiya baribir ko'rsatiladi. <a href="06-bozor-riski/">Dars</a></li></ul>
+</div></section>
+
+<section id="savol"><div class="w">
+<h2>8. Tekshiruvchi beradigan savollar</h2>
+<p>Avval o'zingiz javob bering, keyin oching.</p>
+<h3>Kreditlar</h3><details><summary>Sifat sinfi bo'yicha nimani qayerga qo'shdingiz?</summary><p>1 va 2-sinf oddiy qatorlarga, 3, 4 va 5-sinf muammoli qatorga: yuridik 12.1л, jismoniy 12.2л. Muammoli ichida foiz zaxira ulushidan olinadi.</p></details><details><summary>2-sinf nega muammoli emas?</summary><p>Qoida faqat "qoniqarsiz", "shubhali" va "umidsiz" ni sanaydi. Substandart ular qatorida yo'q.</p></details><details><summary>Kechikishi 90 kundan kam kredit nega 3-sinfda?</summary><p>Sinf faqat kunga qaramaydi. Mijozning bitta krediti yomon bo'lsa, qolganlari ham shu sinfga tushadi. Moliyaviy holat yoki takroriy qayta kelishuv ham sabab bo'ladi.</p></details><details><summary>Muammoli ipoteka qayerda?</summary><p>12.2л da. Muammoli sharti ipoteka va avtokreditdan oldin tekshiriladi.</p></details><details><summary>Garovi depozit bo'lgan muammoli kredit-chi?</summary><p>U ham muammoli qatorda. Qoida bu foizni boshqa qatorlardagi shartlardan qat'i nazar qo'yadi.</p></details><details><summary>Katakda nega minus summa bor?</summary><p>Zaxira qolgan qarzdan ko'p bo'lib qolgan. Sof summa shuning uchun minus. Sababini kredit bo'limi aytadi.</p></details><details><summary>Avtokreditda nega 150 va 200%?</summary><p>Qarz yuki ma'lumoti yo'q. Qoida noma'lum holatda yuqori foizni talab qiladi.</p></details><details><summary>Muammoli kredit ko'paysa, jami aktiv o'zgaradimi?</summary><p>Yo'q. Kredit bir qatordan boshqasiga ko'chadi. RWA esa o'zgaradi, chunki foizi boshqa.</p></details><h3>Banklar va qog'ozlar</h3><details><summary>Bankka foiz qayerdan olinadi?</summary><p>Hisob raqami ichida bankning kodi bor. Shu kod bo'yicha reyting ma'lumotnomasidan foiz olinadi.</p></details><details><summary>Reytingi yo'q bankka nega 150%?</summary><p>Qoida shunday: reytingsiz bank 150%. Bu eng ehtiyotkor javob.</p></details><details><summary>Davlat qog'ozi nega 0%? Xavf umuman yo'qmi?</summary><p>Bu xavf yo'q degani emas. Qoida unga kapital talab qilmaydi.</p></details><details><summary>REPO bilan olingan qog'oz nega 0%?</summary><p>Qog'oz davlatniki bo'lsa, xavfi ham davlat qog'oziniki.</p></details><h3>Kapital</h3><details><summary>Kapital etalonga teng, koeffitsient nega past?</summary><p>Koeffitsient kasr: kapital ÷ risk. Suratdagi son teng, maxraji katta bo'lsa, natija kichik chiqadi.</p></details><details><summary>6в, 6г va 6д nega jami riskka qo'shilmagan?</summary><p>To'ldirish tartibida VI bo'lim "а dan в gacha yig'indi" deb yozilgan. Ular alohida qatorda ko'rsatiladi.</p></details><details><summary>Farq foizda katta ko'rinsa?</summary><p>Avval sonning o'ziga qarang. 3,2 va 3,6 orasidagi farq 0,4 punkt, foizda esa 11%.</p></details><h3>SQL</h3><details><summary>Boshqa sana uchun ham ishlaydimi?</summary><p>Ha, agar o'sha kunda hisob qoldig'i ham, kredit portfeli ham bo'lsa. INSERT sanani qo'lda so'ramaydi.</p></details><details><summary>Ichida qo'lda yozilgan son bormi?</summary><p>Faqat qoidaning o'z me'yorlari: 0,2%, 15 mlrd, 25 va 50%, 75%. Ular bitta blokda turadi. Bank foizlari alohida ma'lumotnomada.</p></details><details><summary>Qayta yurgizsa ikki marta yozilmaydimi?</summary><p>Yo'q. INSERT OVERWRITE eski kunni almashtiradi.</p></details>
+<h3>Ma'lumot yetmasa</h3>
+<p>Bular ko'pincha bazada bo'lmaydi: qarz yuki, yirik qarzdorlar ro'yxati, kafolat summalari, garovning har turi bo'yicha bahosi. Uch qadam: qoidaning "noma'lum" bandini qo'llang, taxminni izohda yozing, ro'yxatni mas'ul bo'limdan so'rang.</p>
+</div></section>
+
+<section id="atama" class="band"><div class="w">
+<h2>Atamalar</h2>
+<div class="scroll"><table><thead><tr><th>Atama</th><th>Oddiy tilda</th></tr></thead><tbody>
+<tr><td><b>RWA</b></td><td>Risk foiziga ko'paytirilgan aktivlar</td></tr><tr><td><b>Zaxira</b></td><td>Qaytmasligi mumkin bo'lgan qarz uchun oldindan ajratilgan pul</td></tr><tr><td><b>Sof summa</b></td><td>Qarz minus zaxira</td></tr><tr><td><b>KGN</b></td><td>Kredit ÷ garov bahosi. 100 lik uyga 60 qarz: 60%</td></tr><tr><td><b>QYK</b></td><td>Oylik to'lovlar ÷ oylik daromad. Maosh 10 mln, to'lov 4 mln: 40%</td></tr><tr><td><b>Konversiya koeffitsienti</b></td><td>Va'daning qarzga aylanadigan qismi</td></tr><tr><td><b>REPO</b></td><td>Qog'ozni qaytarib olish sharti bilan sotish</td></tr><tr><td><b>Bufer</b></td><td>Eng kam talab ustiga qo'yiladigan qo'shimcha kapital</td></tr><tr><td><b>Leveraj</b></td><td>Kapital ÷ jami aktivlar, risk foizlarisiz</td></tr><tr><td><b>Etalon</b></td><td>Solishtirish uchun olingan tayyor hisobot</td></tr></tbody></table></div>
+<p>Chuqurroq: <a href="07-rwa/">7-dars, RWA qoidalari to'liq</a> va <a href="07a-kredit-sinfi/">7a-dars, kredit sinfi</a>.</p>
+</div></section>
+<footer><div class="w small">Bank va summalar o'ylab topilgan. <a href="./">MB hisobotlariga qaytish</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),nf=(x,d=1)=>x.toFixed(d).replace(/\.0$/,"").replace(".",",").replace("-","−");
+function calc(){
+ const j=$("who").value==="j",c=+$("cls").value,D=Math.max(0,+$("debt").value||0),Z=Math.max(0,+$("res").value||0),dep=$("dep").value,kd=$("kind").value,col=+$("col").value||0,low=$("qyk").value==="l",sh=D?Z/D:0,k=col>0?D/col:9;
+ $("lsb").hidden=j;$("lkind").hidden=!j;$("lkgn").hidden=!j||kd==="b";$("lqyk").hidden=!j;
+ const kt=col>0?"KGN "+nf(k*100)+"%":"garov bahosi yo'q",qt=low?"QYK 50% gacha":$("qyk").value==="h"?"QYK 50% dan ko'p":"QYK noma'lum";
+ const S=[["Sinfi 3, 4 yoki 5",c>=3,()=>[j?"12.2л":"12.1л",sh>.5?50:sh>.25?100:150,"Muammoli kredit. Zaxira ulushi "+nf(sh*100)+"%, foiz shundan olindi."]],
+ ["Garovi shu bankdagi depozit",dep!=="n",()=>[j?"12.2б":"12.1в",dep==="s"?0:20,dep==="s"?"Depozit valyutasi kredit bilan bir xil: 0%.":"Valyutasi boshqa, kurs xavfi bor: 20%."]]];
+ if(!j)S.push(["Kichik biznes, limit ichida",$("sb").value==="y",()=>["12.1з",75,"Kichik biznes limit ichida bo'lsa, yengilroq foiz."]],["Qolgan yuridik shaxslar",true,()=>["12.1к",100,"Hech bir maxsus shartga tushmadi: 100%."]]);
+ else S.push(["Ipoteka",kd==="i",()=>["12.2г",low?(k<.5?35:k<=.8?50:k<=1?100:150):(k<.5?50:k<=.8?100:150),kt+", "+qt+"."]],["Avtokredit",kd==="a",()=>["12.2д",low?(k<.75?100:150):(k<.75?150:200),kt+", "+qt+"."]],["Boshqa kredit, QYK 50% gacha",low,()=>["12.2з",100,"Qarz yuki past: 100%."]],["Boshqa kredit, QYK yuqori yoki noma'lum",true,()=>["12.2и",150,qt+": 150%."]]);
+ const h=S.findIndex(s=>s[1]),r=S[h][2](),n=D-Z,ol=$("path");ol.textContent="";
+ S.forEach((s,i)=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=(i+1)+". "+s[0];b.textContent=i<h?"yo'q":i===h?"ha, to'xtaydi":"qaralmaydi";li.className=i===h?"hit":i>h?"skip":"";li.append(a,b);ol.append(li)});
+ $("o1").textContent=r[0];$("o2").textContent=nf(n);$("o3").textContent=r[1]+"%";$("o4").textContent=nf(n*r[1]/100);$("why").textContent=r[2]+(n<0?" Zaxira qarzdan ko'p, shuning uchun sof summa minus.":"");
+}
+document.querySelectorAll(".form select,.form input").forEach(e=>e.addEventListener("input",calc));calc();
+function mv(){const m=+$("mv").value,t=1140.0+m*.5,r=174/t*100;$("mvv").textContent=m;$("mt").textContent=nf(t);$("mr").textContent=nf(r,2)+"%";$("mb").style.width=Math.min(100,r/20*100)+"%"}
+$("mv").addEventListener("input",mv);mv();
+</script>
+</body>
+</html>
