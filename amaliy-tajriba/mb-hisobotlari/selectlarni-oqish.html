@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekshiruv selectlarini o'qish</title>
+<meta \1Besh tekshiruv selecti qadamma-qadam: qaysi qator nima qiladi va har qadamdan keyin jadval qanday ko'rinadi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 6px}
+p,ul,ol{max-width:70ch;margin:0 0 12px}li{margin:5px 0}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.band{background:var(--con)}.mut{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border:1px solid var(--line)}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+.hero{padding-top:44px;padding-bottom:36px}
+.eq{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.eq div{flex:1 1 170px;padding:14px;border:1px solid var(--line);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.eq div small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.eq b{align-self:center;font-size:24px}
+.eq .hl{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}.eq .hl small{color:inherit}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--acc)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.note{border:1px solid var(--line);border-left:6px solid var(--acc);padding:12px 16px;margin:16px 0;max-width:76ch;background:var(--bg)}
+.note p{margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:16px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.form,.out{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.form{display:grid;gap:12px;align-content:start}
+.form label{display:grid;gap:4px;font-size:15px}.form [hidden]{display:none}
+select,input{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--acc)}
+ol.path{list-style:none;padding:0;margin:0 0 16px;max-width:none}
+ol.path li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 10px;margin:0;border-bottom:1px solid var(--line);font-size:15px}
+ol.path li.skip{color:var(--mut);opacity:.65}
+ol.path li.hit{background:var(--acc-soft);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.kpi div{border:1px solid var(--line);padding:10px 12px}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:21px;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:26px;background:var(--con2);margin:34px 0 8px;border-radius:4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:4px}
+.meter span{position:absolute;top:-24px;bottom:0;border-left:2px solid var(--dn);padding-left:5px;font-size:13px;white-space:nowrap}
+details{border:1px solid var(--line);padding:0 14px;margin:8px 0;max-width:80ch;background:var(--bg)}
+summary{cursor:pointer;padding:11px 0;font-weight:500}
+details p{margin:0 0 12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+@media(max-width:600px){th,td{padding:7px 6px}table{font-size:14px}}
+.rk{white-space:normal}
+footer{padding:26px 0 40px;border-top:1px solid var(--line)}
+
+.stp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
+@media(max-width:900px){.stp{grid-template-columns:minmax(0,1fr)}}
+.code{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 0;font:14px/1.6 "IBM Plex Mono",monospace}
+.code div{white-space:pre;padding:0 14px;min-width:max-content;border-left:4px solid transparent;opacity:.5}
+.code div.on{opacity:1;background:var(--acc-soft);border-left-color:var(--acc)}
+.pane{border:1px solid var(--line);border-radius:6px;padding:16px;background:var(--bg)}
+.pane h3{margin-top:0}
+.nav{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.nav button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.nav button.pri{background:var(--acc);color:var(--on-acc)}.nav button:disabled{opacity:.4;cursor:default}
+.pane table{font-size:14px;margin:8px 0 0}.pane th,.pane td{padding:6px 8px}
+code{background:var(--con2);padding:1px 5px;border-radius:3px;font-size:.92em}.code code{background:none}
+</style>
+<link rel="stylesheet" href="../../stylesheets/interaktiv.css">
+</head>
+<body>
+<div class="site-bar"><div class="w"><a class="brand" href="../../">Data Engineering — noldan Senior'gacha</a><span class="crumbs"><a href="../../">Mundarija</a> / <a href="./">MB hisobotlari</a> / Selectlarni o'qish</span></div></div>
+<header class="top"><div class="w"><nav class="scroll" aria-label="Bo'limlar"><a href="raqam-yoli.html">← Raqam yo'li</a><a href="#usul">Usul</a><a href="#a">1. Qoldiqlar</a><a href="#b">2. Manba va jadval</a><a href="#c">3. Kreditlar</a><a href="#d">4. Kapital</a><a href="#e">5. Provodkalar</a><a href="#lugat">Lug'at</a><a href="#sinov">Sinov</a></nav></div></header>
+<div class="w hero"><h1>Uzun selectni qo'rqmasdan o'qish</h1>
+<p>Hisobotdagi sonni manbaga solishtiradigan beshta select. Har birini qadamma-qadam bosib o'tasiz: chapda SQL ning ishlayotgan qatorlari yonadi, o'ngda shu qadamdan keyin jadval qanday ko'rinishi chiqadi.</p>
+<p class="mut small">Jadvallar va summalar o'ylab topilgan, soddalashtirilgan.</p></div>
+<section id="usul" class="band"><div class="w"><h2>Selectni yuqoridan pastga o'qimang</h2>
+<p>SQL yozilishi va ishlashi har xil tartibda. Shu tartibda o'qing:</p>
+<ol><li><b><code>FROM</code></b> qaysi jadvaldan? Ichida qavs bo'lsa, avval qavs ichini o'qing.</li><li><b><code>WHERE</code></b> qaysi qatorlar qoladi?</li><li><b><code>GROUP BY</code></b> nima bo'yicha uyumlanadi?</li><li><b><code>SELECT</code></b> har uyumdan nima hisoblanadi?</li></ol>
+<p>Hisobot selectlari doim shu bitta ishni qiladi: <b>keraklisini ajratadi, belgi qo'yadi, qo'shadi.</b></p></div></section>
+<section id="a"><div class="w"><h2>1. Hisob qoldiqlarini yig'ish</h2><p>Savol: davlat qog'ozlari jami qancha?</p>
+<div class="stp"><div class="code" id="ca" tabindex="0" aria-label="SQL"></div><div class="pane"><div id="pa" aria-live="polite"></div><div class="nav"><button type="button" data-s="0" data-d="-1">Orqaga</button><button type="button" class="pri" data-s="0" data-d="1">Keyingi qadam</button><span class="mut small" id="ka"></span></div></div></div>
+<div class="note"><p><b>Xulosa.</b> Uchala qatorni qo'shsak: 320 − 7 + 5 = 318. Jadvalning "davlat qog'ozlari" katagiga shu son yoziladi.</p></div></div></section>
+<section id="b" class="band"><div class="w"><h2>2. Manba va tayyor jadvalni yonma-yon qo'yish</h2><p>Savol: hisobotdagi son manbaga tengmi?</p>
+<div class="stp"><div class="code" id="cb" tabindex="0" aria-label="SQL"></div><div class="pane"><div id="pb" aria-live="polite"></div><div class="nav"><button type="button" data-s="1" data-d="-1">Orqaga</button><button type="button" class="pri" data-s="1" data-d="1">Keyingi qadam</button><span class="mut small" id="kb"></span></div></div></div>
+<div class="note"><p><b>Xulosa.</b> Ikki son teng, demak bu qatorda hech narsa yo'qolmagan.</p></div></div></section>
+<section id="c"><div class="w"><h2>3. Avtokreditlar: har kreditga alohida qaraladi</h2><p>Savol: avtokreditlar 150% va 200% ga qanday bo'lindi?</p>
+<div class="stp"><div class="code" id="cc" tabindex="0" aria-label="SQL"></div><div class="pane"><div id="pc" aria-live="polite"></div><div class="nav"><button type="button" data-s="2" data-d="-1">Orqaga</button><button type="button" class="pri" data-s="2" data-d="1">Keyingi qadam</button><span class="mut small" id="kc"></span></div></div></div>
+<div class="note"><p><b>Xulosa.</b> Risk: 60 × 150% + 115 × 200% = 90 + 230 = 320.</p></div></div></section>
+<section id="d" class="band"><div class="w"><h2>4. Kapital: hisoblarni hisobot qatorlariga taqsimlash</h2><p>Savol: kapitalning har qatori qaysi hisoblardan?</p>
+<div class="stp"><div class="code" id="cd" tabindex="0" aria-label="SQL"></div><div class="pane"><div id="pd" aria-live="polite"></div><div class="nav"><button type="button" data-s="3" data-d="-1">Orqaga</button><button type="button" class="pri" data-s="3" data-d="1">Keyingi qadam</button><span class="mut small" id="kd"></span></div></div></div>
+<div class="note"><p><b>Xulosa.</b> I daraja: 130 + 20 + 10 = 160. Hisobotdagi 39-qator ham 160.</p></div></div></section>
+<section id="e"><div class="w"><h2>5. Provodkalar: 6б ning yillik komissiyasi</h2><p>Savol: bank bir yilda komissiyadan qancha topdi va qancha to'ladi?</p>
+<div class="stp"><div class="code" id="ce" tabindex="0" aria-label="SQL"></div><div class="pane"><div id="pe" aria-live="polite"></div><div class="nav"><button type="button" data-s="4" data-d="-1">Orqaga</button><button type="button" class="pri" data-s="4" data-d="1">Keyingi qadam</button><span class="mut small" id="ke"></span></div></div></div>
+<div class="note"><p><b>Xulosa.</b> Uch yil uchun 18, 20 va 22 chiqdi, deylik. O'rtachasi (18 + 20 + 22) ÷ 3 = 20. Xarajatniki 8. Kattasi olinadi: 20. Bu son 6б ning xizmat qismiga kiradi.</p></div></div></section>
+
+<section id="lugat" class="band"><div class="w"><h2>Lug'at</h2><div class="scroll"><table><thead><tr><th>Yozuv</th><th>Oddiy tilda</th></tr></thead><tbody>
+<tr><td><code>LEFT(x, 3)</code></td><td>birinchi 3 belgisi: 16505 dan 165</td></tr>
+<tr><td><code>SUBSTR(x, 8, 5)</code></td><td>8-belgidan boshlab 5 tasi</td></tr>
+<tr><td><code>CASE WHEN ... THEN ... ELSE ... END</code></td><td>agar shunday bo'lsa bu, aks holda u</td></tr>
+<tr><td><code>SUM(CASE WHEN ... THEN summa ELSE 0 END)</code></td><td>faqat shartga mos kelganlarini qo'sh</td></tr>
+<tr><td><code>COALESCE(x, 0)</code></td><td>x bo'sh bo'lsa, o'rniga 0 ol</td></tr>
+<tr><td><code>ABS(x)</code></td><td>minusini olib tashla</td></tr>
+<tr><td><code>WITH nom AS (...)</code></td><td>oraliq natija, qoralama varaq</td></tr>
+<tr><td><code>UNION ALL</code></td><td>ikki natijani ustma-ust qo'y</td></tr>
+<tr><td><code>LEFT JOIN</code></td><td>chapdagi hamma qatorni saqla, o'ngdan topilganini yoniga qo'y</td></tr>
+<tr><td><code>NULL</code></td><td>qiymat yo'q. 0 emas</td></tr></tbody></table></div></div></section>
+<section id="sinov"><div class="w"><h2>O'zingizni sinang</h2>
+<details><summary>1-selectda sana shartini olib tashlasak, 10705 qancha chiqadi?</summary><p>510. 29-noyabrdagi 190 ham qo'shiladi: 190 + 200 + 120. Bitta pul ikki kun uchun ikki marta sanaladi. Eng ko'p uchraydigan xato shu.</p></details>
+<details><summary>3-selectda A3 ning garovi 80 deb kiritilsa, natija qanday o'zgaradi?</summary><p>40 ÷ 80 = 50%, bu 75% dan kam, foiz 150. foiz_150 = 60 + 35 = 95, foiz_200 = 80. Risk 142,5 + 160 = 302,5.</p></details>
+<details><summary>4-selectda LEFT JOIN o'rniga JOIN yozsak-chi?</summary><p>39-qator yo'qoladi, chunki manbada unga mos qator yo'q.</p></details>
+<details><summary>5-selectda P5 (yil yopish) ni tashlamasak, komissiya daromadi qancha chiqadi?</summary><p>0. 22 dan yana 22 ayiriladi. Shuning uchun 312 li yozuvlar chiqarib tashlanadi.</p></details>
+<details><summary>5-selectda nega bitta jadval ikki marta o'qiladi?</summary><p>Har provodkada ikkita hisob bor. Birinchi o'qishda kredit tomoni plyus bilan, ikkinchisida debet tomoni minus bilan olinadi.</p></details>
+</div></section>
+<footer><div class="w small"><a href="raqam-yoli.html">Bitta raqamning yo'li</a> · <a href="c-blok.html">C-blok noldan</a> · <a href="./">MB hisobotlari</a></div></footer>
+<script>
+const D=[{"id": "a", "sql": ["SELECT coa_code,", "       SUM(-saldo) / 100000 AS amount", "FROM saldo_daily", "WHERE oper_day = '2026-11-30'", "  AND coa_code IN ('10705', '10791', '10793')", "GROUP BY coa_code", "ORDER BY coa_code;"], "st": [{"t": "Qaysi jadvaldan", "hl": [2], "x": "<code>FROM</code> manbani aytadi. Jadvalda hamma kun va hamma hisob aralash turibdi. Summa tiyinda, aktivlar minus bilan yozilgan.", "T": {"h": ["oper_day", "coa_code", "account", "saldo"], "n": [false, false, false, true], "r": [["2026-11-29", "10705", "…001", "−19 000 000"], ["2026-11-30", "10705", "…001", "−20 000 000"], ["2026-11-30", "10705", "…002", "−12 000 000"], ["2026-11-30", "10791", "…001", "700 000"], ["2026-11-30", "10793", "…001", "−500 000"], ["2026-11-30", "10101", "…001", "−9 000 000"], ["2026-11-30", "16505", "…001", "−8 000 000"], ["2026-11-30", "16509", "…001", "−3 300 000"]]}}, {"t": "Keraksiz qatorlarni tashlaymiz", "hl": [3, 4], "x": "<code>WHERE</code> elak. Birinchi shart faqat bitta kunni qoldiradi, ikkinchisi faqat uchta hisobni. 10101 (kassa) va 29-noyabr qatori tushib qoldi.", "T": {"h": ["coa_code", "account", "saldo"], "n": [false, false, true], "r": [["10705", "…001", "−20 000 000"], ["10705", "…002", "−12 000 000"], ["10791", "…001", "700 000"], ["10793", "…001", "−500 000"]]}}, {"t": "Ishora va birlik", "hl": [1], "x": "Minus oldiga yana minus qo'ysak, plyus bo'ladi: <code>-saldo</code>. <code>/ 100000</code> tiyinni ming so'mga aylantiradi. 10791 diskont, u manbada plyus turadi, shuning uchun minus bo'lib chiqadi.", "T": {"h": ["coa_code", "account", "amount"], "n": [false, false, true], "r": [["10705", "…001", "200"], ["10705", "…002", "120"], ["10791", "…001", "−7"], ["10793", "…001", "5"]]}}, {"t": "Bir xil hisoblarni qo'shamiz", "hl": [0, 1, 5, 6], "x": "<code>GROUP BY coa_code</code> bir xil 5 xonali hisoblarni bir uyumga yig'adi, <code>SUM</code> uyum ichini qo'shadi. Ikkita 10705 bitta qatorga aylandi: 200 + 120 = 320.", "T": {"h": ["coa_code", "amount"], "n": [false, true], "r": [["10705", "320"], ["10791", "−7"], ["10793", "5"]]}}]}, {"id": "b", "sql": ["SELECT 'manba' AS qayerdan,", "       SUM(-saldo) / 100000 AS amount", "FROM saldo_daily", "WHERE oper_day = '2026-11-30'", "  AND LEFT(coa_code, 3) = '165'", "UNION ALL", "SELECT 'tayyor jadval',", "       SUM(risk_100)", "FROM report_6", "WHERE sort_order = 48;"], "st": [{"t": "Birinchi yarmi: manba", "hl": [0, 1, 2, 3, 4], "x": "<code>LEFT(coa_code, 3) = '165'</code> hisobning birinchi 3 raqamini oladi. 16505, 16509 kabi hamma asosiy vosita hisoblari shu bitta shartga tushadi. <code>'manba'</code> shunchaki yozuv, qator qayerdan kelganini bildiradi.", "T": {"h": ["qayerdan", "amount"], "n": [false, true], "r": [["manba", "113"]]}}, {"t": "Ikkinchi yarmi: tayyor hisobot", "hl": [6, 7, 8, 9], "x": "Endi SQL yozib qo'ygan jadvalning o'zi o'qiladi. <code>sort_order = 48</code> bu 13-qator \"а\", <code>risk_100</code> esa 100% ustuni.", "T": {"h": ["qayerdan", "amount"], "n": [false, true], "r": [["tayyor jadval", "113"]]}}, {"t": "Ustma-ust qo'yamiz", "hl": [5], "x": "<code>UNION ALL</code> ikki natijani ostin-ustin qo'yadi. Hech narsa qo'shilmaydi, faqat yonma-yon ko'rish uchun.", "T": {"h": ["qayerdan", "amount"], "n": [false, true], "r": [["manba", "113"], ["tayyor jadval", "113"]]}}]}, {"id": "c", "sql": ["WITH", "cars AS (", "    SELECT loan_id, debt, reserve, collateral", "    FROM loans", "    WHERE is_person = 1", "      AND kind = 'avto'", "      AND class NOT IN (3, 4, 5)", "),", "risk AS (", "    SELECT loan_id,", "           debt - reserve AS net_debt,", "           CASE WHEN collateral > 0", "                 AND debt / collateral < 0.75 THEN 150", "                ELSE 200 END AS risk_pct", "    FROM cars", ")", "SELECT SUM(CASE WHEN risk_pct = 150 THEN net_debt ELSE 0 END) AS foiz_150,", "       SUM(CASE WHEN risk_pct = 200 THEN net_debt ELSE 0 END) AS foiz_200,", "       SUM(net_debt * risk_pct / 100) AS rwa", "FROM risk;"], "st": [{"t": "Kreditlar ro'yxati", "hl": [3], "x": "Har qator bitta kredit. Ichida avtokredit bo'lmaganlari ham bor.", "T": {"h": ["loan_id", "is_person", "kind", "class", "debt", "reserve", "collateral"], "n": [false, false, false, false, true, true, true], "r": [["A1", "1", "avto", "1", "80", "0", "100"], ["A2", "1", "avto", "1", "60", "0", "100"], ["A3", "1", "avto", "2", "40", "5", "0"], ["A4", "1", "avto", "4", "30", "15", "50"], ["A5", "0", "avto", "1", "70", "0", "120"], ["A6", "1", "ipoteka", "1", "120", "0", "200"]]}}, {"t": "Faqat keraklisini olamiz", "hl": [1, 2, 3, 4, 5, 6], "x": "<code>WITH cars AS (...)</code> oraliq natijaga nom beradi, uni qoralama varaq deb o'ylang. A4 muammoli (sinfi 4), A5 korxona, A6 ipoteka: uchalasi boshqa qatorlarga tegishli.", "T": {"h": ["loan_id", "debt", "reserve", "collateral"], "n": [false, true, true, true], "r": [["A1", "80", "0", "100"], ["A2", "60", "0", "100"], ["A3", "40", "5", "0"]]}}, {"t": "Har kreditga foiz qo'yamiz", "hl": [8, 9, 10, 11, 12, 13, 14], "x": "<code>CASE</code> bu \"agar... aks holda\". Qarz garovning 75% idan kam bo'lsa 150, aks holda 200. A1: 80 ÷ 100 = 80%, demak 200. A2: 60%, demak 150. A3 da garov bahosi yo'q, demak 200.", "T": {"h": ["loan_id", "kgn", "net_debt", "risk_pct"], "n": [false, false, true, true], "r": [["A1", "80%", "80", "200"], ["A2", "60%", "60", "150"], ["A3", "garov yo'q", "35", "200"]]}}, {"t": "Ikki ustunga ajratib qo'shamiz", "hl": [16, 17, 18, 19], "x": "<code>SUM(CASE WHEN ... THEN net_debt ELSE 0 END)</code> degani: \"foizi 150 bo'lsa summasini ol, bo'lmasa 0 ol, keyin hammasini qo'sh\". Birinchi ustunga faqat A2, ikkinchisiga A1 va A3 tushdi.", "T": {"h": ["foiz_150", "foiz_200", "rwa"], "n": [true, true, true], "r": [["60", "115", "320"]]}}]}, {"id": "d", "sql": ["WITH", "src AS (", "    SELECT CASE WHEN coa_code = '30318'           THEN 4", "                WHEN coa_code = '30903'           THEN 8", "                WHEN coa_code = '31203'           THEN 9", "                WHEN coa_code = '31206'", "                  OR LEFT(coa_code, 1) IN ('4', '5') THEN 44", "           END AS sort_order,", "           amount", "    FROM balances", "),", "sums AS (", "    SELECT sort_order, SUM(amount) AS manba", "    FROM src", "    WHERE sort_order IS NOT NULL", "    GROUP BY sort_order", ")", "SELECT t.sort_order, t.line_name, s.manba, t.amount AS jadval", "FROM report_5 t", "LEFT JOIN sums s ON s.sort_order = t.sort_order", "ORDER BY t.sort_order;"], "st": [{"t": "Hisoblar qoldig'i", "hl": [9], "x": "Bu yerda summalar tayyor, mlrd so'mda. 45201 daromad, u plyus. 55101 xarajat, u minus.", "T": {"h": ["coa_code", "nomi", "amount"], "n": [false, false, true], "r": [["10101", "kassa", "100"], ["30318", "aksiyalar", "130"], ["30903", "zaxira kapitali", "20"], ["31203", "o'tgan yillar foydasi", "10"], ["31206", "joriy yil foydasi", "12"], ["45201", "komissiya daromadi", "62"], ["55101", "komissiya xarajati", "−42"]]}}, {"t": "Har hisobga hisobot qatorini yozamiz", "hl": [1, 2, 3, 4, 5, 6, 7, 8], "x": "<code>CASE</code> pochtachiga o'xshaydi: har hisobga manzil, ya'ni qator raqamini yopishtiradi. Daromad (4) va xarajat (5) hisoblari ham 44-qatorga boradi, chunki ularning farqi joriy yil foydasi. Kassa (10101) kapital emas, unga manzil yo'q: <code>NULL</code>.", "T": {"h": ["coa_code", "sort_order", "amount"], "n": [false, false, true], "r": [["10101", "NULL", "100"], ["30318", "4", "130"], ["30903", "8", "20"], ["31203", "9", "10"], ["31206", "44", "12"], ["45201", "44", "62"], ["55101", "44", "−42"]]}}, {"t": "Bir manzilga borganlarni qo'shamiz", "hl": [11, 12, 13, 14, 15, 16], "x": "Manzilsizlar tashlanadi, qolganlari qator raqami bo'yicha qo'shiladi. 44-qator: 12 + 62 − 42 = 32.", "T": {"h": ["sort_order", "manba"], "n": [false, true], "r": [["4", "130"], ["8", "20"], ["9", "10"], ["44", "32"]]}}, {"t": "Tayyor hisobot yoniga qo'yamiz", "hl": [17, 18, 19, 20], "x": "<code>LEFT JOIN</code> hisobotning hamma qatorini saqlaydi va yoniga manbadagi sonni qo'yadi. 39-qator yig'indi, uning o'z hisobi yo'q, shuning uchun <code>manba</code> bo'sh chiqadi. Bu xato emas.", "T": {"h": ["sort_order", "line_name", "manba", "jadval"], "n": [false, false, true, true], "r": [["4", "Aksiyalar", "130", "130"], ["8", "Zaxiralar", "20", "20"], ["9", "O'tgan yillar foydasi", "10", "10"], ["39", "I darajali kapital", "NULL", "160"], ["44", "Joriy yil foydasi", "32", "32"]]}}]}, {"id": "e", "sql": ["SELECT yr,", "       ABS(SUM(CASE WHEN LEFT(coa, 3) = '452' THEN net ELSE 0 END)) AS komissiya_daromad,", "       ABS(SUM(CASE WHEN LEFT(coa, 3) = '551' THEN net ELSE 0 END)) AS komissiya_xarajat", "FROM (", "    SELECT YEAR(curr_day) AS yr,", "           SUBSTR(CASE WHEN op_dc = 4 THEN cl_acc ELSE co_acc END, 8, 5) AS coa,", "           sum_eqv AS net", "    FROM postings", "    WHERE state_id = 41", "      AND SUBSTR(cl_acc, 8, 3) <> '312' AND SUBSTR(co_acc, 8, 3) <> '312'", "    UNION ALL", "    SELECT YEAR(curr_day),", "           SUBSTR(CASE WHEN op_dc = 4 THEN co_acc ELSE cl_acc END, 8, 5),", "           -sum_eqv", "    FROM postings", "    WHERE state_id = 41", "      AND SUBSTR(cl_acc, 8, 3) <> '312' AND SUBSTR(co_acc, 8, 3) <> '312'", ") x", "WHERE LEFT(coa, 1) IN ('4', '5')", "GROUP BY yr;"], "st": [{"t": "Provodka nima", "hl": [7], "x": "Har qator bitta pul harakati va ikkita hisob: <b>debet</b> (<code>cl_acc</code>) va <b>kredit</b> (<code>co_acc</code>). Daromad hisobi kreditda bo'lsa bank topgan, debetda bo'lsa qaytargan. Hisob uzun, 5 xonali kodi 8-belgidan boshlanadi.", "T": {"h": ["id", "izoh", "cl_acc", "co_acc", "op_dc", "state_id", "sum_eqv"], "n": [false, false, false, false, false, false, true], "r": [["P1", "komissiya olindi", "000000020206000", "000000045201000", "1", "41", "16"], ["P2", "komissiya, teskari yozilgan", "000000045201000", "000000020206000", "4", "41", "8"], ["P3", "komissiya qaytarildi", "000000045201000", "000000020206000", "1", "41", "2"], ["P4", "komissiya to'landi", "000000055101000", "000000010301000", "1", "41", "9"], ["P5", "yil yopildi", "000000045201000", "000000031206000", "1", "41", "22"], ["P6", "bekor qilingan", "000000020206000", "000000045201000", "1", "50", "5"]]}}, {"t": "Yaroqsizlarini tashlaymiz", "hl": [8, 9, 15, 16], "x": "<code>state_id = 41</code> faqat o'tkazilgan provodkalar, P6 bekor qilingan edi. <code>'312'</code> yil yopish yozuvi: 31-dekabrda daromad hisobi nolga tushiriladi (P5). Uni qoldirsak, yillik daromad nol bo'lib chiqadi.", "T": {"h": ["id", "izoh", "cl_acc", "co_acc", "op_dc", "sum_eqv"], "n": [false, false, false, false, false, true], "r": [["P1", "komissiya olindi", "000000020206000", "000000045201000", "1", "16"], ["P2", "komissiya, teskari yozilgan", "000000045201000", "000000020206000", "4", "8"], ["P3", "komissiya qaytarildi", "000000045201000", "000000020206000", "1", "2"], ["P4", "komissiya to'landi", "000000055101000", "000000010301000", "1", "9"]]}}, {"t": "Debet va kreditni to'g'rilaymiz", "hl": [5, 12], "x": "<code>op_dc = 4</code> bo'lsa, tizim ikki hisobni teskari yozgan. <code>CASE</code> ularni almashtirib o'qiydi: P2 da daromad hisobi aslida kreditda. <code>SUBSTR(..., 8, 5)</code> uzun hisobdan 8-belgidan boshlab 5 ta raqamni kesib oladi.", "T": {"h": ["id", "debet", "kredit", "sum_eqv"], "n": [false, false, false, true], "r": [["P1", "20206", "45201", "16"], ["P2", "20206", "45201", "8"], ["P3", "45201", "20206", "2"], ["P4", "55101", "10301", "9"]]}}, {"t": "Bitta provodka ikki qator bo'ladi", "hl": [4, 5, 6, 10, 11, 12, 13], "x": "Bizga \"har hisobda nima bo'ldi\" kerak. Shuning uchun jadval ikki marta o'qiladi: avval kredit tomoni plyus bilan, keyin debet tomoni minus bilan. <code>UNION ALL</code> ikkalasini ustma-ust qo'yadi. Select uzun ko'rinishining sababi shu: ikki yarmi deyarli bir xil.", "T": {"h": ["id", "coa", "net"], "n": [false, false, true], "r": [["P1", "45201", "16"], ["P4", "10301", "9"], ["P2", "45201", "8"], ["P3", "20206", "2"], ["P3", "45201", "−2"], ["P2", "20206", "−8"], ["P4", "55101", "−9"], ["P1", "20206", "−16"]]}}, {"t": "Faqat daromad va xarajat qoladi", "hl": [18], "x": "4 bilan boshlansa daromad, 5 bilan boshlansa xarajat. Mijoz va kassa hisoblari kerak emas.", "T": {"h": ["id", "coa", "net"], "n": [false, false, true], "r": [["P1", "45201", "16"], ["P2", "45201", "8"], ["P3", "45201", "−2"], ["P4", "55101", "−9"]]}}, {"t": "Ustunlarga yig'amiz", "hl": [0, 1, 2, 19], "x": "3-selectdagi usulning o'zi: hisob 452 bo'lsa birinchi ustunga, 551 bo'lsa ikkinchisiga. 16 + 8 − 2 = 22. Xarajat −9 chiqadi, <code>ABS</code> minusini olib tashlaydi. Haqiqiy select uzunroq, chunki unda 7 ta shunday ustun bor.", "T": {"h": ["yr", "komissiya_daromad", "komissiya_xarajat"], "n": [false, true, true], "r": [["2025", "22", "9"]]}}]}],P=D.map(()=>0),$=i=>document.getElementById(i);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+D.forEach(s=>s.sql.forEach(l=>$("c"+s.id).append(el("div",l||" "))));
+function draw(i){const s=D[i],q=s.st[P[i]],p=$("p"+s.id);p.textContent="";
+ p.append(el("h3",(P[i]+1)+"-qadam. "+q.t));const x=el("p");x.innerHTML=q.x;p.append(x);
+ const w=el("div",null,"scroll"),t=el("table"),h=el("tr");q.T.h.forEach((c,k)=>h.append(el("th",c,q.T.n[k]?"n":"")));const th=el("thead");th.append(h);t.append(th);
+ const b=el("tbody");q.T.r.forEach(r=>{const tr=el("tr");r.forEach((c,k)=>tr.append(el("td",c,q.T.n[k]?"n":"")));b.append(tr)});t.append(b);w.append(t);p.append(el("p",P[i]===s.st.length-1?"Yakuniy natija:":"Shu qadamdan keyin:","mut small"),w);
+ [...$("c"+s.id).children].forEach((d,k)=>d.classList.toggle("on",q.hl.includes(k)));
+ $("k"+s.id).textContent=(P[i]+1)+" / "+s.st.length;
+ document.querySelectorAll(`[data-s="${i}"]`).forEach(b=>b.disabled=b.dataset.d==="1"?P[i]===s.st.length-1:P[i]===0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const i=+b.dataset.s;P[i]=Math.max(0,Math.min(D[i].st.length-1,P[i]+ +b.dataset.d));draw(i)});
+D.forEach((_,i)=>draw(i));
+</script>
+</body>
+</html>

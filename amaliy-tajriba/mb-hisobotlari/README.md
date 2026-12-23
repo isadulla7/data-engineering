@@ -69,6 +69,7 @@ Tartib tasodifiy emas: har dars oldingisining natijasini ishlatadi. **1-darsdan 
 | **7a** | [Kredit sinfi va tekshiruvchi savollari](07a-kredit-sinfi.md) | kredit portfeli | 5 ta sinf, shartlar tartibi, savol-javob |
 | **7b** | [C-blok noldan, interaktiv sahifa](c-blok.html) | hammasi | 6, 6а–6д va 5 bitta sahifada, simulyator, savol-javob |
 | **7c** | [Bitta raqamning yo'li, interaktiv sahifa](raqam-yoli.html) | hammasi | kichik bankda har son manbadan 5-jadvalgacha, bosib izini ko'rish |
+| **7d** | [Selectlarni o'qish, interaktiv sahifa](selectlarni-oqish.html) | hammasi | beshta tekshiruv selecti, har qadamdan keyin jadval qanday ko'rinishi |
 | 8 | [Xizmat nuqtalari va kanallari](08-xizmat-nuqtalari.md) | schot yo'q | ID prefiksi, faollik oynasi |
 | 9 | [Bank bilan bog'liq shaxslar](09-bogliq-shaxslar.md) | schot yo'q | kalitlar zanjiri, maskalash |
 | 10 | [Derivativlar: forward va svop](10-derivativlar.md) | 925xx, 927xx | bitim oyoqlarini juftlash |
