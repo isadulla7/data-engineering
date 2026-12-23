@@ -65,7 +65,8 @@ Tartib tasodifiy emas: har dars oldingisining natijasini ishlatadi. **1-darsdan 
 | 5a | [6а: valyuta riski](../w-crs055c/01-valyuta-riski.md) | 17101, 925xx, 927xx | kalendar, `LEAD` |
 | 5b | [6б: operatsion risk](../w-crs055c/02-operatsion-risk.md) | 4xxxx, 5xxxx | 3 yillik o'rtacha, pog'onali stavka |
 | **6** | [6в, 6г, 6д: bozor riski](06-bozor-riski.md) | 107xx, 118xx, 223xx | uzun va qisqa pozitsiya, muddat narvoni |
-| **7** | [6, 6.1, 6.2: riskka tortilgan aktivlar](07-rwa.md) | 1-sinf, 9-sinf | risk foizlari, QYK, KGN, 5-jadvalga yo'l |
+| **7** | [6, 6.1, 6.2: riskka tortilgan aktivlar](07-rwa.md) | 1-sinf, 9-sinf | risk foizlari, QYK, KGN, 5-jadval |
+| **7a** | [Kredit sinfi va tekshiruvchi savollari](07a-kredit-sinfi.md) | kredit portfeli | 5 ta sinf, shartlar tartibi, savol-javob |
 | 8 | [Xizmat nuqtalari va kanallari](08-xizmat-nuqtalari.md) | schot yo'q | ID prefiksi, faollik oynasi |
 | 9 | [Bank bilan bog'liq shaxslar](09-bogliq-shaxslar.md) | schot yo'q | kalitlar zanjiri, maskalash |
 | 10 | [Derivativlar: forward va svop](10-derivativlar.md) | 925xx, 927xx | bitim oyoqlarini juftlash |
@@ -75,7 +76,7 @@ Tartib tasodifiy emas: har dars oldingisining natijasini ishlatadi. **1-darsdan 
 > [!TIP]
 > Savol tug'ilsa: **"bu schot qayerga boradi?"** → 1-dars. **"Bu qator qayerdan olinadi?"** → shu hisobot darsining "Har qator qaysi schotlardan" bo'limi. **"Bu so'z nima degani?"** → darsning atamalar jadvali yoki 12-darsdagi lug'at.
 
-**Hali tugamagan:** 6-jadvalda kreditlarni risk ustunlariga aniq bo'lish (QYK va garov ma'lumoti kutilmoqda), 5-jadval (6 dan keyin quriladi). Ikkalasining mantig'i 7-darsda.
+**Holati:** C-blok jadvallari (6а–6д, 6.1, 6.2, 6, 5) qurilgan. Ochiq qolgani: QYK, yirik qarzdorlar ro'yxati va kafolat summalari, ular bankdan kutiladi.
 
 ## Har bir darsning tuzilishi
 

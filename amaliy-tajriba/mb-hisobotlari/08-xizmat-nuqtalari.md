@@ -183,4 +183,4 @@ Qilingan ish:
 
 📁 **Haqiqiy hujjat:** `cb_reports/08_mob_stat_access/` (yopiq repo)
 
-⬅️ [07 — RWA](07-rwa.md) · ➡️ [09 — Bog'liq shaxslar](09-bogliq-shaxslar.md)
+⬅️ [07a — Kredit sinfi](07a-kredit-sinfi.md) · ➡️ [09 — Bog'liq shaxslar](09-bogliq-shaxslar.md)

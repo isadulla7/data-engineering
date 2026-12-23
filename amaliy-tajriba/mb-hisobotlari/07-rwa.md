@@ -77,7 +77,8 @@ flowchart LR
 | Reyting | 90 kungacha | 90 kundan ko'p |
 |---|---|---|
 | AAA … AA− | 20% | 20% |
-| A+ … BBB− | 20% | 50% |
+| A+ … A− | 20% | 30% |
+| BBB+ … BBB− | 20% | 50% |
 | BB+ … B− | 50% | 100% |
 | B− dan past, reytingsiz | 150% | 150% |
 
@@ -98,6 +99,8 @@ Hammasi **sof** summada: asosiy qarz − zaxira (xx99). Bitta kredit bo'laklarga
 | и | yirik qarzdorlar | 100 / 125 / 150% |
 | **к** | **qolgan hammasi** | **100%** |
 | л | **muammoli** (3–5 sifat sinfi) | zaxira ulushi > 50% → 50; 25–50% → 100; ≤ 25% → 150% |
+
+Sinflar, ustuvorlik tartibi va tekshiruvchi savollari alohida darsda: [07a — Kredit sinfi](07a-kredit-sinfi.md).
 
 Muammoli kreditda mantiq g'alati ko'rinadi: zaxira ko'p bo'lsa risk **kam**. Sababi: zarar allaqachon zaxiraga olingan, qolgan sof qism kichik va xavfi kamroq.
 
@@ -136,7 +139,7 @@ Ipoteka matritsasi:
 | kredit turi | ipoteka, avto, boshqa |
 
 > [!NOTE]
-> **Ishning holati:** kreditdan boshqa hamma qator etalon bilan mos. Kreditlar jami ham mos, lekin risk ustunlariga aniq bo'lish uchun QYK va har garovning alohida bahosi kerak. Bular tahliliy bazada yo'q, asosiy bank tizimidan olinadi. Yana bir tuzoq topildi: tayyor "garov bahosi" ustuni **hamma** garov yig'indisi ekan (mashina + sug'urta polisi), shuning uchun avtokredit KGN i sun'iy past chiqqan.
+> **Ishning holati:** kreditdan boshqa hamma qator etalon bilan mos. Kreditlar jami ham mos, lekin risk ustunlariga aniq bo'lish uchun QYK va har garovning alohida bahosi kerak. Garov va QYK topilmasa, qoidaning "noma'lum" qatori qo'llanadi va bu hisobot izohida yoziladi. Yana bir tuzoq topildi: tayyor "garov bahosi" ustuni **hamma** garov yig'indisi ekan (mashina + sug'urta polisi), shuning uchun avtokredit KGN i sun'iy past chiqqan.
 
 ## 3. Balansdan tashqari (9-sinf)
 
@@ -207,7 +210,7 @@ ORDER BY k.kredit_id;
 
 ## 6. 5-jadval: hammasi qayerga boradi
 
-5-jadval (kapital yetarliligi) hali qurilmagan, lekin xaritasi aniq:
+5-jadval kapital yetarliligini hisoblaydi va boshqa hamma jadval tayyor bo'lgach quriladi:
 
 | Qism | Schotlar yoki manba |
 |---|---|
@@ -215,7 +218,7 @@ ORDER BY k.kredit_id;
 | undan chegiriladi | nomoddiy aktiv 16600, kechiktirilgan soliq 19931 − 22508, 30909, 10725, 108/158 qismi |
 | 1-daraja qo'shimcha | imtiyozli aksiya 30315, 30309 − 30303 (− 30321), 30603, muddatsiz qog'oz 23600 qismi |
 | **2-daraja** | subordinar qarz 23700, joriy foyda, standart zaxiralar 17701, 17703, 17705, 29807 (RWA ning 1,25% igacha) |
-| **Umumiy risk (maxraj)** | 6 (RWA) + 6б (operatsion) + 6а (valyuta) + 6в + 6г + 6д |
+| **Umumiy risk (maxraj)** | 6 (RWA) + 6б (operatsion) + 6а (valyuta, × 12,5 × 1,2). 6в, 6г, 6д alohida qatorda ko'rsatiladi, yig'indiga kirmaydi: yo'riqnoma "а dan в gacha" deydi |
 
 | Ko'rsatkich | Eng kami |
 |---|---|
@@ -225,7 +228,20 @@ ORDER BY k.kredit_id;
 
 Ustiga bufer talablari (2,5% va boshqalar) qo'shiladi.
 
-**Ochiq savollar:** 6а–6д natijalari kapital talabi ko'rinishida (× 8%). RWA bilan qo'shish uchun ular 12,5 ga (1 ÷ 0,08) ko'paytirilishi kerak. Yo'riqnoma matnida faqat "shu qator olinadi" deyilgan, etalonda esa bu hamma qatorda bir xil emas. 5-jadval qurilishidan oldin etalon muallifidan so'raladi.
+**Nega × 12,5?** 6а natijasi kapital talabi ko'rinishida (× 8%). RWA bilan qo'shish uchun 1 ÷ 0,08 = 12,5 ga ko'paytiriladi. 1,2 topshiriladigan shakl formulasidan olingan.
+
+**Kichik misol** (o'ylab topilgan): I daraja 120, II daraja 30, kredit xavfi 900, operatsion 80, valyuta 20.
+
+| Qadam | Hisob | Natija |
+|---|---|---|
+| Kapital | 120 + 30 | 150 |
+| Risk | 900 + 80 + 20 | 1 000 |
+| Jami kapital ÷ risk | 150 ÷ 1 000 | **15%** (eng kami 8%) |
+| 1-daraja ÷ risk | 120 ÷ 1 000 | **12%** (eng kami 6%) |
+
+**Uch chegara:** II daraja I darajadan oshmaydi; standart zaxira riskning 1,25% idan ko'p olinmaydi; nomoddiy aktiv I darajaning 10% idan oshgan qismi chegiriladi.
+
+**Leveraj** boshqa tekshiruv: I daraja ÷ jami aktivlar, risk foizlarisiz. Risk foizlari noto'g'ri qo'yilgan bo'lsa ham, bu ko'rsatkich bankning umumiy hajmini ko'rsatadi.
 
 ## ❓ Tez-tez chiqadigan savollar
 
@@ -269,4 +285,4 @@ Ustiga bufer talablari (2,5% va boshqalar) qo'shiladi.
 
 📁 **Haqiqiy SQL:** muallifning yopiq fayllarida (bitta so'rov uch jadvalni birga chiqaradi)
 
-⬅️ [06 — Bozor riski](06-bozor-riski.md) · ➡️ [08 — Xizmat nuqtalari](08-xizmat-nuqtalari.md)
+⬅️ [06 — Bozor riski](06-bozor-riski.md) · ➡️ [07a — Kredit sinfi](07a-kredit-sinfi.md)

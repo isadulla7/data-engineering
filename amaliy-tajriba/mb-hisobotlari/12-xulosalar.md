@@ -25,7 +25,8 @@ Bu sahifa butun bo'limni bitta joyga yig'adi: har hisobot nima, qanday quriladi,
 | 6г | Emitent yomonlashsa-chi? | 17 (4.x), 18 (5.x): 107, 118, 223 | modul(sof) × k | [06](06-bozor-riski.md) |
 | 6д | Bozor foizi oshsa-chi? | shu | 13 zina, 3 zona | [06](06-bozor-riski.md) |
 | **6, 6.1, 6.2** | Aktivlar qanchalik xavfli? | 1-sinf + 9xxxx + kredit ma'lumoti | 13 ta risk foizi, QYK, KGN | [07](07-rwa.md) |
-| 5-jadval | Kapital yetadimi? | 3xxxx va hamma risklar | kapital ÷ risk ≥ 8% | [07, 6-bo'lim](07-rwa.md) (hali qurilmagan) |
+| Kredit sinfi | Kredit nega shu qatorda? | kredit portfeli | muammoli birinchi, foiz zaxira ulushidan | [07a](07a-kredit-sinfi.md) |
+| 5-jadval | Kapital yetadimi? | 3xxxx va hamma risklar | kapital ÷ risk ≥ 8% | [07, 6-bo'lim](07-rwa.md) |
 | Xizmat nuqtalari | Qayerda nima ishlayapti? | schot yo'q: qurilmalar, tranzaksiyalar | prefiks, faollik oynasi | [08](08-xizmat-nuqtalari.md) |
 | Bog'liq shaxslar | Bankka kim yaqin? | schot yo'q: reyestr, mijozlar | kalitlar zanjiri | [09](09-bogliq-shaxslar.md) |
 | Derivativlar | Qanday bitimlar bor? | 925xx, 927xx provodkalari | oyoqlarni juftlash | [10](10-derivativlar.md) |
