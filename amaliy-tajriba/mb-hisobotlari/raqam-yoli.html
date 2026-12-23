@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitta raqamning yo'li: manbadan 5-jadvalgacha</title>
+<meta name="description" content="C-blokdagi har bir raqam qayerdan kelishi va qanday hisoblanishi: kichik bank misolida, har raqamni bosib izini ko'rish mumkin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 6px}
+p,ul,ol{max-width:70ch;margin:0 0 12px}li{margin:5px 0}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.band{background:var(--con)}.mut{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border:1px solid var(--line)}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+.hero{padding-top:44px;padding-bottom:36px}
+.eq{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.eq div{flex:1 1 170px;padding:14px;border:1px solid var(--line);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.eq div small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.eq b{align-self:center;font-size:24px}
+.eq .hl{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}.eq .hl small{color:inherit}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--acc)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.note{border:1px solid var(--line);border-left:6px solid var(--acc);padding:12px 16px;margin:16px 0;max-width:76ch;background:var(--bg)}
+.note p{margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:16px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.form,.out{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.form{display:grid;gap:12px;align-content:start}
+.form label{display:grid;gap:4px;font-size:15px}.form [hidden]{display:none}
+select,input{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--acc)}
+ol.path{list-style:none;padding:0;margin:0 0 16px;max-width:none}
+ol.path li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 10px;margin:0;border-bottom:1px solid var(--line);font-size:15px}
+ol.path li.skip{color:var(--mut);opacity:.65}
+ol.path li.hit{background:var(--acc-soft);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.kpi div{border:1px solid var(--line);padding:10px 12px}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:21px;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:26px;background:var(--con2);margin:34px 0 8px;border-radius:4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:4px}
+.meter span{position:absolute;top:-24px;bottom:0;border-left:2px solid var(--dn);padding-left:5px;font-size:13px;white-space:nowrap}
+details{border:1px solid var(--line);padding:0 14px;margin:8px 0;max-width:80ch;background:var(--bg)}
+summary{cursor:pointer;padding:11px 0;font-weight:500}
+details p{margin:0 0 12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+@media(max-width:600px){th,td{padding:7px 6px}table{font-size:14px}}
+.rk{white-space:normal}
+footer{padding:26px 0 40px;border-top:1px solid var(--line)}
+
+.num{font:inherit;font-variant-numeric:tabular-nums;background:none;border:0;border-bottom:2px dotted var(--acc);color:inherit;padding:3px 2px;cursor:pointer;border-radius:0}
+.num:hover{background:var(--acc-soft)}
+.num.sel{background:var(--acc)!important;color:var(--on-acc)}
+.num.dep{background:var(--y);color:var(--yi)}
+#iz{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:3px solid var(--acc);padding:12px 0;box-shadow:0 -6px 20px rgba(0,0,0,.12);max-height:46vh;overflow:auto}
+#iz p{margin:0 0 6px;max-width:none}#iz .f{font-family:"IBM Plex Mono",monospace;font-size:16px}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+#chips button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);background:var(--con2);color:var(--ink);cursor:pointer;text-align:left}
+td{vertical-align:baseline}
+@media(max-width:600px){#iz{max-height:34vh;padding:8px 0}#iz p{margin:0 0 4px}#iz .f{font-size:14px}#chips{flex-wrap:nowrap;overflow-x:auto}#chips button{flex:none}}
+ol.road{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:18px 0}
+ol.road li{border:1px solid var(--line);border-top:4px solid var(--acc);padding:12px;margin:0;background:var(--bg);font-size:15px}
+ol.road b{display:block}
+.acct{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0;font-family:"IBM Plex Mono",monospace;font-size:20px}
+.acct span{border:1px solid var(--line);padding:8px 10px;background:var(--bg)}
+.acct small{display:block;font:13px/1.35 "IBM Plex Sans",sans-serif;color:var(--mut)}
+.acct .k{background:var(--acc-soft);border-color:var(--acc)}
+td input{max-width:110px}
+td select,td input{min-height:36px;padding:4px 8px;font-size:15px;width:auto;min-width:74px}
+pre{overflow-x:auto;background:var(--con2);padding:14px;border-radius:6px;font-size:14px;line-height:1.55}
+.chg{color:var(--dn);font-weight:700}
+</style>
+<link rel="stylesheet" href="../../stylesheets/interaktiv.css">
+</head>
+<body>
+<div class="site-bar"><div class="w"><a class="brand" href="../../">Data Engineering — noldan Senior'gacha</a><span class="crumbs"><a href="../../">Mundarija</a> / <a href="./">MB hisobotlari</a> / Raqam yo'li</span></div></div>
+<header class="top"><div class="w"><nav class="scroll" aria-label="Bo'limlar">
+<a href="c-blok.html">← C-blok noldan</a><a href="#yol">Yo'l</a><a href="#q">Qoldiqlar</a><a href="#p">Kreditlar</a><a href="#r">Reyting</a><a href="#s1">1-qadam</a><a href="#s2">2-qadam</a><a href="#s3">3-qadam</a><a href="#s4">4-qadam</a><a href="#sql">SQL</a><a href="#mashq">Mashq</a>
+</nav></div></header>
+<div class="w hero">
+<h1>Bitta raqamning yo'li: manbadan 5-jadvalgacha</h1>
+<p>Bu yerda juda kichik bank bor: 6 ta krediti va bir nechta hisobi. Shuning uchun hamma hisobni ko'z bilan kuzatish mumkin. Haqiqiy bankda ham yo'l aynan shu, faqat qatorlar minglab.</p>
+<p><b>Tagi nuqtali har bir raqamni bosing.</b> Pastda u qanday hisoblangani chiqadi, undan orqaga, manbagacha yurishingiz mumkin.</p>
+<p class="mut small">Summalar o'ylab topilgan, birlik: mlrd so'm.</p>
+<div class="eq"><div><small>Kapital</small><span data-n="cap"></span></div><b>÷</b><div><small>Jami risk</small><span data-n="T"></span></div><b>=</b><div class="hl"><small>Kapital yetarliligi</small><span data-n="k" data-p></span></div></div>
+</div>
+
+<section id="yol" class="band"><div class="w">
+<h2>Raqam qayerda tug'iladi</h2>
+<p>Hisobotdagi son hech qachon qo'lda yozilmaydi. Uni oddiy ish kuni yaratadi. Mijozga 80 mlrd avtokredit berildi, deylik:</p>
+<ol class="road">
+<li><b>1. Operatsiya</b>Xodim kreditni bank tizimida rasmiylashtiradi.</li>
+<li><b>2. Provodka</b>Tizim kredit hisobiga +80, mijoz hisobiga +80 yozadi.</li>
+<li><b>3. Kunlik qoldiq</b>Kun yopilganda har hisobda qancha turgani saqlanadi.</li>
+<li><b>4. Lakehouse</b>Qoldiqlar va kreditlar ro'yxati tahlil bazasiga ko'chiriladi.</li>
+<li><b>5. INSERT</b>SQL qatorlarni ajratadi, foizga ko'paytiradi, jadvalga yozadi.</li>
+<li><b>6. Hisobot</b>80 mlrd 6-jadvalda 12.2д bo'ladi, 5-jadvalda riskka qo'shiladi.</li>
+</ol>
+<p>SQL faqat 5-bosqich. Uning kirishida <b>uchta manba</b> bor: qoldiqlar, kreditlar, reytinglar. Endi ularni birma-bir ochamiz.</p>
+</div></section>
+
+<section id="q"><div class="w">
+<h2>1-manba: hisob qoldiqlari</h2>
+<p>Har kuni, har hisob uchun bitta qator. Bitta hisob raqamining o'zi uch narsani aytadi:</p>
+<div class="acct"><span class="k">10501<small>nima ekani:<br>boshqa bankdagi pul</small></span><span class="k">840<small>valyuta:<br>dollar</small></span><span>5<small>nazorat<br>raqami</small></span><span class="k">00012345<small>mijoz kodi:<br>qaysi bank</small></span><span>001<small>tartib<br>raqami</small></span></div>
+<ul><li><b>Birinchi 5 raqam</b> qaysi qatorga tushishini hal qiladi.</li><li><b>Valyuta</b> qaysi jadvalga tushishini: 000 bo'lsa so'm, 6.1. Boshqasi bo'lsa 6.2.</li><li><b>Mijoz kodi</b> faqat banklar uchun kerak: reytingini topish uchun.</li></ul>
+<div class="scroll"><table><thead><tr><th>Hisob</th><th>Bu nima</th><th>Valyuta</th><th class="n">Qoldiq</th><th>Qayerga ketadi</th></tr></thead><tbody id="tq"></tbody></table></div>
+<div class="note"><p><b>Birlik.</b> Manbada summa ko'pincha tiyinda turadi. 1 ming so'm = 100 000 tiyin, shuning uchun SQL da <code>/ 100000</code> bor. Aktiv qoldig'i manbada minus bilan saqlansa, SQL ishorani teskari qiladi.</p></div>
+</div></section>
+
+<section id="p" class="band"><div class="w">
+<h2>2-manba: kredit portfeli</h2>
+<p>Qoldiqlar "jami 750 mlrd kredit bor" deydi, lekin kimga va qanaqa ekanini aytmaydi. Foiz esa shunga bog'liq. Shuning uchun kreditlar alohida ro'yxatdan olinadi: har kreditga bitta qator.</p>
+<p>Sinf va garovni o'zgartirib ko'ring, pastdagi hamma son qayta hisoblanadi.</p>
+<div class="scroll"><table><thead><tr><th>Kredit</th><th>Kimga</th><th>Valyuta</th><th class="n">Qarz</th><th class="n">Zaxira</th><th>Sinf</th><th>Garov bahosi</th></tr></thead><tbody id="tp"></tbody></table></div>
+<p class="small mut">Sinfni bank belgilaydi. SQL uni hisoblamaydi, tayyor ustundan o'qiydi. Qarz yuki bu ro'yxatda yo'q, shuning uchun "noma'lum" deb yuqori foiz olinadi.</p>
+</div></section>
+
+<section id="r"><div class="w">
+<h2>3-manba: reyting ma'lumotnomasi</h2>
+<p>Pulimiz turgan bank qanchalik ishonchli? Uni na qoldiq, na kredit ro'yxati biladi. Reyting alohida kichik jadvalda: bank kodi va foizi.</p>
+<label>00012345 bankining reytingi (pul 90 kungacha) <select id="rat" style="max-width:320px;display:block;margin-top:6px"><option value="20">BBB− va yuqori</option><option value="50">BB+ dan B− gacha</option><option value="150">reytingi yo'q</option></select></label>
+</div></section>
+
+<section id="s1" class="band"><div class="w">
+<h2>1-qadam: har kreditga qator va foiz</h2>
+<p>SQL har kredit uchun uch ish qiladi: sof summani topadi (qarz − zaxira), qatorni tanlaydi, foizni qo'yadi.</p>
+<div class="scroll"><table><thead><tr><th>Kredit</th><th class="n">Sof summa</th><th>Nega shu qator</th><th>Qator</th><th class="n">Foiz</th><th class="n">RWA</th></tr></thead><tbody id="t1"></tbody></table></div>
+<p>Kichik biznes limiti ham hisoblanadi: kapital × 0,2% = <span data-n="lim"></span>. K2 ning qarzi 0,4, limitdan oshmagan.</p>
+</div></section>
+
+<section id="s2"><div class="w">
+<h2>2-qadam: 6.1, 6.2 va 6-jadval</h2>
+<p>Endi uchala manba bitta jadvalda uchrashadi. Bir xil qator va foizga tushganlar qo'shiladi, keyin summa foizga ko'paytiriladi. So'mdagilar 6.1, valyutadagilar 6.2, yig'indisi 6.</p>
+<div class="scroll"><table><thead><tr><th>Qator</th><th>Nima</th><th class="n">Foiz</th><th class="n">6.1 so'm</th><th class="n">6.2 valyuta</th><th class="n">6 jami</th><th class="n">RWA</th></tr></thead><tbody id="t2"></tbody></table></div>
+<h3>Birinchi tekshiruv: jami aktivlar</h3>
+<p>6-jadvaldagi jami aktivlar <span data-n="A"></span>. Balansda 1-manbadagi aktivlar yig'indisi 1500. Teng bo'lsa, birorta hisob yo'qolmagan va ikki marta qo'shilmagan. (Zaxirani o'zgartirsangiz, jami ham o'zgaradi. Haqiqiy bankda o'sha farq foydani, ya'ni kapitalni ham kamaytiradi, bu yerda soddalik uchun qoldirildi.)</p>
+<h3>Balansdan tashqari</h3>
+<div class="scroll"><table><thead><tr><th>Qator</th><th>Nima</th><th class="n">Summa</th><th class="n">Koef.</th><th class="n">Foiz</th><th class="n">RWA</th></tr></thead><tbody id="t3"></tbody></table></div>
+<p>Liniya foizini shu mijozning krediti beradi: liniya K1 mijoziniki. Muddati bir yilgacha bo'lgani uchun koeffitsient 0,2.</p>
+<div class="eq"><div><small>6.1 RWA</small><span data-n="w61"></span></div><b>+</b><div><small>6.2 RWA</small><span data-n="w62"></span></div><b>=</b><div class="hl"><small>6-jadval yakuni</small><span data-n="W"></span></div></div>
+</div></section>
+
+<section id="s3" class="band"><div class="w">
+<h2>3-qadam: 6а, 6б, 6в, 6г, 6д</h2>
+<h3>6а, valyuta xavfi</h3>
+<p>Dollardagi aktivlar 175, dollardagi majburiyat 165. Farq 10, uni 17101 hisobi ko'rsatib turadi. Kurs o'zgarsa bank faqat shu 10 da yutadi yoki yutqazadi.</p>
+<p>Kapital talabi: <span data-n="fx8"></span>. 5-jadvalga o'tadigan summa: <span data-n="fx"></span>.</p>
+<h3>6б, operatsion xavf</h3>
+<p>Manbasi qoldiq emas, <b>yillik daromad va xarajat</b>: 4 bilan boshlanadigan hisoblar daromad, 5 bilan boshlanadiganlari xarajat. Uch to'liq yil olinadi.</p>
+<div class="scroll"><table><thead><tr><th>Nima</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">O'rtacha</th></tr></thead><tbody id="t4"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Bo'lak</th><th>Qoida</th><th class="n">Natija</th></tr></thead><tbody id="t5"></tbody></table></div>
+<h3>6в, 6г, 6д</h3>
+<ul><li><b>6в:</b> bankda aksiya yo'q, natija 0.</li><li><b>6г:</b> obligatsiya 300, davlatniki, foizi 0%. Natija 0.</li><li><b>6д:</b> obligatsiyaga 1,5 yil qolgan, bu muddatning koeffitsienti 1,25%. Natija <span data-n="gd"></span>.</li></ul>
+<p>Uchalasi 5-jadvalda ko'rsatiladi, lekin jami riskka qo'shilmaydi.</p>
+</div></section>
+
+<section id="s4"><div class="w">
+<h2>4-qadam: 5-jadval</h2>
+<div class="g2"><div><h3>Surat: kapital</h3><div class="scroll"><table><thead><tr><th>Qism</th><th>Hisob</th><th class="n">Summa</th></tr></thead><tbody id="t6"></tbody></table></div></div>
+<div><h3>Maxraj: risk</h3><div class="scroll"><table><thead><tr><th>Xavf</th><th>Qayerdan</th><th class="n">Summa</th></tr></thead><tbody id="t7"></tbody></table></div></div></div>
+<div class="scroll"><table><thead><tr><th>Ko'rsatkich</th><th class="n">Natija</th><th class="n">Eng kami</th></tr></thead><tbody id="t8"></tbody></table></div>
+</div></section>
+
+<section id="sql" class="band"><div class="w">
+<h2>Shu qadamlar SQL ning qayerida</h2>
+<p>Uzun INSERT ham shu to'rt qadamdan iborat. Har <code>WITH</code> bloki bitta kichik ish qiladi:</p>
+<div class="scroll"><table><thead><tr><th>Blok vazifasi</th><th>Kichik bankda bu nima edi</th></tr></thead><tbody>
+<tr><td>Me'yorlar</td><td>0,2%, 25%, 50%, 80%: qoidadagi sonlar</td></tr><tr><td>Sanalar</td><td>qoldiq ham, portfel ham bor kunlar</td></tr><tr><td>Qoldiqlar</td><td>1-manba, 5 xonali hisob bo'yicha yig'ilgan</td></tr><tr><td>Kreditlar</td><td>2-manba, sof summa va foizlar bilan</td></tr><tr><td>Kredit xavfi</td><td>1-qadam: qator va foiz</td></tr><tr><td>Hamma summalar</td><td>2-qadam: uch manba birlashadi</td></tr><tr><td>Yakun</td><td>foizlar ustunlarga yoyiladi, bo'sh qatorlar ham chiqadi</td></tr></tbody></table></div>
+<p>1-qadam SQL da shunday ko'rinadi (soddalashtirilgan):</p>
+<pre><code>SELECT loan_id,
+       debt - reserve AS net_debt,
+       CASE WHEN class >= 3 AND reserve / debt > 0.50 THEN 50
+            WHEN class >= 3 AND reserve / debt > 0.25 THEN 100
+            WHEN class >= 3                           THEN 150
+            WHEN is_small = 1 AND debt <= small_limit THEN 75
+            WHEN is_person = 0                        THEN 100
+            ...
+       END AS risk_pct
+FROM loans;</code></pre>
+<p>2-qadam esa oddiy <code>GROUP BY</code>:</p>
+<pre><code>SELECT line_code, risk_pct,
+       SUM(amount)                  AS amount,
+       SUM(amount * risk_pct / 100) AS rwa
+FROM all_items
+GROUP BY line_code, risk_pct;</code></pre>
+</div></section>
+
+<section id="mashq"><div class="w">
+<h2>O'zingiz hisoblang</h2>
+<p>Avval qog'ozda, keyin yuqorida o'zgartirib tekshiring.</p>
+<details><summary>K5 da zaxira 25, qarz 100. Zaxira 40 bo'lsa, RWA qancha bo'ladi?</summary><p>Ulush 40%, foiz 100%. Sof summa 60. RWA 60 × 100% = 60. Avval 112,5 edi.</p></details>
+<details><summary>K1 3-sinfga tushsa, 6-jadval yakuni qanchaga oshadi?</summary><p>K1 zaxirasi 0, demak foiz 150%. Kreditning RWA si 400 dan 600 ga chiqadi. Foizi 150% ga ko'tarilgani uchun undagi foiz qarzi 10 dan 15 ga, liniyasi 20 dan 30 ga chiqadi. Jami +215. Yuqorida K1 sinfini o'zgartirib ko'ring.</p></details>
+<details><summary>Avtomobil garovi 100 emas, 120 bo'lsa-chi?</summary><p>80 ÷ 120 = 67%, bu 75% dan kam. Foiz 200% dan 150% ga tushadi, RWA 160 dan 120 ga.</p></details>
+<details><summary>Kassada pul 50 ga ko'paysa, kapital yetarliligi o'zgaradimi?</summary><p>Yo'q. Kassaning foizi 0%, risk o'zgarmaydi. Lekin leveraj pasayadi, chunki u foizga qaramaydi.</p></details>
+<details><summary>Hisobotdagi son shubhali ko'rindi. Qayerdan boshlaysiz?</summary><p>Orqaga yuring: qaysi qator, qaysi foiz, qaysi manba. Kredit bo'lmagan qatorda 5 xonali hisoblar qoldig'ini solishtiring. Kredit qatorida shu shartga tushgan kreditlarni sanang.</p></details>
+</div></section>
+<div id="iz" aria-live="polite"><div class="w"><p><b id="iL"></b></p><p class="f" id="iF"></p><div id="chips"></div></div></div>
+<footer><div class="w small">Bank va summalar o'ylab topilgan. <a href="c-blok.html">C-blok noldan</a> · <a href="./">MB hisobotlari</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),nf=(x,d=2)=>{let s=(Math.round(x*1e4)/1e4).toFixed(d);if(d)s=s.replace(/\.?0+$/,"");return s.replace(".",",").replace("-","−")};
+let N={},sel="k";
+const L=[{i:"K1",t:"korxona",p:0,fx:0,d:400,z:0,c:1,g:500},{i:"K2",t:"kichik biznes",p:0,fx:0,sb:1,d:.4,z:0,c:1,g:1},{i:"K3",t:"jismoniy, ipoteka",p:1,k:"i",fx:0,d:120,z:0,c:1,g:200},{i:"K4",t:"jismoniy, avtokredit",p:1,k:"a",fx:0,d:80,z:0,c:1,g:100},{i:"K5",t:"korxona",p:0,fx:1,d:100,z:25,c:3,g:150},{i:"K6",t:"jismoniy, iste'mol",p:1,k:"b",fx:0,d:50,z:0,c:1,g:0}];
+const Q=[["10101","Kassa",0,100,"1"],["10301","Markaziy bankdagi pul",0,149.6,"3"],["10501","Boshqa bankdagi pul",1,100,"4"],["10705","Davlat obligatsiyasi",0,300,"5а"],["123–157","Kreditlar, so'mda",0,650.4,"portfeldan olinadi"],["123–157","Kreditlar, dollarda",1,100,"portfeldan olinadi"],["123–157","Kredit zaxirasi, dollarda",1,-25,"portfeldan olinadi"],["16309","K1 ning yig'ilgan foizi",0,10,"18"],["165","Bino va uskuna",0,113,"13а"],["166","Dasturlar",0,10,"14"],["177","Standart zaxira",0,-8,"17"],["17101","Valyuta pozitsiyasi",0,10,"6а"],["202, 206","Mijozlar puli, so'mda",0,1143,"17 va 18-jadvallarga"],["202","Mijozlar puli, dollarda",1,165,"17 va 18-jadvallarga"],["30318","Aksiyalar",0,130,"5, kapital"],["30903","Kapital zaxiralari",0,20,"5, kapital"],["31203","O'tgan yillar foydasi",0,10,"5, kapital"],["31206, 4, 5","Joriy yil foydasi",0,32,"5, kapital"],["91809","K1 ning ishlatilmagan liniyasi",0,100,"6, balansdan tashqari"],["90993","Berilgan kafolat",1,50,"6, balansdan tashqari"]];
+const Y={inc:["Foiz daromadlari",60,72,85],exp:["Foiz xarajatlari",30,36,43],afd:["Foiz keltiradigan aktivlar",1100,1200,1300],kd:["Komissiya daromadi",18,20,22],kx:["Komissiya xarajati",7,8,9],bod:["Boshqa daromad",3,3,3],box:["Boshqa xarajat",1,1,1],mk:["Qog'oz va valyuta savdosi natijasi",4,5,6]};
+const S=(id,l,v,f,d=[],p)=>{N[id]={l,v,f,d,p};return v},v=id=>N[id].v,ref=(id,p)=>`<button class="num" data-id="${id}">${nf(v(id))}${N[id].p||p?"%":""}</button>`;
+function rule(a){const sh=a.z/a.d,g=a.g>0?a.d/a.g:9,G="KGN "+nf(a.d)+" ÷ "+nf(a.g)+" = "+nf(g*100,0)+"%";
+ if(a.c>=3){const r=sh>.5?50:sh>.25?100:150;return[a.p?"12.2л":"12.1л",r,`sinfi ${a.c}, muammoli; zaxira ulushi ${nf(sh*100,0)}%`]}
+ if(!a.p)return a.sb?["12.1з",75,"kichik biznes, limit ichida"]:["12.1к",100,"oddiy korxona"];
+ if(a.k==="i"){return["12.2г",g<.5?50:g<.8?100:150,"ipoteka; "+(a.g>0?G:"garov yo'q")]}
+ if(a.k==="a")return["12.2д",g<.75?150:200,"avtokredit; "+(a.g>0?G:"garov yo'q")];
+ return["12.2и",150,"qarz yuki noma'lum"]}
+const NM={"1":"Kassa","3":"Markaziy bankdagi pul","4":"Boshqa bankdagi pul","5а":"Davlat obligatsiyasi","12.1з":"Kichik biznes krediti","12.1к":"Boshqa korxonalar krediti","12.1л":"Muammoli kredit, yuridik","12.2г":"Ipoteka","12.2д":"Avtokredit","12.2и":"Boshqa kredit, jismoniy","12.2л":"Muammoli kredit, jismoniy","13а":"Bino, uskuna","14":"Dasturlar","17":"Standart zaxira, ayiriladi","18":"Kredit foizlari"},ORD="1 3 4 5а 12.1з 12.1к 12.1л 12.2г 12.2д 12.2и 12.2л 13а 14 17 18".split(" ");
+function calc(){N={};
+ Q.forEach((q,i)=>S("q"+i,`${q[0]} · ${q[1]}`,q[3],"Manba: hisob qoldiqlari jadvali, "+q[0]+(i>3&&i<7?" hisoblari yig'indisi":" hisobi")+". Bank tizimida kun yopilganda yozilgan."));
+ const cap=[["shares","q14"],["resv","q15"],["ret","q16"],["yr","q17"]];
+ S("t1c","I darajali kapital",160,"130 + 20 + 10",["q14","q15","q16"]);
+ S("std","Standart zaxira, kapitalga",8,"177 hisobi 8. Chegara: jami riskning 1,25% i, bu 8 dan katta, shuning uchun to'liq olinadi",["q10"]);
+ S("t2c","II darajali kapital",40,"32 + 8. I darajadan kam, chegaraga tegmaydi",["q17","std"]);
+ S("cap","Jami kapital",200,"160 + 40",["t1c","t2c"]);S("lim","Kichik biznes limiti",.4,"200 × 0,2% = 0,4. 15 mlrd dan kam, shuning uchun shu olinadi",["cap"]);
+ const I=[];const add=(r,p,fx,id)=>I.push({r,p,fx,id});
+ S("rat","00012345 bankining foizi",+$("rat").value,"Manba: reyting ma'lumotnomasi, bank kodi bo'yicha",[],1);
+ add("1",0,0,"q0");add("3",0,0,"q1");add("4",v("rat"),1,"q2");add("5а",0,0,"q3");
+ L.forEach(a=>{a.R=rule(a);const i=a.i;S(i+"d",i+" qarzi",a.d,"Manba: kredit portfeli, "+i+" qatori, qarz ustuni");S(i+"z",i+" zaxirasi",a.z,"Manba: kredit portfeli, "+i+" qatori, zaxira ustuni");
+  S(i+"n",i+" sof summasi",a.d-a.z,`${nf(a.d)} − ${nf(a.z)}`,[i+"d",i+"z"]);
+  S(i+"r",i+" risk foizi",a.R[1],"Qoida: "+a.R[2]+" → "+a.R[1]+"%",a.c>=3?[i+"z",i+"d"]:a.sb?[i+"d","lim"]:[i+"d"],1);
+  S(i+"w",i+" RWA si",(a.d-a.z)*a.R[1]/100,`${nf(a.d-a.z)} × ${a.R[1]}%`,[i+"n",i+"r"]);add(a.R[0],a.R[1],a.fx,i+"n")});
+ add("13а",100,0,"q8");add("14",100,0,"q9");add("17",0,0,"q10");add("18",L[0].R[1],0,"q7");
+ const G={};I.forEach(x=>{const k=x.r+"|"+x.p;(G[k]=G[k]||{r:x.r,p:x.p,a:[[],[]]}).a[x.fx].push(x.id)});
+ const rows=Object.values(G).sort((a,b)=>ORD.indexOf(a.r)-ORD.indexOf(b.r)||a.p-b.p),sum=(i)=>i.reduce((s,x)=>s+v(x),0),pl=i=>i.map(x=>nf(v(x))).join(" + ").replace(/\+ −/g,"− ");
+ rows.forEach((g,n)=>{const b="g"+n;g.b=b;g.a.forEach((ids,fx)=>{if(ids.length)S(b+fx,`${fx?"6.2":"6.1"}, ${g.r}-qator, ${g.p}% ustuni`,sum(ids),ids.length>1?pl(ids):"O'zgarishsiz ko'chadi: "+nf(sum(ids)),ids)});
+  const d=[0,1].filter(f=>g.a[f].length).map(f=>b+f);S(b+"s",`6-jadval, ${g.r}-qator, ${g.p}% ustuni`,sum(d),d.length>1?"6.1 + 6.2 = "+pl(d):"Faqat "+(d[0]===b+"0"?"6.1":"6.2")+" da bor",d);
+  S(b+"w",`${g.r}-qator RWA si`,sum(d)*g.p/100,`${nf(sum(d))} × ${g.p}%`+(g.r==="4"?" (foiz reytingdan)":g.r==="18"?" (foiz K1 kreditining foizi)":""),[b+"s"].concat(g.r==="4"?["rat"]:g.r==="18"?["K1r"]:[]))});
+ const as=rows.map(g=>g.b+"s"),ws=rows.map(g=>g.b+"w");
+ S("A","Jami aktivlar",sum(as),pl(as),as);S("B","Balans aktivlari RWA si",sum(ws),pl(ws.filter(x=>v(x))),ws.filter(x=>v(x)));
+ S("o1","Liniya RWA si",100*.2*L[0].R[1]/100,`100 × 0,2 × ${L[0].R[1]}%`,["q18","K1r"]);S("o2","Kafolat RWA si",50,"50 × 1 × 100%",["q19"]);S("O","Balansdan tashqari RWA",v("o1")+50,`${nf(v("o1"))} + 50`,["o1","o2"]);
+ const part=f=>rows.reduce((s,g)=>s+(g.a[f].length?v(g.b+f)*g.p/100:0),0),ids=f=>rows.filter(g=>g.a[f].length&&g.p).map(g=>g.b+f);
+ S("w61","6.1 yakuni",part(0)+v("o1"),"6.1 dagi har summa × o'z foizi, ustiga liniya "+nf(v("o1")),ids(0).concat("o1"));S("w62","6.2 yakuni",part(1)+50,"6.2 dagi har summa × o'z foizi, ustiga kafolat 50",ids(1).concat("o2"));
+ S("W","6-jadval yakuni",v("B")+v("O"),`Balans ${nf(v("B"))} + balansdan tashqari ${nf(v("O"))}`,["B","O"]);
+ S("fx8","6а kapital talabi",.8,"10 × 8%",["q11"]);S("fx","Valyuta xavfi, 5-jadvalga",12,"0,8 × 12,5 × 1,2",["fx8"]);S("gd","6д natijasi",3.75,"300 × 1,25%",["q3"]);
+ for(const k in Y){const y=Y[k];[1,2,3].forEach(j=>S(k+j,`${y[0]}, ${2022+j}`,y[j],k==="afd"?"Manba: shu yil 31-dekabridagi aktiv qoldiqlari":"Manba: shu yilgi provodkalar, 4 va 5 bilan boshlanadigan hisoblar aylanmasi"));S(k+"a",y[0]+", o'rtacha",(y[1]+y[2]+y[3])/3,`(${y[1]} + ${y[2]} + ${y[3]}) ÷ 3`,[1,2,3].map(j=>k+j))}
+ S("sf0","Sof foiz, o'rtacha",36,"((60 − 30) + (72 − 36) + (85 − 43)) ÷ 3",["inca","expa"]);S("sf","Foiz qismi",27,"Kichigi: 36 yoki 1200 × 2,25% = 27",["sf0","afda"]);S("xk","Xizmat qismi",23,"max(20; 8) + max(3; 1)",["kda","kxa","boda","boxa"]);S("mk","Savdo qismi",5,"3 yillik o'rtacha",["mka"]);
+ S("bi","Biznes indikator",55,"27 + 23 + 5",["sf","xk","mk"]);S("bik","Kapital talabi",6.6,"55 × 12% (10 trln so'mgacha stavka 12%)",["bi"]);S("op","Operatsion xavf, 5-jadvalga",82.5,"6,6 × 12,5",["bik"]);
+ S("T","Jami risk",v("W")+82.5+12,`${nf(v("W"))} + 82,5 + 12`,["W","op","fx"]);S("k","Kapital yetarliligi",200/v("T")*100,`200 ÷ ${nf(v("T"))}`,["cap","T"],1);S("k1","I darajali kapital yetarliligi",160/v("T")*100,`160 ÷ ${nf(v("T"))}`,["t1c","T"],1);
+ S("lv","Leveraj",160/1570*100,"160 ÷ (1500 + 100 × 0,2 + 50 × 1)",["t1c","A","q18","q19"],1);
+ const tr=(...c)=>"<tr>"+c.map(x=>Array.isArray(x)?`<td class="n">${x[0]}</td>`:`<td>${x}</td>`).join("")+"</tr>",tot=(s)=>s.replace("<tr>",'<tr class="tot">');
+ $("tq").innerHTML=Q.map((q,i)=>tr(`<b>${q[0]}</b>`,q[1],q[2]?"840, dollar":"000, so'm",[ref("q"+i)],q[4].match(/^[\dа-я]+$/)&&q[4]!=="6а"?q[4]+"-qator":q[4])).join("");
+ $("t1").innerHTML=L.map(a=>tr(`<b>${a.i}</b>`,[ref(a.i+"n")],a.R[2],`<b>${a.R[0]}</b>`,[ref(a.i+"r")],[ref(a.i+"w")])).join("");
+ $("t2").innerHTML=rows.map(g=>tr(`<b>${g.r}</b>`,NM[g.r],[g.p+"%"],[g.a[0].length?ref(g.b+0):""],[g.a[1].length?ref(g.b+1):""],[ref(g.b+"s")],[ref(g.b+"w")])).join("")+tot(tr("","Jami",[""],[""],[""],[ref("A")],[ref("B")]));
+ $("t3").innerHTML=tr("<b>1б</b>","K1 ning ishlatilmagan liniyasi",[ref("q18")],["0,2"],[ref("K1r")],[ref("o1")])+tr("<b>8</b>","Berilgan kafolat, dollarda",[ref("q19")],["1"],["100%"],[ref("o2")])+tot(tr("","Jami",[""],[""],[""],[ref("O")]));
+ $("t4").innerHTML=Object.keys(Y).map(k=>tr(Y[k][0],...[1,2,3,"a"].map(j=>[ref(k+j)]))).join("");
+ $("t5").innerHTML=[["Foiz qismi","sof foiz yoki aktivning 2,25% i, kichigi","sf"],["Xizmat qismi","har juftlikdan kattasi, keyin qo'shiladi","xk"],["Savdo qismi","o'rtacha","mk"],["Biznes indikator","uchalasi yig'indisi","bi"],["Kapital talabi","× 12%","bik"],["<b>5-jadvalga</b>","× 12,5","op"]].map(x=>tr(x[0],x[1],[ref(x[2])])).join("");
+ $("t6").innerHTML=[["Aksiyalar","30318","q14"],["Kapital zaxiralari","30903","q15"],["O'tgan yillar foydasi","31203","q16"],["<b>I daraja</b>","","t1c"],["Joriy yil foydasi","31206, 4, 5","q17"],["Standart zaxira","177","std"],["<b>II daraja</b>","","t2c"],["<b>Jami kapital</b>","","cap"]].map(x=>tr(x[0],x[1],[ref(x[2])])).join("");
+ $("t7").innerHTML=[["Kredit xavfi","6-jadval","W"],["Operatsion xavf","6б","op"],["Valyuta xavfi","6а × 12,5 × 1,2","fx"],["<b>Jami risk</b>","","T"]].map(x=>tr(x[0],x[1],[ref(x[2])])).join("");
+ $("t8").innerHTML=tr("I darajali kapital",[ref("k1")],["6%"])+tr("<b>Jami kapital</b>",[ref("k")],["8%"])+tr("Leveraj",[ref("lv")],[""]);
+ document.querySelectorAll("[data-n]").forEach(e=>e.innerHTML=ref(e.dataset.n));if(!N[sel])sel="k";show(sel)}
+function show(id){sel=id;const n=N[id];$("iL").textContent=n.l+": "+nf(n.v)+(n.p?"%":"");$("iF").textContent=n.d.length?"= "+n.f:n.f;const c=$("chips");c.textContent="";n.d.forEach(d=>{const b=document.createElement("button");b.dataset.id=d;b.textContent="← "+N[d].l+": "+nf(N[d].v)+(N[d].p?"%":"");c.append(b)});
+ document.querySelectorAll(".num").forEach(b=>{b.classList.toggle("sel",b.dataset.id===id);b.classList.toggle("dep",n.d.includes(b.dataset.id))})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;show(b.dataset.id);if(b.closest("#chips")){const t=document.querySelector("section .num.sel");if(t)t.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
+$("tp").innerHTML=L.map((a,i)=>`<tr><td><b>${a.i}</b></td><td>${a.t}</td><td>${a.fx?"dollar":"so'm"}</td><td class="n">${nf(a.d)}</td><td class="n"><input type="number" min="0" max="${a.d}" step="any" data-l="${i}" data-f="z" value="${a.z}" aria-label="${a.i} zaxirasi"></td><td><select data-l="${i}" data-f="c" aria-label="${a.i} sinfi">${[1,2,3,4,5].map(c=>`<option${c===a.c?" selected":""}>${c}</option>`).join("")}</select></td><td><input type="number" min="0" data-l="${i}" data-f="g" value="${a.g}" aria-label="${a.i} garovi"></td></tr>`).join("");
+document.querySelectorAll("[data-l]").forEach(e=>e.addEventListener("input",()=>{const a=L[e.dataset.l];let x=Math.max(0,+e.value||0);if(e.dataset.f==="z")x=Math.min(x,a.d);a[e.dataset.f]=x;calc()}));
+$("rat").addEventListener("input",calc);calc();
+</script>
+</body>
+</html>
