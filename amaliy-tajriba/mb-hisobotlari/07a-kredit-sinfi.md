@@ -72,6 +72,26 @@ flowchart TD
 
 C ning zaxira ulushi 10%, D niki 40%, E niki 70%. Sinf qatorni tanlaydi, **zaxira ulushi foizni**.
 
+## 2a. Amalda: kreditni butunicha emas, hisoblari bo'yicha
+
+Yuqoridagi sxema butun kreditni bitta qatorga qo'yadi. Balans bilan aniq teng chiqish kerak bo'lsa, summa kreditlar ro'yxatidan emas, **hisob qoldiqlaridan** olinadi. Bitta kreditning esa bir nechta hisobi bor:
+
+| Hisob (sinfi 3 bo'lgan korxona krediti) | Summa | Qator | Risk | RWA |
+|---|---|---|---|---|
+| 15501, muddati kelmagan | 200 | 12.1к | 100% | 200 |
+| 15505, muddati o'tgan | 300 | 12.1л | 150% | 450 |
+| 15599, zaxira | −125 | 12.1л | 150% | −187,5 |
+| **Jami** | **375** | | | **462,5** |
+
+Butun kredit 12.1л ga qo'yilsa, RWA 375 × 150% = 562,5 bo'lardi. Farq 100: bu qoidani qanday tushunishga bog'liq, shuning uchun **oldindan tekshiruvchi bilan kelishiladi**.
+
+Qoida: sinf 3–5 **va** hisob muddati o'tgan (…05), sud (157…) yoki zaxira (…99) hisobi. Hisoblarni bittalab sanab yozmang: ro'yxatda unutilgan bitta hisob past foizda qolib ketadi.
+
+> [!NOTE]
+> Bu misolda muammoli qatorga bir xil 150% qo'yilgan. Nizom bo'yicha esa foiz zaxira ulushiga qarab 50, 100 yoki 150% bo'ladi. Qaysi biri ishlatilgani hisobot izohida yozilsin.
+
+Hamma kredit va hamma katak bilan: [6-jadval: har bir son qayerdan keladi](katak-yoli.html).
+
 ## 3. SQL: foydali tekshiruv
 
 Qatorlarga bo'lish to'g'riligini jami bilan emas, **guruh jami** bilan tekshiring: muammoli kreditlarning sof summasi 12.1л + 12.2л ga teng bo'lishi shart.
@@ -87,7 +107,7 @@ GROUP BY report_date
 ORDER BY report_date;
 ```
 
-`adashgan` 0 bo'lmasa, qaysidir shart tartibi noto'g'ri.
+`adashgan` 0 bo'lmasa, qaysidir shart tartibi noto'g'ri. (Bu tekshiruv butun kredit bitta qatorga qo'yilganda ishlaydi. Hisoblarga bo'linganda bir kreditning ikki qatordagi yig'indisi uning sof summasiga teng bo'lishini tekshiring.)
 
 ## 4. Ikki xil baho bo'lsa, qaysi biri?
 
@@ -144,4 +164,4 @@ Bazada bir kreditga ikki ustun bo'lishi mumkin: biri qo'lda yoki eski usulda qo'
 
 </details>
 
-⬅️ [07 — RWA](07-rwa.md) · 🧩 [C-blok noldan, simulyator bilan](c-blok.html) · ➡️ [08 — Xizmat nuqtalari](08-xizmat-nuqtalari.md)
+⬅️ [07 — RWA](07-rwa.md) · 🧩 [6-jadval: har katak qayerdan](katak-yoli.html) · 🧩 [C-blok noldan, simulyator bilan](c-blok.html) · ➡️ [08 — Xizmat nuqtalari](08-xizmat-nuqtalari.md)

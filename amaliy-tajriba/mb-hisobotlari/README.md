@@ -70,6 +70,7 @@ Tartib tasodifiy emas: har dars oldingisining natijasini ishlatadi. **1-darsdan 
 | **7b** | [C-blok noldan, interaktiv sahifa](c-blok.html) | hammasi | 6, 6а–6д va 5 bitta sahifada, simulyator, savol-javob |
 | **7c** | [Bitta raqamning yo'li, interaktiv sahifa](raqam-yoli.html) | hammasi | kichik bankda har son manbadan 5-jadvalgacha, bosib izini ko'rish |
 | **7d** | [Selectlarni o'qish, interaktiv sahifa](selectlarni-oqish.html) | hammasi | beshta tekshiruv selecti, har qadamdan keyin jadval qanday ko'rinishi |
+| **7e** | [6-jadval: har katak qayerdan keladi, interaktiv sahifa](katak-yoli.html) | 1-sinf, 9-sinf | 13 ta kredit, har hisobning qatori va foizi, katak tarkibini chiqaruvchi SQL, tekshiruvchi savollari |
 | 8 | [Xizmat nuqtalari va kanallari](08-xizmat-nuqtalari.md) | schot yo'q | ID prefiksi, faollik oynasi |
 | 9 | [Bank bilan bog'liq shaxslar](09-bogliq-shaxslar.md) | schot yo'q | kalitlar zanjiri, maskalash |
 | 10 | [Derivativlar: forward va svop](10-derivativlar.md) | 925xx, 927xx | bitim oyoqlarini juftlash |
@@ -79,7 +80,7 @@ Tartib tasodifiy emas: har dars oldingisining natijasini ishlatadi. **1-darsdan 
 > [!TIP]
 > Savol tug'ilsa: **"bu schot qayerga boradi?"** → 1-dars. **"Bu qator qayerdan olinadi?"** → shu hisobot darsining "Har qator qaysi schotlardan" bo'limi. **"Bu so'z nima degani?"** → darsning atamalar jadvali yoki 12-darsdagi lug'at.
 
-**Holati:** C-blok jadvallari (6а–6д, 6.1, 6.2, 6, 5) qurilgan. Ochiq qolgani: QYK, yirik qarzdorlar ro'yxati va kafolat summalari, ular bankdan kutiladi.
+**Holati:** C-blok jadvallari (6а–6д, 6.1, 6.2, 6, 5) qurilgan. 2026-yil yanvar–noyabr oylari etalon bilan solishtirilgan va tekshiruvchi qabul qilgan. Bankdan kutiladigan aniqliklar: QYK, bankning o'z yirik qarzdorlar ro'yxati, kafolat summalari.
 
 ## Har bir darsning tuzilishi
 

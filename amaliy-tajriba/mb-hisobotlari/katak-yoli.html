@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6-jadval: har bir son qayerdan keladi</title>
+<meta name="description" content="Riskka tortilgan aktivlar jadvalining har bir katagi: hisob qoldig'idan yakuniy songacha, kichik bank misolida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 6px}
+p,ul,ol{max-width:70ch;margin:0 0 12px}li{margin:5px 0}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.band{background:var(--con)}.mut{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border:1px solid var(--line)}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+.hero{padding-top:44px;padding-bottom:36px}
+.eq{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.eq div{flex:1 1 170px;padding:14px;border:1px solid var(--line);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.eq div small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.eq b{align-self:center;font-size:24px}
+.eq .hl{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}.eq .hl small{color:inherit}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--acc)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.note{border:1px solid var(--line);border-left:6px solid var(--acc);padding:12px 16px;margin:16px 0;max-width:76ch;background:var(--bg)}
+.note p{margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:16px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.form,.out{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.form{display:grid;gap:12px;align-content:start}
+.form label{display:grid;gap:4px;font-size:15px}.form [hidden]{display:none}
+select,input{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--acc)}
+ol.path{list-style:none;padding:0;margin:0 0 16px;max-width:none}
+ol.path li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 10px;margin:0;border-bottom:1px solid var(--line);font-size:15px}
+ol.path li.skip{color:var(--mut);opacity:.65}
+ol.path li.hit{background:var(--acc-soft);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.kpi div{border:1px solid var(--line);padding:10px 12px}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:21px;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:26px;background:var(--con2);margin:34px 0 8px;border-radius:4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:4px}
+.meter span{position:absolute;top:-24px;bottom:0;border-left:2px solid var(--dn);padding-left:5px;font-size:13px;white-space:nowrap}
+details{border:1px solid var(--line);padding:0 14px;margin:8px 0;max-width:80ch;background:var(--bg)}
+summary{cursor:pointer;padding:11px 0;font-weight:500}
+details p{margin:0 0 12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+@media(max-width:600px){th,td{padding:7px 6px}table{font-size:14px}}
+.rk{white-space:normal}
+footer{padding:26px 0 40px;border-top:1px solid var(--line)}
+
+.num{font:inherit;font-variant-numeric:tabular-nums;background:none;border:0;border-bottom:2px dotted var(--acc);color:inherit;padding:3px 2px;cursor:pointer;border-radius:0}
+.num:hover{background:var(--acc-soft)}
+.num.sel{background:var(--acc)!important;color:var(--on-acc)}
+.num.dep{background:var(--y);color:var(--yi)}
+#iz{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:3px solid var(--acc);padding:12px 0;box-shadow:0 -6px 20px rgba(0,0,0,.12);max-height:46vh;overflow:auto}
+#iz p{margin:0 0 6px;max-width:none}#iz .f{font-family:"IBM Plex Mono",monospace;font-size:16px}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+#chips button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);background:var(--con2);color:var(--ink);cursor:pointer;text-align:left}
+td{vertical-align:baseline}
+@media(max-width:600px){#iz{max-height:34vh;padding:8px 0}#iz p{margin:0 0 4px}#iz .f{font-size:14px}#chips{flex-wrap:nowrap;overflow-x:auto}#chips button{flex:none}}
+ol.road{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:18px 0}
+ol.road li{border:1px solid var(--line);border-top:4px solid var(--acc);padding:12px;margin:0;background:var(--bg);font-size:15px}
+ol.road b{display:block}
+.acct{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0;font-family:"IBM Plex Mono",monospace;font-size:20px}
+.acct span{border:1px solid var(--line);padding:8px 10px;background:var(--bg)}
+.acct small{display:block;font:13px/1.35 "IBM Plex Sans",sans-serif;color:var(--mut)}
+.acct .k{background:var(--acc-soft);border-color:var(--acc)}
+td input{max-width:110px}
+td select,td input{min-height:36px;padding:4px 8px;font-size:15px;width:auto;min-width:74px}
+pre{overflow-x:auto;background:var(--con2);padding:14px;border-radius:6px;font-size:14px;line-height:1.55}
+.chg{color:var(--dn);font-weight:700}
+.split{display:grid;gap:8px;margin:16px 0;max-width:760px}
+.split div{display:grid;grid-template-columns:minmax(0,1.2fr) 60px 24px minmax(0,1.2fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg)}
+.split .p{background:var(--y);color:var(--yi);border-color:var(--y)}
+.split b{text-align:right;font-variant-numeric:tabular-nums;font-size:19px}.split i{font-style:normal}.split em{font-style:normal;font-weight:500}
+.rst{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);background:var(--con2);color:var(--ink);cursor:pointer}
+.bad{background:var(--y);color:var(--yi);padding:2px 6px;border-radius:4px}
+#big td,#big th{padding:7px 8px}#big td:nth-child(2){min-width:170px}
+@media(max-width:600px){.split div{grid-template-columns:minmax(0,1fr) auto}.split i{display:none}.split em{grid-column:1/-1}}
+</style>
+<link rel="stylesheet" href="../../stylesheets/interaktiv.css">
+</head>
+<body>
+<div class="site-bar"><div class="w"><a class="brand" href="../../">Data Engineering — noldan Senior'gacha</a><span class="crumbs"><a href="../../">Mundarija</a> / <a href="./">MB hisobotlari</a> / 6-jadval: har katak</span></div></div>
+<header class="top"><div class="w"><nav class="scroll" aria-label="Bo'limlar">
+<a href="raqam-yoli.html">← Raqam yo'li</a><a href="#bir">Bitta son</a><a href="#manba">Uch manba</a><a href="#kod">Hisob kodi</a><a href="#qator">Kredit qatori</a><a href="#hisob">Hisoblar</a><a href="#foiz">Foiz</a><a href="#boshqa">Boshqa aktivlar</a><a href="#tashqari">Balansdan tashqari</a><a href="#jadval">Butun jadval</a><a href="#tekshir">Tekshirish</a><a href="#sql">SQL</a><a href="#savol">Savollar</a><a href="#mashq">Mashq</a>
+</nav></div></header>
+
+<div class="w hero">
+<h1>6-jadvaldagi har bir son qayerdan keladi</h1>
+<p>6-jadvalda yuzlab katak bor. Hammasi bitta usulda tug'iladi: bank hisobidagi pul olinadi, qatori topiladi, foizi qo'yiladi. Bu darsda 13 ta krediti bor kichik bankni oxirigacha hisoblaymiz va birorta son izohsiz qolmaydi.</p>
+<p><b>Tagi nuqtali sonni bosing.</b> Pastda u nimalardan yig'ilgani chiqadi. U yerdagi tugmani bossangiz, yana bir qadam orqaga, manbagacha borasiz.</p>
+<p class="mut small">Bank, mijozlar va summalar o'ylab topilgan. Birlik: mln so'm.</p>
+<div class="eq"><div><small>Bankdagi hamma aktiv</small><span data-n="A"></span></div><div><small>Shundan riskka tortilgani</small><span data-n="B"></span></div><b>+</b><div><small>Balansdan tashqari</small><span data-n="O"></span></div><b>=</b><div class="hl"><small>6-jadval yakuni</small><span data-n="W"></span></div></div>
+</div>
+
+<section id="bir" class="band"><div class="w">
+<h2>Bitta sondan boshlaymiz</h2>
+<p>Tekshiruvchi 12.1л qatorini, ya'ni korxonalarning muammoli kreditlarini ko'rsatib so'radi: "150% ustunidagi 215 qayerdan chiqdi?"</p>
+<p>Javob to'rtta hisobda. Ikkita kredit bor: A krediti to'lovni kechiktirgan, B krediti sudda.</p>
+<div class="scroll"><table><thead><tr><th>Kredit</th><th>Hisob</th><th>Hisobda nima turadi</th><th class="n">Qoldiq</th></tr></thead><tbody>
+<tr><td>A</td><td>15505</td><td>vaqtida to'lanmagan qarz</td><td class="n">300</td></tr>
+<tr><td>A</td><td>15599</td><td>"qaytmasligi mumkin" deb ajratilgan zaxira</td><td class="n">−125</td></tr>
+<tr><td>B</td><td>15701</td><td>sudga berilgan qarz</td><td class="n">80</td></tr>
+<tr><td>B</td><td>15799</td><td>sudga berilgan qarz zaxirasi</td><td class="n">−40</td></tr>
+<tr class="tot"><td colspan="3">12.1л, 150% ustuni</td><td class="n">215</td></tr></tbody></table></div>
+<p>Riskka tortilgani: 215 × 150% = <b>322,5</b>. Mana shu bitta katakning to'liq tarixi.</p>
+<div class="note"><p><b>E'tibor bering:</b> A kreditining yana bitta hisobi bor, 15501, unda 200 turibdi. U bu yerga kirmadi. Nega? Shu savolga javob bersangiz, 6-jadvalning yarmini tushungan bo'lasiz. Javob "Hisoblar" bo'limida.</p></div>
+</div></section>
+
+<section id="manba"><div class="w">
+<h2>Son uch manbadan yig'iladi</h2>
+<p>Do'konni tasavvur qiling. Kassa daftarida qancha pul borligi yozilgan. Mijozlar daftarida kim qarz olgani yozilgan. Ikkalasini bir-biriga bog'lash uchun chek raqami kerak. Bankda ham shunday:</p>
+<ol class="road">
+<li><b>Hisob qoldiqlari</b>Kun oxirida har hisobda <b>qancha</b> pul turgani. 6-jadvaldagi summa shu yerdan.</li>
+<li><b>Kreditlar ro'yxati</b>Kredit <b>qanaqa</b>: kimga berilgan, sinfi, garovi. Qator va foiz shu yerdan.</li>
+<li><b>Bog'lovchi ro'yxat</b>Qaysi hisob qaysi kreditniki. Ikki ro'yxatni ulaydi.</li>
+</ol>
+<h3>Nega bitta ro'yxat yetmaydi</h3>
+<p>Kreditlar ro'yxatida A krediti bitta qator: "qarzi 500, zaxirasi 125". Undan qancha qismi kechikkanini ko'rib bo'lmaydi. Hisoblarda esa bu ikki alohida son: 200 va 300. Lekin hisob o'zi haqida "garovim bor, sinfim 3" deya olmaydi. Shuning uchun summa hisobdan, ma'lumot kreditdan olinadi.</p>
+<h3>Kreditlar ro'yxati</h3>
+<p>Sinfni va garov bahosini o'zgartirib ko'ring: sahifadagi tagi nuqtali sonlar qayta hisoblanadi. Matndagi oddiy sonlar boshlang'ich holatniki. <button type="button" id="reset" class="rst">Boshlang'ich holatga qaytarish</button></p>
+<div class="scroll"><table><thead><tr><th>Kredit</th><th>Kimga, nimaga</th><th>Valyuta</th><th class="n">Qarz</th><th>Sinf</th><th>Garov bahosi</th><th class="n">Yig'ilgan foiz</th></tr></thead><tbody id="tp"></tbody></table></div>
+<p class="small mut">Sinf 1 dan 5 gacha: 1 a'lo, 5 umidsiz. 3, 4 va 5 muammoli hisoblanadi. Sinfni bank qo'yadi, SQL uni tayyor oladi. Sinfni bu yerda o'zgartirsangiz, zaxira eski holicha qoladi: haqiqiy bankda u ham o'zgarardi.</p>
+</div></section>
+
+<section id="kod" class="band"><div class="w">
+<h2>Hisob kodi nimani aytadi</h2>
+<p>Hisob raqamining birinchi besh xonasi kod. Kredit hisoblarida dastlabki uchtasi "kimning qanaqa krediti", oxirgi ikkitasi "ichida nima bor" degani.</p>
+<div class="acct"><span class="k">155<small>korxonaga<br>uzoq muddatli kredit</small></span><span class="k">05<small>vaqtida<br>to'lanmagan qismi</small></span><span>000<small>valyuta: so'm</small></span><span>…<small>mijoz va tartib<br>raqami</small></span></div>
+<div class="scroll"><table><thead><tr><th>Kod oxiri yoki boshi</th><th>Ichida nima</th><th>Bu bankda</th></tr></thead><tbody>
+<tr><td><b>…01</b></td><td>muddati hali kelmagan qarz</td><td>15501, 14901, 12501</td></tr>
+<tr><td><b>…05</b></td><td>muddati o'tgan, to'lanmagan qarz</td><td>15505, 12505</td></tr>
+<tr><td><b>…99</b></td><td>zaxira. Minus bilan turadi va summani kamaytiradi</td><td>15599, 14999, 12599</td></tr>
+<tr><td><b>157…</b></td><td>sudga berilgan qarz (15799 uning zaxirasi)</td><td>15701, 15799</td></tr></tbody></table></div>
+<p>Bitta kreditning bir nechta hisobi bo'lishi shundan: kredit bitta, lekin puli turli holatda. Mijoz bir oylik to'lovni kechiktirsa, shu to'lov 15501 dan 15505 ga o'tadi. Qolgani joyida turadi.</p>
+</div></section>
+
+<section id="qator"><div class="w">
+<h2>Har kreditning o'z qatori</h2>
+<p>Avval har kreditga "odatdagi qatori" topiladi. Savollar tartib bilan beriladi, birinchi "ha" chiqqan joyda to'xtaladi:</p>
+<div class="g2"><div><h3>Korxona bo'lsa</h3><ol>
+<li>Garovi shu bankdagi depozitmi? → <b>12.1в</b></li>
+<li>Eng katta qarzdorlardanmi? → <b>12.1и</b></li>
+<li>Kichik biznes va qarzi limitdan oshmaganmi? → <b>12.1з</b></li>
+<li>Hech biri emas → <b>12.1к</b></li></ol></div>
+<div><h3>Jismoniy shaxs bo'lsa</h3><ol>
+<li>Uy uchunmi? → <b>12.2г</b></li>
+<li>Avtomobil uchunmi? → <b>12.2д</b></li>
+<li>Boshqa → <b>12.2и</b></li></ol></div></div>
+<p><b>Eng katta qarzdorlar</b> qo'lda yozilgan ro'yxat emas. SQL korxonalarni qarzi bo'yicha tartiblaydi va yuqoridagilarini oladi. Katta bankda bu 50 ta mijoz bo'lishi mumkin, bizda 2 ta. Muammoli va sudda turgan kreditlar bu tanlovga qo'shilmaydi.</p>
+<p><b>Kichik biznes limiti</b> bank kapitalining 0,2% i (va 15 mlrd so'mdan ko'p emas). Bizning misolda limit 60 deb olamiz. U qanday hisoblanishi <a href="raqam-yoli.html#s1">oldingi darsda</a>.</p>
+<div class="scroll"><table><thead><tr><th>Kredit</th><th>Kimga</th><th>Nega shu qator</th><th>Odatdagi qatori</th><th class="n">Foizi</th></tr></thead><tbody id="t1"></tbody></table></div>
+<p class="small mut">Bu hali yakun emas. Muammoli kreditlarda (A, B, K) ayrim hisoblar odatdagi qatordan chiqib ketadi. Buni keyingi bo'limda ko'ramiz.</p>
+</div></section>
+
+<section id="hisob" class="band"><div class="w">
+<h2>Har hisobning qatori: kredit shu yerda bo'linadi</h2>
+<p>A kreditiga qaytamiz. Mijoz 500 qarzdor: 300 ini vaqtida to'lamagan, 200 ining muddati hali kelmagan. Bank 125 zaxira ajratgan. Sinfi 3, ya'ni muammoli.</p>
+<div class="split">
+<div><span>15501 · muddati kelmagan</span><b>200</b><i aria-hidden="true">→</i><em>12.1к, oddiy qator, 100%</em></div>
+<div class="p"><span>15505 · to'lanmagan</span><b>300</b><i aria-hidden="true">→</i><em>12.1л, muammoli, 150%</em></div>
+<div class="p"><span>15599 · zaxira</span><b>−125</b><i aria-hidden="true">→</i><em>12.1л, muammoli, 150%</em></div>
+</div>
+<p>Kredit bitta, lekin 6-jadvalning <b>ikki qatorida</b> turadi: 12.1к da 200, 12.1л da 300 − 125 = 175. Yig'indisi 375, bu kreditning sof summasi. Hech narsa yo'qolmadi va ikki marta sanalmadi.</p>
+<p>Qoida ikkita shartni birga so'raydi:</p>
+<ul><li>kreditning sinfi 3, 4 yoki 5 <b>va</b></li><li>hisob to'lanmagan qarz, sud yoki zaxira hisobi.</li></ul>
+<p>Ikkalasi ham "ha" bo'lsa, hisob muammoli qatorga ketadi: korxonaniki 12.1л, jismoniy shaxsniki 12.2л. Bittasi ham "yo'q" bo'lsa, odatdagi qatorida qoladi.</p>
+<div class="scroll"><table><thead><tr><th>Sinfi</th><th>Hisobi</th><th>Qayerga</th><th>Misol</th></tr></thead><tbody>
+<tr><td>3, 4, 5</td><td>…05, …99, 157…</td><td><b>muammoli qator</b></td><td>A ning 15505 i</td></tr>
+<tr><td>3, 4, 5</td><td>…01</td><td>odatdagi qator</td><td>A ning 15501 i</td></tr>
+<tr><td>1, 2</td><td>…01</td><td>odatdagi qator</td><td>D ning 15501 i</td></tr>
+<tr><td>1, 2</td><td>…99</td><td>odatdagi qator</td><td>E ning 15599 i</td></tr></tbody></table></div>
+<div class="note"><p><b>Nega ro'yxat emas, qoida?</b> Avval muammoli hisoblar SQL ga bittalab yozilgan edi va 15505 unutib qoldirilgan edi. Natijada to'lanmagan qarz oddiy qatorda, past foizda turgan. "Oxiri 05 bo'lgan hammasi" deb yozilsa, yangi hisob ochilganda ham adashmaydi.</p></div>
+<h3>Hamma kredit hisoblari, bittasi ham qolmasdan</h3>
+<div class="scroll"><table><thead><tr><th>Kredit</th><th>Hisob</th><th>Ichida nima</th><th class="n">Qoldiq</th><th>Nega</th><th>Qator</th><th class="n">Foiz</th><th class="n">Riskka tortilgani</th></tr></thead><tbody id="t2"></tbody></table></div>
+<p class="small mut">Zaxira qatorida oxirgi ustun ham minus: zaxira summani ham, riskni ham kamaytiradi.</p>
+</div></section>
+
+<section id="foiz"><div class="w">
+<h2>Foiz qayerdan olinadi</h2>
+<p>Foiz "bu pul qanchalik xavfli" degan baho. Uch xil yo'l bilan topiladi.</p>
+<h3>1. Qatorning o'zi aytadi</h3>
+<div class="scroll"><table><thead><tr><th>Qator</th><th>Foiz</th><th>Sababi</th></tr></thead><tbody>
+<tr><td>12.1в, depozit garovi</td><td>0%</td><td>mijoz to'lamasa, puli bankning o'zida turibdi</td></tr>
+<tr><td>12.1з, kichik biznes</td><td>75%</td><td>qarz kichik, zarar ham katta bo'lmaydi</td></tr>
+<tr><td>12.1к, boshqa korxonalar</td><td>100%</td><td>oddiy holat</td></tr>
+<tr><td>12.1л va 12.2л, muammoli</td><td>150%</td><td>qaytmaslik ehtimoli yuqori</td></tr>
+<tr><td>12.2и, boshqa shaxslar</td><td>150%</td><td>oylik daromadining qanchasi qarzga ketishi noma'lum, shuning uchun ehtiyot foizi</td></tr></tbody></table></div>
+<h3>2. Sinf aytadi</h3>
+<p>Eng katta qarzdorlarda (12.1и) 1-sinf 100%, 2-sinf 150%. D krediti 1-sinf: 900 × 100% = 900. E krediti 2-sinf: (400 − 40) × 150% = 540.</p>
+<h3>3. Garov aytadi</h3>
+<p>Uy va avtomobil kreditida qarz garov bahosiga bo'linadi. Qarz garovga nisbatan qancha kichik bo'lsa, bank shuncha xotirjam: mijoz to'lamasa, garovni sotib pulini qaytaradi.</p>
+<div class="scroll"><table><thead><tr><th>Kredit</th><th>Qarz ÷ garov</th><th>Qoida</th><th class="n">Foiz</th></tr></thead><tbody id="t3"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th></th><th>50% dan kam</th><th>50% dan 75% gacha</th><th>75% dan 80% gacha</th><th>80% va ko'p, yoki garov yo'q</th></tr></thead><tbody>
+<tr><td>Uy (12.2г)</td><td>50%</td><td>100%</td><td>100%</td><td>150%</td></tr>
+<tr><td>Avtomobil (12.2д)</td><td>150%</td><td>150%</td><td>200%</td><td>200%</td></tr></tbody></table></div>
+<p>Garovga nisbatini topishda qarzning o'zi olinadi (zaxira ayirilmaydi): H kreditida 180 ÷ 250 = 72%. Riskka tortishda esa sof summa: 180 − 18 = 162.</p>
+<div class="note"><p><b>Nizom bilan farqi.</b> Nizom matnida bu jadval kengroq: uy kreditida mijozning qarz yuki, muammoli kreditda zaxira ulushi ham foizga ta'sir qiladi (<a href="07-rwa/">7-dars</a>). Bu yerda ma'lumot yetmagan holatdagi variant ko'rsatilgan: noma'lum joyda yuqoriroq foiz olinadi. Shunday soddalashtirish qilsangiz, uni hisobot izohida ochiq yozing va tekshiruvchi bilan kelishing.</p></div>
+</div></section>
+
+<section id="boshqa" class="band"><div class="w">
+<h2>Kredit bo'lmagan aktivlar</h2>
+<p>Bu yerda bo'linish yo'q. Kodning birinchi uch xonasi qatorni aytadi, foiz ham deyarli tayyor.</p>
+<div class="scroll"><table><thead><tr><th>Hisob</th><th>Bu nima</th><th>Valyuta</th><th class="n">Qoldiq</th><th>Qator</th><th class="n">Foiz</th><th>Foiz qayerdan</th><th class="n">Riskka tortilgani</th></tr></thead><tbody id="t4"></tbody></table></div>
+<h3>Uchta joyda to'xtab o'tamiz</h3>
+<p><b>Boshqa banklardagi pul.</b> Hisob raqami ichida o'sha bankning kodi bor. Kod bo'yicha reytinglar ro'yxatidan foiz olinadi. X bankning reytingi yaxshi, 20%. Y bank ro'yxatda yo'q, shuning uchun 150%. Yangi bank paydo bo'lsa-yu, ro'yxatga qo'shilmasa, risk bekorga oshib ketadi. Har oy tekshiriladigan joy shu.</p>
+<p><b>Standart zaxira, 17-qator.</b> Bu aktiv emas, aktivlarni kamaytiruvchi summa. Qatorda 15 ko'rinadi, lekin jami hisoblanganda <b>ayiriladi</b>.</p>
+<p><b>Yig'ilgan foizlar, 18-qator.</b> Mijozlar hali to'lamagan foiz puli balansda 40. Qaysi kreditdan qancha ekanini kreditlar ro'yxati aytadi:</p>
+<div class="scroll"><table><thead><tr><th>Bo'lak</th><th>Hisob</th><th class="n">Summa</th><th class="n">Foiz</th></tr></thead><tbody id="t5"></tbody></table></div>
+<p>Ro'yxatdagi foizlar yig'indisi 38, balansda esa 40. Farq 2. Uni tashlab yuborsak, jami aktivlar balansga teng chiqmaydi. Shuning uchun farq ham 100% bilan qo'shiladi.</p>
+<p><b>17101 hisobi</b> bu yerda ko'rinmaydi. U pul emas, dollar va so'm tomonini tenglashtirib turuvchi yozuv, 6-jadvalga olinmaydi.</p>
+</div></section>
+
+<section id="tashqari"><div class="w">
+<h2>Balansdan tashqari: hali berilmagan pul</h2>
+<p>Bank mijozga "yana 100 olishingiz mumkin" deb va'da bergan. Pul hali bankda, shuning uchun aktivlarda ko'rinmaydi. Lekin mijoz ertaga olishi mumkin. Shuning uchun va'daning bir qismi qarz deb hisoblanadi: avval <b>koeffitsient</b>, keyin <b>foiz</b>.</p>
+<div class="scroll"><table><thead><tr><th>Qator</th><th>Bu nima</th><th class="n">Summa</th><th>Koeffitsient</th><th class="n">Foiz</th><th class="n">Riskka tortilgani</th></tr></thead><tbody id="t6"></tbody></table></div>
+<ul><li><b>D ning liniyasi</b>: kredit tugashiga 2 yil bor, bir yildan ko'p, koeffitsient 0,5. Foizi D kreditining foizi.</li>
+<li><b>E ning liniyasi</b>: 200 kun qolgan, bir yildan kam, koeffitsient 0,2. Foizi E kreditining foizi.</li>
+<li><b>Kafolat</b>: jami 80. Shundan 30 tasi depozit bilan yopilgan, 0%. Qolgan 50 tasi 100%.</li></ul>
+<p>Muddat shartnoma tuzilgan kundan emas, <b>hisobot kunidan</b> kredit tugaydigan kungacha sanaladi. Uch yillik kreditning oxirgi yili "bir yildan kam" bo'ladi.</p>
+</div></section>
+
+<section id="jadval" class="band"><div class="w">
+<h2>Butun 6-jadval</h2>
+<p>Endi hammasi bir joyda. Qatorga tushgan summalar foizi bo'yicha ustunlarga yoyiladi. Haqiqiy shaklda 13 ta ustun bor, bu yerda ishlatilganlari ko'rsatilgan. Istagan sonni bosib, manbagacha boring.</p>
+<div class="scroll"><table id="big"><thead id="h7"></thead><tbody id="t7"></tbody></table></div>
+<div class="eq"><div><small>Balans aktivlari</small><span data-n="B"></span></div><b>+</b><div><small>Balansdan tashqari</small><span data-n="O"></span></div><b>=</b><div class="hl"><small>6-jadval yakuni</small><span data-n="W"></span></div></div>
+<h3>6.1 va 6.2</h3>
+<p>Bular alohida hisob emas, shu jadvalning ikki bo'lagi. Hisob raqamidagi valyuta 000 bo'lsa 6.1 ga, boshqa bo'lsa 6.2 ga tushadi. Kursi hisobot kunidagi so'mga aylantirilgan. 6-jadval ikkalasining yig'indisi.</p>
+<div class="scroll"><table><thead><tr><th>Jadval</th><th class="n">Aktivlar</th><th class="n">Riskka tortilgani</th></tr></thead><tbody id="t8"></tbody></table></div>
+</div></section>
+
+<section id="tekshir"><div class="w">
+<h2>Son to'g'riligini qanday bilamiz</h2>
+<h3>Birinchi savol: hech narsa yo'qolmadimi</h3>
+<p>6-jadvaldagi jami aktiv balansdagi aktivga teng bo'lishi shart. Balansni biz qator-qatorga bo'lmasdan, to'g'ridan-to'g'ri qo'shamiz:</p>
+<div class="scroll"><table><thead><tr><th>Balansdan</th><th class="n">Summa</th></tr></thead><tbody id="t9"></tbody></table></div>
+<p>Teng chiqmasa, sabab odatda uchtadan biri: hisob qatorga tushmay qolgan, bitta hisob ikki marta qo'shilgan yoki 17101 kirib qolgan.</p>
+<h3>Ikkinchi savol: kreditlar to'liqmi</h3>
+<p>Kreditlar ro'yxatidagi sof qarzlar yig'indisi hisoblardagi yig'indiga yaqin bo'lishi kerak. Farq bo'lsa: hisob kreditga bog'lanmagan yoki ro'yxat boshqa kunda yuklangan.</p>
+<h3>Uchinchi savol: qatorlar joyidami</h3>
+<p>Topshirilgan hisobot, ya'ni etalon bilan solishtiriladi. Tartibi muhim: <b>avval jami, keyin qatorlar, oxirida foizlar</b>. Jami teng, lekin bir qatorda +100, boshqasida −100 bo'lsa, pul yo'qolmagan, noto'g'ri qatorda turibdi.</p>
+<div class="note"><p><b>Eng katta xato: etalonga "tushirish".</b> Hisobni sababsiz boshqa qatorga ko'chirib farqni nolga keltirish mumkin. Keyingi oyda u yana ochiladi. Har ko'chirishning bitta gaplik sababi bo'lsin. Sababini topolmasangiz, farqni yozib qoldiring va so'rang.</p></div>
+<h3>Bitta katakni orqaga qarab o'qish</h3>
+<ol><li>Katakning <b>qatori</b>, <b>foizi</b> va <b>sanasini</b> yozib oling.</li>
+<li>Kredit qatorimi? Bo'lmasa, kod bo'yicha hisob qoldiqlarini qo'shing. Tamom.</li>
+<li>Kredit qatori bo'lsa, shu qatorga tushgan <b>hisoblar</b> ro'yxatini chiqaring.</li>
+<li>Eng katta 3 tasini oling va kreditini toping: kimga, sinfi, garovi.</li>
+<li>"Nega shu qator?" savoliga uchta so'z bilan javob bering: <b>kimga, sinfi, hisob kodi</b>.</li></ol>
+</div></section>
+
+<section id="sql" class="band"><div class="w">
+<h2>Shu hisobning SQL i</h2>
+<p>Yuqoridagi hamma kredit qatorlarini bitta so'rov chiqaradi. Jadval va ustun nomlari o'quv uchun. Uch blok, har biri biz qo'lda qilgan bitta ish.</p>
+<pre><code id="sq">WITH
+-- 1. Eng katta qarzdorlar: muammosiz korxonalardan qarzi eng ko'p 2 tasi
+yirik AS (
+    SELECT kredit
+    FROM kreditlar
+    WHERE kimga = 'korxona' AND sinf &lt;= 2
+    ORDER BY qarz DESC
+    LIMIT 2
+),
+-- 2. Har kreditning odatdagi qatori va foizi
+kredit_qatori AS (
+    SELECT k.kredit, k.kimga, k.sinf,
+           CASE WHEN k.kimga = 'korxona' AND k.depozit = 1               THEN '12.1в'
+                WHEN y.kredit IS NOT NULL                                THEN '12.1и'
+                WHEN k.kimga = 'korxona' AND k.kichik = 1 AND k.qarz &lt;= 60 THEN '12.1з'
+                WHEN k.kimga = 'korxona'                                 THEN '12.1к'
+                WHEN k.maqsad = 'uy'                                     THEN '12.2г'
+                WHEN k.maqsad = 'avto'                                   THEN '12.2д'
+                ELSE '12.2и' END AS qator,
+           CASE WHEN k.kimga = 'korxona' AND k.depozit = 1               THEN 0
+                WHEN y.kredit IS NOT NULL AND k.sinf = 1                 THEN 100
+                WHEN y.kredit IS NOT NULL                                THEN 150
+                WHEN k.kimga = 'korxona' AND k.kichik = 1 AND k.qarz &lt;= 60 THEN 75
+                WHEN k.kimga = 'korxona'                                 THEN 100
+                WHEN k.maqsad = 'uy'   AND k.qarz &lt; k.garov * 0.50       THEN 50
+                WHEN k.maqsad = 'uy'   AND k.qarz &lt; k.garov * 0.80       THEN 100
+                WHEN k.maqsad = 'avto' AND k.qarz &gt;= k.garov * 0.75      THEN 200
+                ELSE 150 END AS foiz
+    FROM kreditlar k
+    LEFT JOIN yirik y ON y.kredit = k.kredit
+),
+-- 3. Har hisob: muammoli qatorga ketadimi yoki odatdagisida qoladimi
+hisob_qatori AS (
+    SELECT h.kod, h.summa, k.kredit, k.qator AS odatdagi, k.foiz,
+           CASE WHEN k.sinf &gt;= 3 AND k.kimga = 'korxona'
+                     AND (h.kod LIKE '%05' OR h.kod LIKE '%99' OR h.kod LIKE '157%') THEN '12.1л'
+                WHEN k.sinf &gt;= 3 AND k.kimga = 'shaxs'
+                     AND (h.kod LIKE '%05' OR h.kod IN ('12599', '15703', '15799'))  THEN '12.2л'
+                END AS muammoli
+    FROM hisob_qoldiqlari h
+    JOIN boglovchi b     ON b.hisob = h.hisob
+    JOIN kredit_qatori k ON k.kredit = b.kredit
+)
+SELECT COALESCE(muammoli, odatdagi)                                  AS qator,
+       CASE WHEN muammoli IS NOT NULL THEN 150 ELSE foiz END         AS foiz,
+       SUM(summa)                                                    AS summa,
+       SUM(summa * CASE WHEN muammoli IS NOT NULL THEN 150 ELSE foiz END) / 100 AS rwa
+FROM hisob_qatori
+GROUP BY COALESCE(muammoli, odatdagi),
+         CASE WHEN muammoli IS NOT NULL THEN 150 ELSE foiz END
+ORDER BY qator, foiz;</code></pre>
+<p>Natijasi:</p>
+<div class="scroll"><table><thead><tr><th>qator</th><th class="n">foiz</th><th class="n">summa</th><th class="n">rwa</th></tr></thead><tbody id="t10"></tbody></table></div>
+<p>Bitta katak tarkibini ko'rish uchun oxirgi <code>SELECT</code> almashtiriladi. Tekshiruvchi oldida eng kerakli so'rov shu:</p>
+<pre><code>SELECT kredit, kod, summa
+FROM hisob_qatori
+WHERE muammoli = '12.1л'
+ORDER BY kredit, kod;</code></pre>
+<p>U dars boshidagi to'rt hisobni qaytaradi: 300, −125, 80 va −40.</p>
+</div></section>
+
+<section id="savol"><div class="w">
+<h2>Tekshiruvchi beradigan savollar</h2>
+<details><summary>Nega summa kreditlar ro'yxatidan emas, hisob qoldiqlaridan olingan?</summary><p>Ikki sabab. Birinchisi: 6-jadval balans hisoboti, shuning uchun balans bilan so'mma-so'm teng chiqishi kerak. Ikkinchisi: bitta kreditning to'lanmagan qismi alohida qatorga ketadi, ro'yxatda esa kredit bitta son bo'lib turadi.</p></details>
+<details><summary>Hisob kreditga qanday bog'langan?</summary><p>Bog'lovchi ro'yxat orqali: unda har hisob raqami yonida kredit raqami yozilgan. SQL hisobning qoldig'ini oladi, shu ro'yxatdan kredit raqamini topadi, keyin kreditning sinfi va garovini o'qiydi.</p></details>
+<details><summary>Hisob hech qaysi kreditga bog'lanmagan bo'lsa-chi?</summary><p>Tashlab yuborilmaydi, aks holda jami buziladi. Kodi korxonaniki bo'lsa 12.1к ga, jismoniy shaxsniki bo'lsa 12.2и ga tushadi. Bunday summa har oy alohida sanaladi: u kichik bo'lishi kerak.</p></details>
+<details><summary>A krediti muammoli. Nega 200 i hali ham oddiy qatorda, 100% da?</summary><p>Tanlangan yo'l shunday: muammoli qatorga to'lanmagan, sudga berilgan qism va zaxira olinadi. Nizom matnini qattiqroq o'qisangiz, butun kreditni ko'chirish ham mumkin. Unda risk oshadi. Bu SQL savoli emas, qoidani tushunish savoli, shuning uchun uni tekshiruvchi bilan oldindan kelishib, yozib qo'yish kerak.</p></details>
+<details><summary>Eng katta qarzdorlar soni nega aynan shuncha?</summary><p>Bu kelishilgan son, u SQL boshidagi sozlamalar blokida bitta joyda turadi. Bankning o'z ro'yxati bo'lsa, shu ro'yxat to'g'riroq.</p></details>
+<details><summary>Katakda nega minus son bor?</summary><p>Zaxira o'sha qatordagi qarzdan katta bo'lib qolgan. Masalan, kreditning faqat 50 i to'lanmagan, zaxirasi esa 125: muammoli qatorda 50 − 125 = −75. Hisob xatosi emas, zaxira butun kredit uchun ajratilgani uchun shunday.</p></details>
+<details><summary>Muammoli kredit ko'paysa, jami aktiv o'zgaradimi?</summary><p>Yo'q, pul bir qatordan boshqasiga ko'chadi. Riskka tortilgan summa o'zgaradi, chunki foizi boshqa.</p></details>
+<details><summary>Nega INSERT choraklarga bo'lib yuklanadi?</summary><p>Hisobga bog'liq emas, faqat xotira sababli. Bir yillik hamma hisob va kredit bir yo'la bog'lansa, server xotirasi yetmaydi. Uch oylab yuklansa, natija bir xil, xotira esa yetadi.</p></details>
+<details><summary>Keyingi oy ham o'zi chiqadimi?</summary><p>Ha, sana SQL ichida qo'lda yozilmagan bo'lsa. Avval uch manba yuklangan bo'lishi kerak: qoldiqlar, kreditlar, bog'lovchi ro'yxat. Bitta ish qo'lda qoladi: yangi bank paydo bo'lsa, reytinglar ro'yxatiga qo'shish.</p></details>
+</div></section>
+
+<section id="mashq" class="band"><div class="w">
+<h2>O'zingizni sinang</h2>
+<p>Avval qog'ozda, keyin javobni oching.</p>
+<details><summary>1. K krediti: 12501 da 20, 12505 da 30, 12599 da −25. Sinfi 4. Qaysi qatorlarda qancha?</summary><p>12501 muddati kelmagan, 12.2и da qoladi: 20 × 150% = 30. Qolgan ikkitasi 12.2л ga ketadi: 30 − 25 = 5, 5 × 150% = 7,5.</p></details>
+<details><summary>2. J kreditining avtomobili 100 emas, 150 baholansa?</summary><p>90 ÷ 150 = 60%, 75% dan kam. Foiz 200% dan 150% ga tushadi: 90 × 150% = 135. Avval 180 edi. Yuqorida garovni o'zgartirib tekshiring.</p></details>
+<details><summary>3. A krediti yaxshilandi, sinfi 1 bo'ldi. Faqat A o'zgaradimi?</summary><p>Yo'q, va bu eng qiziq joyi. A ning qarzi 500, E niki 400. A endi eng katta ikki qarzdorga kiradi, E esa chiqib qoladi. A: 375 × 100% = 375, E: 360 × 100% = 360. Yig'ilgan foizi va liniyasi ham arzonlashadi. Yakun 3212,5 dan 2935 ga tushadi. Yuqorida A sinfini 1 qilib ko'ring.</p></details>
+<details><summary>4. Y bank reytinglar ro'yxatiga 20% bilan qo'shilsa, yakun qanchaga kamayadi?</summary><p>30 × 150% = 45 edi, 30 × 20% = 6 bo'ladi. Yakun 39 ga kamayadi.</p></details>
+<details><summary>5. 12.1к qatori 450. Uni kimdir so'rasa, bir gapda nima deysiz?</summary><p>"Bu ikki kredit: A ning muddati kelmagan 200 i va F ning dollardagi 250 i, ikkalasi oddiy korxona krediti, 100%."</p></details>
+</div></section>
+
+<div id="iz" aria-live="polite"><div class="w"><p><b id="iL"></b></p><p class="f" id="iF"></p><div id="chips"></div></div></div>
+<footer><div class="w small">Bank va summalar o'ylab topilgan. <a href="raqam-yoli.html">Raqam yo'li</a> · <a href="selectlarni-oqish.html">Selectlarni o'qish</a> · <a href="./">MB hisobotlari</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),nf=(x,d=2)=>(Math.round(x*1e4)/1e4).toFixed(d).replace(/\.?0+$/,"").replace(".",",").replace("-","−");
+let N={},sel="W";
+const TOP=2,LIM=60;
+// kredit: i nomi, t tavsif, p shaxsmi, k maqsad, fx, c sinf, g garov, sb kichik, dep depozit, f yig'ilgan foiz, a hisoblar
+const L=[
+{i:"A",t:"korxona",c:3,g:600,f:12,a:[["15501",200],["15505",300],["15599",-125]]},
+{i:"B",t:"korxona, sudda",c:4,g:50,f:0,court:1,a:[["15701",80],["15799",-40]]},
+{i:"C",t:"kichik biznes",c:1,g:70,f:0,sb:1,a:[["15501",50]]},
+{i:"D",t:"yirik korxona",c:1,g:1200,f:18,a:[["15501",900]]},
+{i:"E",t:"yirik korxona",c:2,g:500,f:5,a:[["15501",400],["15599",-40]]},
+{i:"F",t:"korxona",c:1,g:300,f:0,fx:1,a:[["15501",250]]},
+{i:"M",t:"korxona, garovi depozit",c:1,g:100,f:0,dep:1,a:[["15501",70]]},
+{i:"G",t:"shaxs, uy",p:1,k:"uy",c:1,g:300,f:3,a:[["14901",120]]},
+{i:"H",t:"shaxs, uy",p:1,k:"uy",c:2,g:250,f:0,a:[["14901",180],["14999",-18]]},
+{i:"I",t:"shaxs, avtomobil",p:1,k:"avto",c:1,g:100,f:0,a:[["14901",60]]},
+{i:"J",t:"shaxs, avtomobil",p:1,k:"avto",c:1,g:100,f:0,a:[["14901",90]]},
+{i:"K",t:"shaxs, iste'mol",p:1,k:"",c:4,g:0,f:0,a:[["12501",20],["12505",30],["12599",-25]]},
+{i:"L",t:"shaxs, iste'mol",p:1,k:"",c:1,g:0,f:0,a:[["12501",40]]}];
+L.forEach(l=>{l.fx=l.fx||0;l.d=l.a.reduce((s,x)=>s+(x[1]>0?x[1]:0),0);l.c0=l.c;l.g0=l.g});
+const Q=[["10101","Kassadagi naqd pul",0,150,"1",0,"naqd pul, xavfi yo'q"],["10301","Markaziy bankdagi pul",0,200,"3",0,"so'mda 0%"],["10301","Markaziy bankdagi pul",1,50,"3",20,"valyutada 20%"],["10501","X bankdagi pul",1,100,"4",20,"X bank reytingi"],["10501","Y bankdagi pul",0,30,"4",150,"Y bank ro'yxatda yo'q"],["10701","Davlat obligatsiyasi",0,300,"5а",0,"davlat qog'ozi"],["165…","Bino va uskuna",0,120,"13а",100,"qator qoidasi"],["166…","Dasturlar",0,20,"14",100,"qator qoidasi"],["177…","Standart zaxira",0,-15,"17",0,"jamidan ayiriladi"],["16309","Yig'ilgan foizlar",0,40,"18",null,"pastda bo'linadi"],["199…","Boshqa aktivlar",0,25,"18",0,"qator qoidasi"]];
+const WHAT=k=>k.endsWith("99")?"zaxira":k.startsWith("157")?"sudga berilgan qarz":k.endsWith("05")?"to'lanmagan qarz":"muddati kelmagan qarz";
+const NM={"1":"Kassa","3":"Markaziy bankdagi pul","4":"Boshqa banklardagi pul","5а":"Davlat qog'ozlari","12.1в":"Depozit bilan ta'minlangan","12.1з":"Kichik biznes","12.1и":"Eng katta qarzdorlar","12.1к":"Boshqa korxonalar","12.1л":"Korxonalar, muammoli","12.2г":"Uy krediti","12.2д":"Avtokredit","12.2и":"Boshqa shaxslar","12.2л":"Shaxslar, muammoli","13а":"Bino, uskuna","14":"Dasturlar","17":"Standart zaxira (ayiriladi)","18":"Boshqa aktivlar, foizlar"},ORD="1 3 4 5а 12.1в 12.1з 12.1и 12.1к 12.1л 12.2г 12.2д 12.2и 12.2л 13а 14 17 18".split(" "),COL=[0,20,50,75,100,150,200];
+const S=(id,l,v,f,d=[],p)=>(N[id]={l,v,f,d,p},v),v=id=>N[id].v,ref=(id)=>`<button class="num" data-id="${id}">${nf(v(id))}${N[id].p?"%":""}</button>`;
+const pl=i=>i.map(x=>nf(v(x))).join(" + ").replace(/\+ −/g,"− "),sum=i=>i.reduce((s,x)=>s+v(x),0);
+const tr=(...c)=>"<tr>"+c.map(x=>Array.isArray(x)?`<td class="n">${x[0]}</td>`:`<td>${x}</td>`).join("")+"</tr>",tot=s=>s.replace("<tr>",'<tr class="tot">');
+function usual(l,big){const r=l.g>0?l.d/l.g:null,R=r===null?"garov yo'q":`qarz ÷ garov = ${nf(l.d)} ÷ ${nf(l.g)} = ${nf(r*100,0)}%`;
+ if(!l.p){if(l.dep)return["12.1в",0,"garovi shu bankdagi depozit"];
+  if(big.includes(l))return["12.1и",l.c===1?100:150,`qarzi ${nf(l.d)}, eng katta ${TOP} tadan biri; ${l.c}-sinf`];
+  if(l.sb&&l.d<=LIM)return["12.1з",75,`kichik biznes, ${nf(l.d)} limit ${LIM} dan oshmagan`];return["12.1к",100,"oddiy korxona"]}
+ if(l.k==="uy")return["12.2г",r!==null&&r<.5?50:r!==null&&r<.8?100:150,"uy uchun; "+R];
+ if(l.k==="avto")return["12.2д",r!==null&&r<.75?150:200,"avtomobil uchun; "+R];return["12.2и",150,"boshqa maqsad, qarz yuki noma'lum"]}
+const isBad=(l,k)=>l.c>=3&&(l.p?(k.endsWith("05")||["12599","15703","15799"].includes(k)):(k.endsWith("05")||k.endsWith("99")||k.startsWith("157")));
+function calc(){N={};const I=[],add=(r,p,fx,id)=>I.push({r,p,fx,id});
+ const big=L.filter(l=>!l.p&&l.c<=2&&!l.court).sort((a,b)=>b.d-a.d).slice(0,TOP);
+ L.forEach(l=>{l.U=usual(l,big);S(l.i+"p",`${l.i} kreditining odatdagi foizi`,l.U[1],"Qoida: "+l.U[2]+" → "+l.U[1]+"%",[],1);
+  l.X=l.a.map((a,n)=>{const id=l.i+n,b=isBad(l,a[0]),q=b?(l.p?"12.2л":"12.1л"):l.U[0],p=b?150:l.U[1],why=b?`${l.c}-sinf va ${WHAT(a[0])}`:l.c>=3?"muammoli, lekin "+WHAT(a[0]):"odatdagi qator";
+   S(id,`${l.i} krediti, ${a[0]} (${WHAT(a[0])})`,a[1],`Manba: hisob qoldiqlari, ${a[0]} hisobi. ${q} ga tushdi, chunki ${b?why:l.U[2]}`);
+   S(id+"w",`${l.i}, ${a[0]}, riskka tortilgani`,a[1]*p/100,`${nf(a[1])} × ${p}%`,b?[id]:[id,l.i+"p"]);add(q,p,l.fx,id);return{k:a[0],id,q,p,why}});
+  if(l.f)S(l.i+"f",`${l.i} kreditining yig'ilgan foizi`,l.f,`Manba: kreditlar ro'yxati, ${l.i} qatori`)});
+ Q.forEach((q,n)=>{const id="q"+n;S(id,`${q[0]} · ${q[1]}`,q[4]==="17"?-q[3]:q[3],`Manba: hisob qoldiqlari, ${q[0]} hisobi. Bank tizimida kun yopilganda yozilgan`);if(q[5]!==null)add(q[4],q[5],q[2],id)});
+ const good=L.filter(l=>l.f&&l.c<=2).map(l=>l.i+"f"),bad=L.filter(l=>l.f&&l.c>=3).map(l=>l.i+"f");
+ S("fg","1 va 2-sinf kreditlar foizi",sum(good),pl(good)||"0",good);S("fb","3, 4, 5-sinf kreditlar foizi",sum(bad),pl(bad)||"yo'q",bad);
+ S("fd","Balans va ro'yxat farqi",40-v("fg")-v("fb"),`40 − ${nf(v("fg"))} − ${nf(v("fb"))}`,["q9","fg","fb"]);
+ add("18",100,0,"fg");if(bad.length)add("18",150,0,"fb");add("18",100,0,"fd");
+ const G={};I.forEach(x=>{const k=x.r+"|"+x.p;(G[k]=G[k]||{r:x.r,p:x.p,ids:[],a:[[],[]]}).ids.push(x.id);G[k].a[x.fx].push(x.id)});
+ const cells=Object.values(G).sort((a,b)=>ORD.indexOf(a.r)-ORD.indexOf(b.r)||a.p-b.p);
+ cells.forEach(g=>{g.id="c"+ORD.indexOf(g.r)+"_"+g.p;const n=`${g.r}-qator, ${g.p}% ustuni`;S(g.id,n,sum(g.ids),g.ids.length>1?pl(g.ids):"Bitta hisob, o'zgarishsiz ko'chadi: "+nf(sum(g.ids)),g.ids);
+  S(g.id+"w",`${g.r}-qator, ${g.p}% dagi riskka tortilgani`,v(g.id)*g.p/100,`${nf(v(g.id))} × ${g.p}%`,[g.id])});
+ const rows=ORD.filter(r=>cells.some(g=>g.r===r)).map(r=>{const c=cells.filter(g=>g.r===r),w=c.map(g=>g.id+"w"),id="r"+ORD.indexOf(r);S(id,`${r}-qator, riskka tortilgani`,sum(w),w.length>1?pl(w):`${nf(v(c[0].id))} × ${c[0].p}%`,w.length>1?w:[c[0].id]);return{r,c,id}});
+ COL.forEach(p=>{const c=cells.filter(g=>g.p===p),k=c.filter(g=>g.r!=="17").map(g=>g.id),m=c.filter(g=>g.r==="17").map(g=>g.id);S("k"+p,`19-qator, ${p}% ustuni jami`,sum(k)-sum(m),(pl(k)||"0")+(m.length?" − "+pl(m):""),k.concat(m))});
+ const ks=COL.map(p=>"k"+p);S("A","Jami aktivlar",sum(ks),pl(ks.filter(x=>v(x))),ks.filter(x=>v(x)));
+ const rw=rows.map(r=>r.id).filter(x=>v(x));S("B","Balans aktivlari, riskka tortilgani",sum(rw),pl(rw),rw);
+ [["o0","D ning ishlatilmagan liniyasi",100],["o1","E ning ishlatilmagan liniyasi",40],["o2","Kafolatning depozit bilan yopilgan qismi",30],["o3","Kafolatning qolgan qismi",50]].forEach((x,n)=>S(x[0],x[1],x[2],n<2?"Manba: hisob qoldiqlari, 91809 hisobi":n===2?"Manba: majburiyatlar hisoboti, depozit bilan ta'minlangan kafolatlar":"90993 hisobida jami 80, undan 30 ayirildi"));
+ S("o0w","D liniyasi, riskka tortilgani",50*v("Dp")/100,`100 × 0,5 × ${v("Dp")}%`,["o0","Dp"]);S("o1w","E liniyasi, riskka tortilgani",8*v("Ep")/100,`40 × 0,2 × ${v("Ep")}%`,["o1","Ep"]);S("o2w","Kafolat, 0% qismi",0,"30 × 1 × 0%",["o2"]);S("o3w","Kafolat, 100% qismi",50,"50 × 1 × 100%",["o3"]);
+ const os=["o0w","o1w","o3w"];S("O","Balansdan tashqari, riskka tortilgani",sum(os),pl(os),os);S("W","6-jadval yakuni",v("B")+v("O"),`${nf(v("B"))} + ${nf(v("O"))}`,["B","O"]);
+ [0,1].forEach(f=>{const c=cells.filter(g=>g.a[f].length),ids=c.flatMap(g=>g.a[f]),am=c.reduce((s,g)=>s+sum(g.a[f])*(g.r==="17"?-1:1),0),w=c.reduce((s,g)=>s+sum(g.a[f])*g.p/100,0);const src=c.filter(g=>g.p&&sum(g.a[f])).map(g=>nf(sum(g.a[f]))+" × "+g.p+"%");
+  S("a"+f,`6.${f+1} aktivlari`,am,f?pl(ids):"Hamma aktiv "+nf(v("A"))+" dan valyutadagisi ayirildi",f?ids:["A"]);S("w"+f,`6.${f+1} yakuni`,w+(f?0:v("O")),f?src.join(" + "):`${nf(v("W"))} dan valyutadagisi ayirildi; balansdan tashqarining hammasi so'mda`,f?ids:["W"])});
+ S("cr","Kredit hisoblari, zaxirasi bilan",L.reduce((s,l)=>s+l.a.reduce((t,x)=>t+x[1],0),0),"Hamma kredit hisoblarining oddiy yig'indisi",L.flatMap(l=>l.X.map(x=>x.id)));
+ S("nc","Kredit bo'lmagan hisoblar",Q.reduce((s,q)=>s+q[3],0),"150 + 200 + 50 + 100 + 30 + 300 + 120 + 20 − 15 + 40 + 25",Q.map((q,n)=>"q"+n));
+ S("bs","Balansdagi jami aktiv",v("cr")+v("nc"),`${nf(v("cr"))} + ${nf(v("nc"))}`,["cr","nc"]);
+ $("t1").innerHTML=L.map(l=>tr(`<b>${l.i}</b>`,l.t,l.U[2],`<b>${l.U[0]}</b>`,[ref(l.i+"p")])).join("");
+ $("t2").innerHTML=L.flatMap(l=>l.X.map((x,n)=>tr(n?"":`<b>${l.i}</b> <span class="mut small">${l.c}-sinf</span>`,x.k,WHAT(x.k),[ref(x.id)],x.why,x.q.endsWith("л")?`<b class="bad">${x.q}</b>`:`<b>${x.q}</b>`,[x.p+"%"],[ref(x.id+"w")]))).join("")+tot(tr("Jami","","",[ref("cr")],"","",[""],[nf(L.flatMap(l=>l.X).reduce((s,x)=>s+v(x.id+"w"),0))]));
+ $("t3").innerHTML=L.filter(l=>l.k).map(l=>tr(`<b>${l.i}</b>, ${l.k==="uy"?"uy":"avtomobil"}`,l.g>0?`${nf(l.d)} ÷ ${nf(l.g)} = ${nf(l.d/l.g*100,0)}%`:"garov yo'q",l.k==="uy"?(l.U[1]===50?"50% dan kam":l.U[1]===100?"50% va 80% orasida":"80% va ko'p"):(l.U[1]===150?"75% dan kam":"75% va ko'p"),[ref(l.i+"p")])).join("");
+ $("t4").innerHTML=Q.map((q,n)=>tr(`<b>${q[0]}</b>`,q[1],q[2]?"dollar":"so'm",[ref("q"+n)],`<b>${q[4]}</b>`,[q[5]===null?"":q[5]+"%"],q[6],[q[5]===null?ref("r"+ORD.indexOf("18")):nf(q[3]*q[5]/100)])).join("");
+ $("t5").innerHTML=tr("1 va 2-sinf kreditlar foizi",N.fg.f,[ref("fg")],["100%"])+tr("3, 4, 5-sinf kreditlar foizi",N.fb.f,[ref("fb")],["150%"])+tr("Balans va ro'yxat farqi",N.fd.f,[ref("fd")],["100%"])+tot(tr("Balansda","",[ref("q9")],[""]));
+ $("t6").innerHTML=tr("<b>1a</b>","D ning ishlatilmagan liniyasi",[ref("o0")],"0,5",[ref("Dp")],[ref("o0w")])+tr("<b>1б</b>","E ning ishlatilmagan liniyasi",[ref("o1")],"0,2",[ref("Ep")],[ref("o1w")])+tr("<b>8</b>","Kafolat, depozit bilan yopilgani",[ref("o2")],"1",["0%"],[ref("o2w")])+tr("<b>8</b>","Kafolat, qolgani",[ref("o3")],"1",["100%"],[ref("o3w")])+tot(tr("Jami","",[""],"",[""],[ref("O")]));
+ $("h7").innerHTML="<tr><th>Qator</th><th>Nima</th>"+COL.map(p=>`<th class="n">${p}%</th>`).join("")+'<th class="n">Riskka tortilgani</th></tr>';
+ $("t7").innerHTML=rows.map(r=>tr(`<b>${r.r}</b>`,NM[r.r],...COL.map(p=>{const g=r.c.find(x=>x.p===p);return[g?ref(g.id):""]}),[ref(r.id)])).join("")+tot(tr("19","Jami aktivlar: "+ref("A"),...COL.map(p=>[ref("k"+p)]),[""]))+tot(tr("21","Riskka tortilgani",...COL.map(p=>[nf(v("k"+p)*p/100)]),[ref("B")]));
+ $("t8").innerHTML=tr("6.1, so'mda",[ref("a0")],[ref("w0")])+tr("6.2, valyutada",[ref("a1")],[ref("w1")])+tot(tr("6-jadval",[ref("A")],[ref("W")]));
+ $("t9").innerHTML=tr("Kredit hisoblari, zaxirasi bilan",[ref("cr")])+tr("Qolgan aktiv hisoblari",[ref("nc")])+tot(tr("Balans",[ref("bs")]))+tr("6-jadval, 19-qator",[ref("A")])+tot(tr("Farq",[nf(v("bs")-v("A"))]));
+ $("t10").innerHTML=cells.filter(g=>g.r.startsWith("12.")).map(g=>tr(g.r,[g.p],[ref(g.id)],[ref(g.id+"w")])).join("");
+ document.querySelectorAll("[data-n]").forEach(e=>e.innerHTML=ref(e.dataset.n));if(!N[sel])sel="W";show(sel)}
+function show(id){sel=id;const n=N[id];$("iL").textContent=n.l+": "+nf(n.v)+(n.p?"%":"");$("iF").textContent=n.d.length?"= "+n.f:n.f;const c=$("chips");c.textContent="";n.d.forEach(d=>{const b=document.createElement("button");b.dataset.id=d;b.textContent="← "+N[d].l+": "+nf(N[d].v)+(N[d].p?"%":"");c.append(b)});
+ document.querySelectorAll(".num").forEach(b=>{b.classList.toggle("sel",b.dataset.id===id);b.classList.toggle("dep",n.d.includes(b.dataset.id))})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;const chip=b.closest("#chips");show(b.dataset.id);if(chip){const t=document.querySelector("section .num.sel");if(t)t.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
+function inputs(){$("tp").innerHTML=L.map((a,i)=>`<tr><td><b>${a.i}</b></td><td>${a.t}</td><td>${a.fx?"dollar":"so'm"}</td><td class="n">${nf(a.d)}</td><td><select data-l="${i}" data-f="c" aria-label="${a.i} sinfi">${[1,2,3,4,5].map(c=>`<option${c===a.c?" selected":""}>${c}</option>`).join("")}</select></td><td>${a.k?`<input type="number" min="0" data-l="${i}" data-f="g" value="${a.g}" aria-label="${a.i} garovi">`:a.g?nf(a.g):"yo'q"}</td><td class="n">${a.f||""}</td></tr>`).join("")}
+$("tp").addEventListener("input",e=>{const x=e.target;if(!x.dataset.l)return;L[x.dataset.l][x.dataset.f]=Math.max(0,+x.value||0);calc()});
+$("reset").addEventListener("click",()=>{L.forEach(l=>{l.c=l.c0;l.g=l.g0});inputs();calc()});
+inputs();calc();
+</script>
+</body>
+</html>

@@ -102,6 +102,9 @@ Hammasi **sof** summada: asosiy qarz − zaxira (xx99). Bitta kredit bo'laklarga
 
 Sinflar, ustuvorlik tartibi va tekshiruvchi savollari alohida darsda: [07a — Kredit sinfi](07a-kredit-sinfi.md).
 
+> [!TIP]
+> Bu jadval **nizom matni**. Amalda bitta kredit hisoblariga qarab ikki qatorga bo'linishi mumkin: muddati kelmagan qismi odatdagi qatorda, to'lanmagan qismi 12.1л da. Har katakning tarkibi bilan: [6-jadval: har bir son qayerdan keladi](katak-yoli.html).
+
 Muammoli kreditda mantiq g'alati ko'rinadi: zaxira ko'p bo'lsa risk **kam**. Sababi: zarar allaqachon zaxiraga olingan, qolgan sof qism kichik va xavfi kamroq.
 
 **12.2. Jismoniy shaxslar:**
