@@ -1,4 +1,4 @@
-# 12 — Xulosalar va mustahkamlash testi
+# 17 — Xulosalar va mustahkamlash testi
 
 > ⏱️ O'qish: 30 daqiqa + test · 📊 Daraja: takrorlash
 
@@ -31,6 +31,8 @@ Bu sahifa butun bo'limni bitta joyga yig'adi: har hisobot nima, qanday quriladi,
 | Bog'liq shaxslar | Bankka kim yaqin? | schot yo'q: reyestr, mijozlar | kalitlar zanjiri | [09](09-bogliq-shaxslar.md) |
 | Derivativlar | Qanday bitimlar bor? | 925xx, 927xx provodkalari | oyoqlarni juftlash | [10](10-derivativlar.md) |
 | Kredit modeli | Har kredit haqida hammasi | kredit kartochkasi + 12xxx–157xx | qatlamli view, kod lug'ati | [11](11-kredit-modeli.md) |
+| **Moliyaviy barqarorlik** | Bank sog'lommi? | tayyor jadvallar + 1, 3, 4, 5-sinf | foyda × 12 / oy, o'rtacha maxraj | [12](12-barqarorlik-korsatkichlari.md) |
+| 23-jadval | Xodim, filial, mijoz nechta? | faollik uchun 101, 202–234 | avval ta'rif, keyin sanash | [13](13-xodim-filial-mijoz.md) |
 
 **Kechqurun bir qarab chiqish uchun:** 1-sinf → 17 → likvid aktiv, kirim, RSF. 2-sinf → 18 → chiqim, ASF. 4 va 5-sinf → 3, 4-jadval va 6б. 9-sinf → 6а, chiqim, RWA. 3-sinf → ASF va 5-jadval.
 
@@ -57,6 +59,9 @@ flowchart TD
 | Ehtiyotkor tanlov | uzoqroq zina (06), noma'lum QYK → 150% (07) |
 | Takrorga qarshi | `.1` qatorlar (03), prefiks (08), `JOIN` dan oldin qisqartirish (09), juftsiz oyoqlar (10) |
 | Ishora va birlik | aktiv `−qoldiq`, 9-sinf `ABS`, tiyin ÷ 100 000 (01) |
+| Muddat manbadan, sanadagi versiya | shartnoma, omonat, grafik (14) |
+| Oyna: joriy + oldingi oy | hamma kunlik yuklash (15) |
+| Faraz hamma oyda sinaladi | har qanday farq (16) |
 | Farqlarni ikki guruhga ajratish | SQL xatosi → o'zim tuzataman; qoida noaniq → variantlar bilan mas'ul kishiga |
 | Bazada yo'q ma'lumot | biznesga to'ldirish uchun shablon (08, 10) |
 
@@ -88,6 +93,12 @@ flowchart TD
 | QYK / KGN | Qarz to'lovi ÷ daromad / kredit ÷ garov |
 | Konversiya koeffitsienti | Va'daning qarzga aylanadigan qismi |
 | DAG | Bog'liqliklar grafi: nima nimadan oldin quriladi |
+| ROA / ROE | Yillik foyda ÷ o'rtacha aktiv / o'rtacha kapital |
+| Yillikka keltirish | Yil boshidan foyda × 12 / o'tgan oylar |
+| Hisob boshi | Muddat qaysi kundan sanalishi |
+| Bo'lim (partition) | Jadvalning sana bo'yicha alohida qismi |
+| Idempotentlik | Ikki marta ishlatsa ham natija bitta |
+| Naqsh | Farq qaysi oy va qatorlarda takrorlanishi |
 
 ## 4. Mustahkamlash testi
 
@@ -111,6 +122,14 @@ flowchart TD
 18. 1-daraja 200, 2A 200, 2B 100 (koeffitsientdan keyin). HQLA qancha?
 19. Avtokredit 30, KGN 60%, QYK noma'lum. RWA qancha?
 20. Bank forward bilan dollar sotib oldi. Qaysi schotlarda ko'rinadi va qaysi risk jadvaliga ta'sir qiladi?
+21. 30-aprel, yil boshidan soliqqacha foyda 40, o'rtacha aktiv 4 000. ROA qancha?
+22. ROA maxrajida nega oxirgi kun emas, o'rtacha turadi?
+23. Xodim 30-noyabrda ketgan, shart `ketgan_kun > report_date`. 30-noyabr hisobotiga kiradimi?
+24. Qoldiq 150, kelgusi to'lovlar: 100 kundan keyin 400, 500 kundan keyin 200. 1 yil ichida qancha?
+25. Kunlik job oynasi joriy va oldingi oy. 10-iyunda ishlasa, qaysi oylar qayta hisoblanadi?
+26. Oyda 20 kun, 920 qator, shaklda 46 qator. Yuklash to'liqmi?
+27. Farq faqat mart, iyun va sentabrda bor. Birinchi shubha?
+28. Qoida bitta oyda farqni 0 qildi, boshqa oylarni buzdi. Nima qilasiz?
 
 <details markdown="1">
 <summary>Javoblar</summary>
@@ -135,9 +154,17 @@ flowchart TD
 18. Jami 500: 2A ≤ 200 (kesilmaydi), 2B ≤ 75 → 200 + 200 + 75 = **475**.
 19. KGN < 75%, QYK noma'lum → 150%: **45**.
 20. 92716 (dollar, talab) va 92709 (so'm, majburiyat). Valyuta riski 6а ga; RWA ga ham konversiya koeffitsienti bilan.
+21. 40 × 12 / 4 = 120; 120 / 4 000 = **3%**.
+22. Foyda butun davr davomida topilgan, maxraj ham shu davrni ko'rsatishi kerak.
+23. **Yo'q**: 30-noyabr 30-noyabrdan katta emas.
+24. Ulush 400 / 600 = 2/3 → **100**.
+25. **May va iyun**; qolganlari joyida qoladi.
+26. Ha: 20 × 46 = **920**.
+27. **Chorak** uchun alohida qoida (masalan, o'rtachada faqat chorak oxirlari).
+28. Rad etaman: sabab hamma oyda ishlashi kerak. O'sha oydagi farqni alohida qidiraman.
 
 </details>
 
 📁 **Haqiqiy hujjatlar:** `cb_reports/` (yopiq repo), har hisobot alohida papkada
 
-⬅️ [11 — Kredit modeli](11-kredit-modeli.md) · 🏠 [Kirish](README.md)
+⬅️ [16 — Farq sababini topish](16-farq-sababi.md) · 🏠 [Kirish](README.md)

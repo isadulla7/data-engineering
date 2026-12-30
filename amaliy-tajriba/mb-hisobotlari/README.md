@@ -47,6 +47,11 @@ flowchart LR
     BR --> K5
     RWA --> K5
     S3 --> K5
+    K5 --> PF["Moliyaviy barqarorlik:<br/>12 ta nisbat"]
+    A17 --> PF
+    M18 --> PF
+    D34 --> PF
+    FX --> PF
 ```
 
 Strelka "shundan quriladi" degani. Masalan, 16.1 ni 17- va 18-jadval tayyor bo'lmaguncha hisoblab bo'lmaydi. Xizmat nuqtalari, bog'liq shaxslar, derivativlar va kredit modeli alohida turadi: ular MB ning boshqa (RegTech) platformasiga boradi.
@@ -75,10 +80,15 @@ Tartib tasodifiy emas: har dars oldingisining natijasini ishlatadi. **1-darsdan 
 | 9 | [Bank bilan bog'liq shaxslar](09-bogliq-shaxslar.md) | schot yo'q | kalitlar zanjiri, maskalash |
 | 10 | [Derivativlar: forward va svop](10-derivativlar.md) | 925xx, 927xx | bitim oyoqlarini juftlash |
 | 11 | [Kredit modeli (CRED)](11-kredit-modeli.md) | kredit kartochkasi, 12xxx–157xx | qatlamli view'lar, kod lug'ati |
-| **12** | [Xulosalar va test](12-xulosalar.md) | hammasi bitta jadvalda | takrorlash va 20 savol |
+| **12** | [Moliyaviy barqarorlik ko'rsatkichlari](12-barqarorlik-korsatkichlari.md) | 1–5-sinf, 5, 17, 18, 3-jadval va 6а | 12 ta nisbat, yillikka keltirish, o'rtacha |
+| 13 | [23-jadval: xodimlar, filiallar, mijozlar](13-xodim-filial-mijoz.md) | faollik uchun 101, 202–234 | sanadagi holat, "mijoz" ta'rifi |
+| **14** | [Muddatni manbadan olish](14-muddat-manbasi.md) | 204, 206, 216, 220, 224, 226 | shartnoma versiyasi, grafik ulushi, hisob boshi |
+| **15** | [Kunlik yuklash](15-kunlik-yuklash.md) | umumiy | job, bo'limlar, 12 oyni yuklash, og'ir so'rov |
+| **16** | [Farq sababini topish](16-farq-sababi.md) | umumiy | naqsh, faraz, dalil, izoh yozish |
+| **17** | [Xulosalar va test](17-xulosalar.md) | hammasi bitta jadvalda | takrorlash va 28 savol |
 
 > [!TIP]
-> Savol tug'ilsa: **"bu schot qayerga boradi?"** → 1-dars. **"Bu qator qayerdan olinadi?"** → shu hisobot darsining "Har qator qaysi schotlardan" bo'limi. **"Bu so'z nima degani?"** → darsning atamalar jadvali yoki 12-darsdagi lug'at.
+> Savol tug'ilsa: **"bu schot qayerga boradi?"** → 1-dars. **"Bu qator qayerdan olinadi?"** → shu hisobot darsining "Har qator qaysi schotlardan" bo'limi. **"Bu so'z nima degani?"** → darsning atamalar jadvali yoki 17-darsdagi lug'at.
 
 **Holati:** C-blok jadvallari (6а–6д, 6.1, 6.2, 6, 5) qurilgan. 2026-yil yanvar–noyabr oylari etalon bilan solishtirilgan va tekshiruvchi qabul qilgan. Bankdan kutiladigan aniqliklar: QYK, bankning o'z yirik qarzdorlar ro'yxati, kafolat summalari.
 

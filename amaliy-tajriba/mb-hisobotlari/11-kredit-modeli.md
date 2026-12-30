@@ -215,4 +215,4 @@ View'lar tayyor bo'lgach, bitta tekshiruv skripti ketma-ket ishga tushiriladi:
 
 📁 **Haqiqiy hujjat:** `cb_reports/11_cred_1bosqich/` (yopiq repo)
 
-⬅️ [10 — Derivativlar](10-derivativlar.md) · ➡️ [12 — Xulosalar va test](12-xulosalar.md)
+⬅️ [10 — Derivativlar](10-derivativlar.md) · ➡️ [12 — Moliyaviy barqarorlik ko'rsatkichlari](12-barqarorlik-korsatkichlari.md)

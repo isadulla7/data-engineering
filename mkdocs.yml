@@ -93,7 +93,12 @@ nav:
           - "9. Bog'liq shaxslar": amaliy-tajriba/mb-hisobotlari/09-bogliq-shaxslar.md
           - "10. Derivativlar": amaliy-tajriba/mb-hisobotlari/10-derivativlar.md
           - "11. Kredit modeli (CRED)": amaliy-tajriba/mb-hisobotlari/11-kredit-modeli.md
-          - "12. Xulosalar va test": amaliy-tajriba/mb-hisobotlari/12-xulosalar.md
+          - "12. Moliyaviy barqarorlik ko'rsatkichlari": amaliy-tajriba/mb-hisobotlari/12-barqarorlik-korsatkichlari.md
+          - "13. Xodimlar, filiallar, mijozlar: 23-jadval": amaliy-tajriba/mb-hisobotlari/13-xodim-filial-mijoz.md
+          - "14. Muddatni manbadan olish": amaliy-tajriba/mb-hisobotlari/14-muddat-manbasi.md
+          - "15. Kunlik yuklash": amaliy-tajriba/mb-hisobotlari/15-kunlik-yuklash.md
+          - "16. Farq sababini topish": amaliy-tajriba/mb-hisobotlari/16-farq-sababi.md
+          - "17. Xulosalar va test": amaliy-tajriba/mb-hisobotlari/17-xulosalar.md
       - "Amaliy tajriba haqida": amaliy-tajriba/README.md
 
 extra_css:
